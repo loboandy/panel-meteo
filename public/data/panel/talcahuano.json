@@ -681,7 +681,7 @@
   "calidad_aire": {
     "latitude": -36.7,
     "longitude": -73.1,
-    "generationtime_ms": 0.644683837890625,
+    "generationtime_ms": 0.26023387908935547,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -720,7 +720,7 @@
   "oleaje": {
     "latitude": -36.708336,
     "longitude": -73.12499,
-    "generationtime_ms": 0.2701282501220703,
+    "generationtime_ms": 0.14972686767578125,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -743,5 +743,8 @@
       "swell_wave_height": 1.0,
       "sea_surface_temperature": 17.4
     }
-  }
+  },
+  "avisos": [
+    "openmeteo: se usó último dato válido"
+  ]
 }
