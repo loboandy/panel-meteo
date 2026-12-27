@@ -12,7 +12,7 @@
   "openmeteo": {
     "latitude": -36.731106,
     "longitude": -73.11023,
-    "generationtime_ms": 0.6302595138549805,
+    "generationtime_ms": 1.0167360305786133,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -27,12 +27,12 @@
       "weather_code": "wmo code"
     },
     "current": {
-      "time": "2026-12-27T01:30",
+      "time": "2026-12-27T01:45",
       "interval": 900,
-      "temperature_2m": 16.4,
+      "temperature_2m": 16.3,
       "relative_humidity_2m": 89,
       "wind_speed_10m": 13.9,
-      "wind_direction_10m": 199,
+      "wind_direction_10m": 200,
       "weather_code": 0
     },
     "hourly_units": {
@@ -723,7 +723,7 @@
     "uv_maximo_hoy": 9.15,
     "riesgo_incendio_simple": false
   },
-  "actualizado": "2026-12-27T04:32:20+00:00",
+  "actualizado": "2026-12-27T04:49:26+00:00",
   "met_no": {
     "temperatura": 17.3,
     "viento_ms": 10.9,
@@ -733,7 +733,7 @@
   "hourly": {
     "latitude": -36.731106,
     "longitude": -73.11023,
-    "generationtime_ms": 0.2740621566772461,
+    "generationtime_ms": 0.30350685119628906,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -1496,7 +1496,7 @@
   "calidad_aire": {
     "latitude": -36.7,
     "longitude": -73.1,
-    "generationtime_ms": 0.3681182861328125,
+    "generationtime_ms": 0.46944618225097656,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -1535,7 +1535,7 @@
   "oleaje": {
     "latitude": -36.708336,
     "longitude": -73.12499,
-    "generationtime_ms": 0.10061264038085938,
+    "generationtime_ms": 0.1806020736694336,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -1550,9 +1550,9 @@
       "sea_surface_temperature": "°C"
     },
     "current": {
-      "time": "2026-12-27T01:30",
+      "time": "2026-12-27T01:45",
       "interval": 900,
-      "wave_height": 1.74,
+      "wave_height": 1.72,
       "wave_period": 9.0,
       "wave_direction": 244,
       "swell_wave_height": 1.1,
