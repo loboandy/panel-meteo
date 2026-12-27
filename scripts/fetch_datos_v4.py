@@ -147,6 +147,14 @@ def validar_openmeteo(om):
         raise ValueError(f"temperatura fuera de rango: {t}")
     return om
 
+def fetch_openmeteo_hourly(lat, lon):
+    return get_json("https://api.open-meteo.com/v1/forecast", {
+        "latitude": lat, "longitude": lon,
+        "timezone": "America/Santiago", "forecast_days": 3,
+        "hourly": "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,uv_index,cloud_cover",
+    })
+
+
 def fetch_met(lat, lon):
     d = get_json("https://api.met.no/weatherapi/locationforecast/2.0/compact",
                  {"lat": round(lat, 4), "lon": round(lon, 4)})
@@ -981,6 +989,8 @@ def main():
         }
         out["met_no"] = obtener("met_no", lambda: fetch_met(c["lat"], c["lon"]),
                                 previo, estado, f"met_no/{nombre}", avisos)
+        out["hourly"] = obtener("hourly", lambda: fetch_openmeteo_hourly(c["lat"], c["lon"]),
+                                previo, estado, f"hourly/{nombre}", avisos)
         out["calidad_aire"] = obtener("calidad_aire", lambda: fetch_calidad_aire(c["lat"], c["lon"]),
                                       previo, estado, f"aire/{nombre}", avisos)
         if c["costera"]:

@@ -212,6 +212,25 @@
       <div class="forecast" id="forecastBox"><div class="muted">Cargando…</div></div>
     </div>
     <div class="card">
+      <div class="row" style="margin-bottom:8px;">
+        <h2 style="margin:0;">📈 Meteograma horario (72 h)</h2>
+        <span class="chip neutral">Temp · lluvia · viento</span>
+      </div>
+      <div id="meteoMsg" class="muted"></div>
+      <div style="position:relative;height:240px;">
+        <canvas id="meteoChart"></canvas>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <div class="row-l">
+          <button type="button" style="border:1px solid var(--line);background:var(--btn-bg);color:var(--btn-ink);padding:7px 12px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:700;" onclick="descargarCSVHorario()">⬇️ CSV 72 h</button>
+          <button type="button" style="border:1px solid var(--line);background:var(--btn-bg);color:var(--btn-ink);padding:7px 12px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:700;" onclick="descargarCSVDiario()">⬇️ CSV 10 días</button>
+          <button type="button" style="border:1px solid var(--line);background:var(--btn-bg);color:var(--btn-ink);padding:7px 12px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:700;" onclick="descargarMeteogramaPNG()">🖼️ PNG</button>
+        </div>
+        <span class="muted" id="meteoInfo"></span>
+      </div>
+      <p class="note">Datos horarios Open-Meteo. Toca o pasa el cursor por el gráfico para ver valores; exporta CSV para trabajos escolares, agrícolas o análisis.</p>
+    </div>
+    <div class="card">
       <div class="row" style="margin-bottom:10px;">
         <h2 style="margin:0;">🛩️ Estaciones METAR cercanas</h2>
         <span class="chip neutral">Observación real</span>
@@ -315,6 +334,7 @@
 
   <footer id="footer">Cargando…</footer>
 </main>
+<script src="./vendor/chart.umd.min.js"></script>
 <script src="./vendor/leaflet.js"></script>
 <script>
 const COMUNAS = {
@@ -358,7 +378,7 @@ const CLIMA = {0:"Despejado",1:"Mayormente despejado",2:"Parcialmente nublado",3
 const ICONO = {0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",51:"🌦️",53:"🌦️",55:"🌧️",61:"🌧️",63:"🌧️",65:"⛈️",71:"🌨️",73:"🌨️",75:"❄️",80:"🌦️",81:"🌧️",82:"⛈️",95:"⛈️",96:"⛈️",99:"⛈️"};
 const BASE_PANEL = "data/panel/";
 const UMBRAL_HORAS = 2;
-let map, grupos = {}, cacheGlobal = {}, comunaActual = null;
+let map, grupos = {}, cacheGlobal = {}, comunaActual = null, meteoChart = null;
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -376,6 +396,7 @@ function initThemeButton(){
     const next = document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     try { localStorage.setItem("panel-theme", next); } catch(e){}
+    if(window.actualizarTemaGrafico) actualizarTemaGrafico();
     setLabel();
   });
 }
@@ -440,7 +461,7 @@ function renderMapaViento(v){ if(!map) return; grupos.viento.clearLayers(); (v?.
 function renderMapaVolcanes(al){ if(!map) return; grupos.volcanes.clearLayers(); const info=al?.fuentes?.sernageomin?.info||""; const conAlerta=al?.fuentes?.sernageomin?.estado==="con_alerta"; VOLCANES.forEach(v=>{ L.circleMarker([v.lat,v.lon],{radius:6,color:conAlerta?"#d64545":"#1f9d55",fillColor:conAlerta?"#d64545":"#1f9d55",fillOpacity:.8}).bindPopup(`<b>${esc(v.nombre)}</b><br>${esc(info)}`).addTo(grupos.volcanes); }); }
 function renderMapaConaf(c){ if(!map || !grupos.conaf) return; grupos.conaf.clearLayers(); (c?.eventos||[]).forEach(e=>{ if(e.lat==null || e.lon==null) return; L.circleMarker([e.lat,e.lon],{radius:6,color:"#d64545",fillColor:"#ff6b35",fillOpacity:.9}).bindPopup(`<b>🔥 ${esc(e.nombre||"Incendio CONAF")}</b><br>${esc(e.comuna||"")} ${esc(e.region||"")}<br>${e.superficie_ha!=null?fmt(e.superficie_ha,1)+" ha":""}`).addTo(grupos.conaf); }); }
 
-async function fetchOpenMeteoDirecto(c){ const url=`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&timezone=America/Santiago&forecast_days=10&hourly=uv_index&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,et0_fao_evapotranspiration,uv_index_max,wind_speed_10m_max,wind_gusts_10m_max`; const r=await fetch(url); if(!r.ok) throw new Error("Open-Meteo "+r.status); return r.json(); }
+async function fetchOpenMeteoDirecto(c){ const url=`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&timezone=America/Santiago&forecast_days=10&hourly=uv_index,temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,cloud_cover&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,et0_fao_evapotranspiration,uv_index_max,wind_speed_10m_max,wind_gusts_10m_max`; const r=await fetch(url); if(!r.ok) throw new Error("Open-Meteo "+r.status); return r.json(); }
 async function fetchAireDirecto(c){ const url=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${c.lat}&longitude=${c.lon}&current=pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,aerosol_optical_depth,dust,uv_index,us_aqi,european_aqi&timezone=America/Santiago`; const r=await fetch(url); if(!r.ok) throw new Error("Aire "+r.status); return r.json(); }
 async function fetchOleajeDirecto(c){ const url=`https://marine-api.open-meteo.com/v1/marine?latitude=${c.lat}&longitude=${c.lon}&current=wave_height,wave_period,wave_direction,swell_wave_height,sea_surface_temperature&timezone=America/Santiago`; const r=await fetch(url); if(!r.ok) throw new Error("Oleaje "+r.status); return r.json(); }
 function indicadoresDesde(om){ const d=om.daily,cur=om.current; const heladas=d.temperature_2m_min.slice(0,3).filter(t=>t!==null&&t<2).length; const et0=d.et0_fao_evapotranspiration.slice(0,7).reduce((a,x)=>a+(x||0),0); const lluvia=d.precipitation_sum.slice(0,7).reduce((a,x)=>a+(x||0),0); return {noches_con_helada_3d:heladas,evapotranspiracion_7d_mm:Math.round(et0*10)/10,lluvia_pronostico_7d_mm:Math.round(lluvia*10)/10,balance_hidrico_7d_mm:Math.round((lluvia-et0)*10)/10,uv_maximo_hoy:d.uv_index_max[0],riesgo_incendio_simple:cur.temperature_2m>=28&&cur.relative_humidity_2m<=25&&cur.wind_speed_10m>=20}; }
@@ -625,6 +646,175 @@ function renderINIACards(inia,comuna){
   if(!ests.length){ $("iniaBox").innerHTML=`<div class="muted">Sin datos INIA.</div>`; return; }
   $("iniaBox").innerHTML=ests.map(s=>`<div class="inia-item"><div><b>${esc(s.nombre)}</b><br><span class="muted">${esc(s.zona)}</span></div><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Abrir INIA</a></div>`).join("");
 }
+
+function _descargar(nombre, contenido, tipo){
+  const blob = new Blob([contenido], {type: tipo || "text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = nombre;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+function renderMeteograma(hourly, om, c){
+  const canvas = $("meteoChart");
+  const msg = $("meteoMsg");
+  const info = $("meteoInfo");
+  if(!canvas || !msg) return;
+  const h = hourly || (om && om.hourly);
+  if(!h || !h.time || !h.time.length){
+    msg.innerHTML = `<span class="muted">Sin datos horarios disponibles todavía (se regeneran con la próxima actualización).</span>`;
+    if(meteoChart){ meteoChart.destroy(); meteoChart = null; }
+    return;
+  }
+  if(typeof Chart === "undefined"){
+    msg.innerHTML = `<span class="err">Chart.js no cargado: revisa public/vendor/chart.umd.min.js</span>`;
+    return;
+  }
+  msg.textContent = "";
+  const n = Math.min(72, h.time.length);
+  const labels = [], temp = [], app = [], prob = [], rain = [], wind = [], gust = [], uv = [];
+  for(let i = 0; i < n; i++){
+    const dt = new Date(h.time[i]);
+    const hh = String(dt.getHours()).padStart(2, "0");
+    const dd = dt.toLocaleDateString("es-CL", {day:"2-digit", month:"2-digit"});
+    labels.push(i % 3 === 0 ? `${dd} ${hh}:00` : "");
+    temp.push(h.temperature_2m?.[i] ?? null);
+    app.push(h.apparent_temperature?.[i] ?? null);
+    prob.push(h.precipitation_probability?.[i] ?? null);
+    rain.push(h.precipitation?.[i] ?? null);
+    wind.push(h.wind_speed_10m?.[i] ?? null);
+    gust.push(h.wind_gusts_10m?.[i] ?? null);
+    uv.push(h.uv_index?.[i] ?? null);
+  }
+  cacheGlobal.hourlyActual = {
+    slug: c ? c.slug : "chile",
+    time: h.time.slice(0, n),
+    temp: temp.slice(), app: app.slice(), prob: prob.slice(), rain: rain.slice(),
+    wind: wind.slice(), gust: gust.slice(), uv: uv.slice(),
+    hum: h.relative_humidity_2m ? h.relative_humidity_2m.slice(0, n) : [],
+    cloud: h.cloud_cover ? h.cloud_cover.slice(0, n) : []
+  };
+  cacheGlobal.meteoArgs = {hourly: hourly, om: om, c: c};
+  if(info){
+    info.textContent = `${n} h · ${h.time[0].slice(0,16).replace("T"," ")} → ${h.time[n-1].slice(11,16)}`;
+  }
+  if(meteoChart){ meteoChart.destroy(); meteoChart = null; }
+
+  const oscuro = document.documentElement.getAttribute("data-theme") === "dark";
+  const gridColor = oscuro ? "rgba(255,255,255,.08)" : "rgba(15,23,42,.08)";
+  const tickColor = oscuro ? "#a9b8cf" : "#5b6b82";
+  const tempColor = oscuro ? "#7cb3ff" : "#2563eb";
+  const appColor = oscuro ? "#fbbf24" : "#d97706";
+  const rainColor = oscuro ? "rgba(96,165,250,.55)" : "rgba(37,99,235,.35)";
+
+  const bgPlugin = {
+    id: "bgColor",
+    beforeDraw: (chart) => {
+      const ctx = chart.ctx;
+      const color = document.documentElement.getAttribute("data-theme") === "dark" ? "#141e30" : "#ffffff";
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-over";
+      ctx.fillStyle = color;
+      ctx.fillRect(0, 0, chart.width, chart.height);
+      ctx.restore();
+    }
+  };
+
+  const config = {
+    type: "bar",
+    data: {
+      labels: labels,
+      datasets: [
+        { type: "line", label: "Temp °C", data: temp, yAxisID: "y", borderColor: tempColor, backgroundColor: tempColor, tension: 0.35, pointRadius: 0, borderWidth: 2.5, spanGaps: true, order: 1 },
+        { type: "line", label: "Sensación °C", data: app, yAxisID: "y", borderColor: appColor, borderDash: [5,4], pointRadius: 0, borderWidth: 1.5, tension: 0.35, spanGaps: true, order: 2 },
+        { type: "bar", label: "Lluvia mm", data: rain, yAxisID: "y1", backgroundColor: rainColor, borderRadius: 3, barPercentage: 0.7, categoryPercentage: 0.8, order: 3 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { labels: { color: tickColor, boxWidth: 12, font: {size: 11} } },
+        tooltip: {
+          callbacks: {
+            title: (items) => items[0]?.label || "",
+            label: (ctx) => {
+              const i = ctx.dataIndex;
+              return [
+                `Temp: ${fmt(temp[i],1)} °C (sens. ${fmt(app[i],1)} °C)`,
+                `Lluvia: ${fmt(rain[i],1)} mm (${fmt(prob[i],0)}%)`,
+                `Viento: ${fmt(wind[i],0)} km/h · rachas ${fmt(gust[i],0)} km/h`,
+                `UV: ${fmt(uv[i],1)}`
+              ];
+            }
+          }
+        }
+      },
+      scales: {
+        x: { ticks: { color: tickColor, autoSkip: false, maxRotation: 0, font: {size: 10} }, grid: { display: false } },
+        y: { position: "left", ticks: { color: tickColor, font: {size: 10}, callback: (v) => v + "°" }, grid: { color: gridColor } },
+        y1: { position: "right", beginAtZero: true, ticks: { color: tickColor, font: {size: 10}, callback: (v) => v + " mm" }, grid: { display: false } }
+      }
+    },
+    plugins: [bgPlugin]
+  };
+  meteoChart = new Chart(canvas, config);
+}
+function actualizarTemaGrafico(){
+  const a = cacheGlobal.meteoArgs;
+  if(a) renderMeteograma(a.hourly, a.om, a.c);
+}
+function descargarCSVHorario(){
+  const d = cacheGlobal.hourlyActual;
+  if(!d){ alert("Aún no hay datos horarios cargados."); return; }
+  const rows = [["fecha_hora_local","temp_c","sensacion_c","humedad_pct","prob_lluvia_pct","lluvia_mm","viento_kmh","rachas_kmh","uv","nubosidad_pct"]];
+  for(let i = 0; i < d.time.length; i++){
+    rows.push([
+      d.time[i],
+      fmt(d.temp[i],1), fmt(d.app[i],1),
+      d.hum[i] != null ? fmt(d.hum[i],0) : "",
+      fmt(d.prob[i],0), fmt(d.rain[i],1),
+      fmt(d.wind[i],1), fmt(d.gust[i],1),
+      fmt(d.uv[i],1),
+      d.cloud[i] != null ? fmt(d.cloud[i],0) : ""
+    ]);
+  }
+  const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+  _descargar(`meteo_${d.slug}_72h.csv`, csv);
+}
+function descargarCSVDiario(){
+  const d = cacheGlobal.diarioActual;
+  if(!d){ alert("Aún no hay pronóstico diario cargado."); return; }
+  const rows = [["fecha","tmax_c","tmin_c","lluvia_mm","prob_lluvia_pct","uv_max","et0_mm","viento_max_kmh","rachas_max_kmh","weather_code"]];
+  for(let i = 0; i < d.time.length; i++){
+    rows.push([
+      d.time[i],
+      fmt(d.tmax[i],1), fmt(d.tmin[i],1),
+      fmt(d.rain[i],1), fmt(d.prob[i],0),
+      fmt(d.uv[i],1), fmt(d.et0[i],2),
+      d.wmax[i] != null ? fmt(d.wmax[i],0) : "",
+      d.gust[i] != null ? fmt(d.gust[i],0) : "",
+      d.code[i] != null ? d.code[i] : ""
+    ]);
+  }
+  const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+  _descargar(`meteo_${d.slug}_10d.csv`, csv);
+}
+function descargarMeteogramaPNG(){
+  if(!meteoChart){ alert("Meteograma no disponible todavía."); return; }
+  meteoChart.canvas.toBlob(blob => {
+    if(!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `meteograma_${cacheGlobal.hourlyActual?.slug || "chile"}.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  }, "image/png");
+}
+
 async function cargarTodoGlobal(){
   const resultados = await Promise.allSettled([
     leerJSON("sismos.json"), leerJSON("firms.json"), leerJSON("redmeteo.json"),
@@ -662,10 +852,10 @@ async function cargarComuna(){
   if(map) map.setView([c.lat,c.lon], c.lat<-20?10:8);
   const zona=c.costera?"Costa":"Interior";
   const zb=$("zoneBadge"); if(zb) zb.textContent=zona;
-  let om,ind,met=null,aire=null,oleaje=null,actualizado=null;
+  let om,ind,met=null,aire=null,oleaje=null,actualizado=null,hourly=null;
   try{
     const p=await leerJSON(c.slug+".json");
-    om=p.openmeteo; ind=p.indicadores; met=p.met_no||null; aire=p.calidad_aire||null; oleaje=p.oleaje||null; actualizado=p.actualizado;
+    om=p.openmeteo; ind=p.indicadores; met=p.met_no||null; aire=p.calidad_aire||null; oleaje=p.oleaje||null; actualizado=p.actualizado; hourly=p.hourly||null;
     const viejo=horasDesde(actualizado)>UMBRAL_HORAS;
     chip($("fuenteChip"),viejo?"warn":"ok",viejo?"Datos antiguos (>2 h)":"Datos del recolector");
   }catch{
@@ -679,6 +869,20 @@ async function cargarComuna(){
   renderIndicadores(ind,zona,aire);
   renderAire(c,aire,oleaje);
   renderModelos(met);
+  cacheGlobal.diarioActual = {
+    slug: c.slug,
+    time: om.daily.time,
+    tmax: om.daily.temperature_2m_max,
+    tmin: om.daily.temperature_2m_min,
+    rain: om.daily.precipitation_sum,
+    prob: om.daily.precipitation_probability_max,
+    uv: om.daily.uv_index_max,
+    et0: om.daily.et0_fao_evapotranspiration,
+    wmax: om.daily.wind_speed_10m_max || [],
+    gust: om.daily.wind_gusts_10m_max || [],
+    code: om.daily.weather_code
+  };
+  renderMeteograma(hourly, om, c);
   $("footer").textContent=`Última actualización: ${new Date().toLocaleString("es-CL",{hour12:false})} · Open-Meteo · MET Norway · METAR/NOAA · CAMS · NASA FIRMS/GIBS · RedMeteo · OSM · INIA · USGS · EMSC · CSN · SHOA · NOAA · SERNAGEOMIN · CONAF`;
 }
 const sel=$("comuna");
