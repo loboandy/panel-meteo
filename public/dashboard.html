@@ -185,7 +185,9 @@
   <nav class="tabs">
     <button class="tab-btn active" data-tab="resumen">Resumen</button>
     <button class="tab-btn" data-tab="mapa">Mapa</button>
-    <button class="tab-btn" data-tab="aire">Aire y Mar</button>
+    <button class="tab-btn" data-tab="aire">Aire</button>
+    <button class="tab-btn" data-tab="mar">🌊 Mar</button>
+    <button class="tab-btn" data-tab="enso">🌡️ ENSO</button>
     <button class="tab-btn" data-tab="alertas">Alertas y Riesgos</button>
     <button class="tab-btn" data-tab="estaciones">Estaciones</button>
   </nav>
@@ -267,6 +269,57 @@
       <h2>🛰️ Copernicus / GDACS / NASA</h2>
       <div id="copernicusBox"><span class="muted">Cargando…</span></div>
       <p class="note">GDACS (JRC/UN) y Copernicus EMS para eventos en Chile. NASA GIBS se usa como capa satelital del mapa.</p>
+    </div>
+  </section>
+
+  <section id="tab-mar" class="tab-pane">
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0;">🌊 Condiciones marinas y navegación</h2>
+        <span class="chip neutral" id="marChip">Cargando…</span>
+      </div>
+      <div class="stations" id="marBox" style="margin-top:10px;"><div class="tile"><div class="k">Cargando…</div></div></div>
+      <p class="note">Oleaje costero (Open-Meteo Marine) y aguas profundas (NOAA WaveWatch III). No usar como única fuente para navegación; consultar SHOA/SNAM y cartas náuticas oficiales.</p>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-bottom:8px;">
+        <h2 style="margin:0;">📈 Meteograma de oleaje (72 h)</h2>
+        <div class="map-tools" style="margin:0;">
+          <button type="button" class="mar-foco-btn" data-foco="maule">Maule</button>
+          <button type="button" class="mar-foco-btn" data-foco="biobio">Biobío</button>
+          <button type="button" class="mar-foco-btn" data-foco="rapa">Rapa Nui</button>
+        </div>
+      </div>
+      <div style="position:relative;height:240px;"><canvas id="marChart"></canvas></div>
+      <p class="note" id="marChartNote">Altura de ola total, swell y mar de viento; período en el eje derecho.</p>
+    </div>
+    <div class="card">
+      <h2>🧭 Enlaces oficiales y notas para navegación</h2>
+      <div class="grid g3">
+        <div class="tile"><div class="k">SHOA / SNAM</div><div class="s">Mareas, avisos a los navegantes, cartas náuticas y condiciones reales.</div><a href="https://www.shoa.cl" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-weight:700;color:var(--accent);">Abrir SHOA ↗</a></div>
+        <div class="tile"><div class="k">NOAA WaveWatch III</div><div class="s">Modelo global de oleaje en aguas profundas (PacIOOS / NOAA).</div></div>
+        <div class="tile"><div class="k">Open-Meteo Marine</div><div class="s">Oleaje, swell, corriente y nivel del mar modelados a ~8 km.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-enso" class="tab-pane">
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0;">🌡️ Estado ENSO — El Niño / La Niña</h2>
+        <span class="chip neutral" id="ensoChip">Cargando…</span>
+      </div>
+      <div class="grid g4" id="ensoBox" style="margin-top:10px;"></div>
+      <p class="note" id="ensoNote">Fuente: NOAA CPC y Dirección Meteorológica de Chile (DMC).</p>
+    </div>
+    <div class="card">
+      <h2>📈 Índice ONI (Niño-3.4) — últimos 36 trimestres</h2>
+      <div style="position:relative;height:240px;"><canvas id="ensoChart"></canvas></div>
+      <p class="note">ONI: promedio móvil de 3 meses de anomalías de temperatura superficial del mar en Niño-3.4. ±0,5 °C marcan El Niño / La Niña.</p>
+    </div>
+    <div class="card">
+      <h2>🇨🇱 Impactos típicos en Chile y enlace DMC</h2>
+      <div id="ensoImpacto" class="muted">Cargando…</div>
     </div>
   </section>
 
@@ -396,6 +449,8 @@ function initThemeButton(){
     const next = document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     try { localStorage.setItem("panel-theme", next); } catch(e){}
+    if(window.redibujarMar) window.redibujarMar();
+    if(window.redibujarEnso) window.redibujarEnso();
     if(window.actualizarTemaGrafico) actualizarTemaGrafico();
     setLabel();
   });
@@ -408,6 +463,8 @@ function initTabs(){
     btns.forEach(b=>b.classList.toggle("active", b.dataset.tab===name));
     panes.forEach(p=>p.classList.toggle("active", p.id==="tab-"+name));
     try{ localStorage.setItem("panel-tab", name); }catch(e){}
+    if(name==="mar" && window.redibujarMar) setTimeout(()=>window.redibujarMar(), 120);
+    if(name==="enso" && window.redibujarEnso) setTimeout(()=>window.redibujarEnso(), 120);
     if(name==="mapa"){
       if(!map){ initMap(); }
       setTimeout(()=>{ if(map) map.invalidateSize(); }, 120);
@@ -815,6 +872,180 @@ function descargarMeteogramaPNG(){
   }, "image/png");
 }
 
+
+let marChart = null, ensoChart = null, marFocoActivo = "maule";
+
+function _dirTxt(deg){
+  if(deg==null || isNaN(deg)) return "—";
+  const d = ((Number(deg)%360)+360)%360;
+  const names = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"];
+  return `${fmt(d,0)}° (${names[Math.round(d/22.5)%16]})`;
+}
+function _marCard(f){
+  const o = f.openmeteo || {};
+  const cur = o.current || {};
+  const w = f.ww3 || {};
+  const ww3Ok = w.ok;
+  const h = cur.wave_height, tp = cur.wave_period, dir = cur.wave_direction;
+  const sh = cur.swell_wave_height, stp = cur.swell_wave_period, sdir = cur.swell_wave_direction;
+  const wh = cur.wind_wave_height;
+  const sst = cur.sea_surface_temperature;
+  const curVel = cur.ocean_current_velocity, curDir = cur.ocean_current_direction;
+  const tide = cur.sea_level_height_msl;
+  return `<div class="station">
+    <div class="head"><span>${esc(f.nombre)}</span><small>${esc(f.id)}</small></div>
+    <div class="vals">
+      <b>Oleaje:</b> ${fmt(h,2)} m · período ${fmt(tp,1)} s · ${esc(_dirTxt(dir))}<br>
+      <b>Swell:</b> ${fmt(sh,2)} m · ${fmt(stp,1)} s · ${esc(_dirTxt(sdir))}<br>
+      <b>Mar de viento:</b> ${fmt(wh,2)} m · <b>SST:</b> ${fmt(sst,1)} °C<br>
+      <b>Corriente:</b> ${fmt(curVel,2)} m/s ${esc(_dirTxt(curDir))} · <b>Marea aprox.:</b> ${fmt(tide,2)} m
+    </div>
+    <div class="muted" style="margin-top:6px;">
+      <b>NOAA WW3 (aguas profundas):</b> ${ww3Ok ? `${fmt(w.h_sig,2)} m · Tp ${fmt(w.periodo_pico,1)} s · ${esc(_dirTxt(w.direccion_pico))}<br>Swell ${fmt(w.swell_h,2)} m · Viento ${fmt(w.wind_h,2)} m` : `<span class="err">${esc(w.error||"sin dato")}</span>`}
+    </div>
+  </div>`;
+}
+function renderMar(mar){
+  const box = $("marBox"), chipEl = $("marChip");
+  if(!box || !chipEl) return;
+  if(!mar || !mar.focos || !mar.focos.length){
+    chip(chipEl,"neutral","Sin datos marinos");
+    box.innerHTML = `<div class="tile"><div class="k">Mar</div><div class="v">Pendiente</div><div class="s">Se generará en la próxima corrida de GitHub Actions.</div></div>`;
+    return;
+  }
+  chip(chipEl,"ok",`Actualizado ${mar.actualizado ? new Date(mar.actualizado).toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false}) : ""}`);
+  box.innerHTML = mar.focos.map(_marCard).join("");
+  cacheGlobal.mar = mar;
+  document.querySelectorAll(".mar-foco-btn").forEach(b=>{
+    b.onclick = () => { marFocoActivo = b.dataset.foco; renderMarChart(marFocoActivo); };
+  });
+  renderMarChart(marFocoActivo);
+}
+function renderMarChart(focoId){
+  if(typeof Chart === "undefined") return;
+  const mar = cacheGlobal.mar;
+  const f = (mar?.focos||[]).find(x=>x.id===focoId) || (mar?.focos||[])[0];
+  const canvas = $("marChart");
+  if(!f || !canvas) return;
+  const o = f.openmeteo || {};
+  const h = o.hourly || {};
+  const times = h.time || [];
+  if(!times.length) return;
+  const n = Math.min(72, times.length);
+  const labels = [], wv = [], sw = [], ww = [], per = [];
+  for(let i=0;i<n;i++){
+    const dt = new Date(times[i]);
+    labels.push(i%3===0 ? `${String(dt.getDate()).padStart(2,"0")}/${String(dt.getMonth()+1).padStart(2,"0")} ${String(dt.getHours()).padStart(2,"0")}h` : "");
+    wv.push(h.wave_height?.[i] ?? null);
+    sw.push(h.swell_wave_height?.[i] ?? null);
+    ww.push(h.wind_wave_height?.[i] ?? null);
+    per.push(h.wave_period?.[i] ?? null);
+  }
+  if(marChart){ marChart.destroy(); marChart = null; }
+  const dark = document.documentElement.getAttribute("data-theme")==="dark";
+  const tick = dark ? "#a9b8cf" : "#5b6b82";
+  const grid = dark ? "rgba(255,255,255,.08)" : "rgba(15,23,42,.08)";
+  const bgPlugin = {
+    id:"bgColorMar",
+    beforeDraw:(chart)=>{ const ctx=chart.ctx; const c=document.documentElement.getAttribute("data-theme")==="dark"?"#141e30":"#ffffff"; ctx.save(); ctx.globalCompositeOperation="destination-over"; ctx.fillStyle=c; ctx.fillRect(0,0,chart.width,chart.height); ctx.restore(); }
+  };
+  marChart = new Chart(canvas, {
+    type:"line",
+    data:{ labels, datasets:[
+      {label:"Ola total (m)", data:wv, borderColor:"#2563eb", backgroundColor:"#2563eb", yAxisID:"y", tension:.35, pointRadius:0, borderWidth:2.5, spanGaps:true},
+      {label:"Swell (m)", data:sw, borderColor:"#0ea5e9", backgroundColor:"#0ea5e9", yAxisID:"y", tension:.35, pointRadius:0, borderWidth:1.5, spanGaps:true},
+      {label:"Mar de viento (m)", data:ww, borderColor:"#f59e0b", backgroundColor:"#f59e0b", yAxisID:"y", tension:.35, pointRadius:0, borderWidth:1.5, spanGaps:true},
+      {label:"Período (s)", data:per, borderColor:"#64748b", borderDash:[5,4], yAxisID:"y1", tension:.35, pointRadius:0, borderWidth:1.5, spanGaps:true}
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false, animation:false, interaction:{mode:"index", intersect:false},
+      plugins:{ legend:{labels:{color:tick, boxWidth:12, font:{size:11}}} },
+      scales:{ x:{ticks:{color:tick, maxRotation:0, font:{size:10}}, grid:{display:false}},
+        y:{position:"left", ticks:{color:tick, callback:v=>v+" m"}, grid:{color:grid}},
+        y1:{position:"right", beginAtZero:true, ticks:{color:tick, callback:v=>v+" s"}, grid:{display:false}}
+      }
+    },
+    plugins:[bgPlugin]
+  });
+}
+window.redibujarMar = () => renderMarChart(marFocoActivo);
+
+function _oniBadge(v){
+  if(v==null) return "neutral";
+  if(v>=0.5) return "alert";
+  if(v<=-0.5) return "warn";
+  return "ok";
+}
+function renderEnso(en){
+  const box = $("ensoBox"), chipEl = $("ensoChip"), note = $("ensoNote"), imp = $("ensoImpacto");
+  if(!box || !chipEl) return;
+  if(!en){
+    chip(chipEl,"neutral","Sin datos ENSO");
+    box.innerHTML = `<div class="tile"><div class="k">ENSO</div><div class="v">Pendiente</div><div class="s">Se generará en la próxima corrida.</div></div>`;
+    return;
+  }
+  const status = en.cpc_status || en.oni_categoria || "—";
+  const oni = en.oni_actual;
+  const n34 = en.nino34 != null ? en.nino34 : oni;
+  chip(chipEl, _oniBadge(oni), status);
+  const fecha = en.cpc_fecha || (en.actualizado ? new Date(en.actualizado).toLocaleDateString("es-CL") : "");
+  box.innerHTML = `
+    <div class="tile"><div class="k">Estado NOAA CPC</div><div class="v" style="font-size:16px;">${esc(status)}</div><div class="s">${esc(fecha)}</div></div>
+    <div class="tile"><div class="k">ONI (Niño-3.4, 3 meses)</div><div class="v">${oni!=null ? (oni>0?"+":"")+fmt(oni,2)+" °C" : "—"}</div><div class="s">${esc(en.oni_trimestre || "")} · ${esc(en.oni_categoria || "")}</div></div>
+    <div class="tile"><div class="k">Niño-3.4 mensual</div><div class="v">${n34!=null ? (n34>0?"+":"")+fmt(n34,1)+" °C" : "—"}</div><div class="s">Niño-3: ${fmt(en.nino3,1)} · Niño-1+2: ${fmt(en.nino12,1)}</div></div>
+    <div class="tile"><div class="k">Probabilidad El Niño</div><div class="v">${en.probabilidad_el_nino!=null ? en.probabilidad_el_nino + "%" : "—"}</div><div class="s">${esc(en.probabilidad_texto || "")}</div></div>
+  `;
+  if(note) note.textContent = en.synopsis ? en.synopsis : "Fuente: NOAA CPC y DMC.";
+  if(imp) imp.innerHTML = `
+    <p>${esc(en.synopsis || "")}</p>
+    <p style="margin-top:8px;"><b>Contexto Chile:</b> El Niño suele asociarse a inviernos más lluviosos en Chile central, lo que aumenta el combustible fino (pastos) y puede elevar el riesgo de incendios en el verano siguiente; también favorece temperaturas sobre lo normal en el norte y centro.</p>
+    ${en.dmc_link ? `<p style="margin-top:8px;"><a href="${esc(en.dmc_link)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--accent);">Abrir Boletín de Tendencias Climáticas DMC ↗</a></p>` : ""}
+  `;
+  cacheGlobal.enso = en;
+  renderEnsoChart(en);
+}
+function renderEnsoChart(en){
+  if(typeof Chart === "undefined") return;
+  const canvas = $("ensoChart");
+  const hist = en?.historial_oni || [];
+  if(!canvas || !hist.length) return;
+  const labels = hist.map(x => `${x.season} ${x.year}`);
+  const data = hist.map(x => x.anom);
+  if(ensoChart){ ensoChart.destroy(); ensoChart = null; }
+  const dark = document.documentElement.getAttribute("data-theme")==="dark";
+  const tick = dark ? "#a9b8cf" : "#5b6b82";
+  const grid = dark ? "rgba(255,255,255,.08)" : "rgba(15,23,42,.08)";
+  const bgPlugin = {
+    id:"bgColorEnso",
+    beforeDraw:(chart)=>{ const ctx=chart.ctx; const c=document.documentElement.getAttribute("data-theme")==="dark"?"#141e30":"#ffffff"; ctx.save(); ctx.globalCompositeOperation="destination-over"; ctx.fillStyle=c; ctx.fillRect(0,0,chart.width,chart.height); ctx.restore(); }
+  };
+  ensoChart = new Chart(canvas, {
+    type:"line",
+    data:{ labels, datasets:[
+      {label:"ONI (°C)", data, borderColor:"#2563eb", backgroundColor:"rgba(37,99,235,.15)", fill:true, tension:.35, pointRadius:2, borderWidth:2.5},
+      {label:"+0,5 El Niño", data:data.map(()=>0.5), borderColor:"#d64545", borderDash:[4,4], pointRadius:0, borderWidth:1},
+      {label:"−0,5 La Niña", data:data.map(()=>-0.5), borderColor:"#2563eb", borderDash:[4,4], pointRadius:0, borderWidth:1}
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false, animation:false,
+      plugins:{ legend:{labels:{color:tick, boxWidth:12, font:{size:10}}} },
+      scales:{ x:{ticks:{color:tick, maxRotation:0, font:{size:9}, autoSkip:true, maxTicksLimit:12}, grid:{display:false}},
+        y:{ticks:{color:tick, callback:v=>v+" °C"}, grid:{color:grid}, suggestedMin:-2.5, suggestedMax:3}
+      }
+    },
+    plugins:[bgPlugin]
+  });
+}
+window.redibujarEnso = () => renderEnsoChart(cacheGlobal.enso);
+
+async function cargarMarEnso(){
+  const res = await Promise.allSettled([leerJSON("mar.json"), leerJSON("enso.json")]);
+  const mar = res[0].status==="fulfilled" ? res[0].value : null;
+  const enso = res[1].status==="fulfilled" ? res[1].value : null;
+  cacheGlobal.mar = mar;
+  cacheGlobal.enso = enso;
+  renderMar(mar);
+  renderEnso(enso);
+}
+
 async function cargarTodoGlobal(){
   const resultados = await Promise.allSettled([
     leerJSON("sismos.json"), leerJSON("firms.json"), leerJSON("redmeteo.json"),
@@ -889,7 +1120,7 @@ const sel=$("comuna");
 Object.keys(COMUNAS).forEach(n=>{ const o=document.createElement("option"); o.value=n; o.textContent=n; sel.appendChild(o); });
 sel.value="Talca";
 sel.addEventListener("change",()=>{ cargarComuna(); cargarTodoGlobal(); });
-function refrescarTodo(){ cargarComuna(); cargarTodoGlobal(); }
+function refrescarTodo(){ cargarComuna(); cargarTodoGlobal();  cargarMarEnso(); }
 window.addEventListener("load",()=>{
   initThemeButton();
   initTabs();

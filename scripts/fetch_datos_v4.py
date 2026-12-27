@@ -878,6 +878,183 @@ def fetch_conaf():
     return eventos[:200]
 
 
+MAR_FOCOS = [
+    {"id": "maule", "nombre": "Maule / Constitución", "lat": -35.33, "lon": -72.42, "ww3_lat": -35.0, "ww3_lon": -72.5},
+    {"id": "biobio", "nombre": "Biobío / Concepción", "lat": -36.80, "lon": -73.10, "ww3_lat": -36.5, "ww3_lon": -73.5},
+    {"id": "rapa", "nombre": "Rapa Nui", "lat": -27.15, "lon": -109.43, "ww3_lat": -27.0, "ww3_lon": -109.5},
+]
+
+
+def _fetch_marine_openmeteo(lat, lon):
+    sets = [
+        "wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,wind_wave_height,wind_wave_direction,wind_wave_period,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl",
+        "wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,wind_wave_height,sea_surface_temperature",
+        "wave_height,wave_direction,wave_period,swell_wave_height,sea_surface_temperature",
+    ]
+    last_err = None
+    for vars_ in sets:
+        try:
+            return get_json("https://marine-api.open-meteo.com/v1/marine", {
+                "latitude": lat, "longitude": lon,
+                "timezone": "America/Santiago", "forecast_days": 3,
+                "hourly": vars_, "current": vars_,
+            }, timeout=25)
+        except Exception as e:
+            last_err = e
+    raise RuntimeError(describir_error(last_err))
+
+
+def _fetch_ww3(lat, lon):
+    base = "https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.json"
+    lon360 = lon % 360.0
+    now = datetime.now(timezone.utc)
+    start = (now - timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    end = (now + timedelta(hours=48)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    vars_ = "Thgt,Tper,Tdir,shgt,sper,sdir,whgt,wper,wdir"
+    queries = [
+        f"{vars_}[({start}):1:({end})][(0.0)][({lat:.1f})][({lon360:.1f})]",
+        f"{vars_}[({start}):1:({end})][({lat:.1f})][({lon360:.1f})]",
+    ]
+    last_err = None
+    for q in queries:
+        try:
+            d = get_json(f"{base}?{q}", timeout=30)
+            table = d.get("table") or {}
+            rows = table.get("rows") or []
+            cols = [c.lower() for c in (table.get("columnNames") or [])]
+            if not rows:
+                raise ValueError("WW3 sin filas")
+            data = dict(zip(cols, rows[-1]))
+            return {
+                "ok": True,
+                "h_sig": data.get("thgt"),
+                "periodo_pico": data.get("tper"),
+                "direccion_pico": data.get("tdir"),
+                "swell_h": data.get("shgt"),
+                "swell_periodo": data.get("sper"),
+                "swell_direccion": data.get("sdir"),
+                "wind_h": data.get("whgt"),
+                "wind_periodo": data.get("wper"),
+                "wind_direccion": data.get("wdir"),
+                "tiempo": data.get("time"),
+                "punto": {"lat": lat, "lon": lon},
+            }
+        except Exception as e:
+            last_err = e
+    return {"ok": False, "error": describir_error(last_err)}
+
+
+def fetch_mar():
+    out = []
+    for f in MAR_FOCOS:
+        item = {**f}
+        try:
+            item["openmeteo"] = _fetch_marine_openmeteo(f["lat"], f["lon"])
+            item["openmeteo_ok"] = True
+        except Exception as e:
+            item["openmeteo"] = None
+            item["openmeteo_ok"] = False
+            item["openmeteo_error"] = describir_error(e)
+        item["ww3"] = _fetch_ww3(f["ww3_lat"], f["ww3_lon"])
+        out.append(item)
+    return out
+
+
+def _enso_categoria(anom):
+    if anom is None:
+        return "desconocido"
+    if anom >= 2.0:
+        return "El Niño muy fuerte"
+    if anom >= 1.5:
+        return "El Niño fuerte"
+    if anom >= 1.0:
+        return "El Niño moderado"
+    if anom >= 0.5:
+        return "El Niño débil"
+    if anom <= -2.0:
+        return "La Niña muy fuerte"
+    if anom <= -1.5:
+        return "La Niña fuerte"
+    if anom <= -1.0:
+        return "La Niña moderada"
+    if anom <= -0.5:
+        return "La Niña débil"
+    return "Neutral"
+
+
+def fetch_enso():
+    out = {"actualizado": datetime.now().astimezone().isoformat(timespec="seconds")}
+    # ONI histórico
+    oni_rows = []
+    try:
+        r = _get("https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt", timeout=20)
+        toks = r.text.split()
+        for i in range(0, len(toks) - 3, 4):
+            seas, yr, total, anom = toks[i], toks[i + 1], toks[i + 2], toks[i + 3]
+            if seas in ("DJF", "JFM", "FMA", "MAM", "AMJ", "MJJ", "JJA", "JAS", "ASO", "SON", "OND", "NDJ"):
+                try:
+                    oni_rows.append({"season": seas, "year": int(yr), "anom": float(anom)})
+                except Exception:
+                    pass
+    except Exception as e:
+        out["error_oni"] = describir_error(e)
+    if oni_rows:
+        out["oni_actual"] = oni_rows[-1]["anom"]
+        out["oni_trimestre"] = f'{oni_rows[-1]["season"]} {oni_rows[-1]["year"]}'
+        out["oni_categoria"] = _enso_categoria(out["oni_actual"])
+        out["historial_oni"] = oni_rows[-36:]
+    # CPC diagnóstico
+    try:
+        r = _get("https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc_Sp.shtml", timeout=20)
+        txt = limpiar_html(r.text)
+        m = re.search(r"(\d{1,2}\s+de\s+\w+\s+de\s+\d{4})", txt)
+        out["cpc_fecha"] = m.group(1) if m else None
+        low = txt.lower()
+        if "advertencia de el niño" in low or "el niño advisory" in low:
+            out["cpc_status"] = "El Niño Advisory (Advertencia de El Niño)"
+        elif "advertencia de la niña" in low or "la niña advisory" in low:
+            out["cpc_status"] = "La Niña Advisory (Advertencia de La Niña)"
+        elif "vigilancia de el niño" in low:
+            out["cpc_status"] = "El Niño Watch (Vigilancia de El Niño)"
+        elif "vigilancia de la niña" in low:
+            out["cpc_status"] = "La Niña Watch (Vigilancia de La Niña)"
+        else:
+            out["cpc_status"] = "Neutral / sin advertencia"
+        m3 = re.search(r"Niño-3\s+y\s+Niño-1\+2[^+\-]*([+-]?\d+[.,]\d+)\s*°C\s*y\s*([+-]?\d+[.,]\d+)\s*°C", txt, re.I)
+        if m3:
+            out["nino3"] = parse_float(m3.group(1))
+            out["nino12"] = parse_float(m3.group(2))
+        m34 = re.search(r"Niño-3\.4[^+\-]*([+-]?\d+[.,]\d+)\s*°C", txt, re.I)
+        if m34:
+            out["nino34"] = parse_float(m34.group(1))
+        m4 = re.search(r"Niño-4[^+\-]*([+-]?\d+[.,]\d+)\s*°C", txt, re.I)
+        if m4:
+            out["nino4"] = parse_float(m4.group(1))
+        mp = re.search(r"(?:probabilidad[^.]{0,80}?|mayor al)\s*(\d+)\s*%", txt, re.I)
+        if mp:
+            out["probabilidad_el_nino"] = int(mp.group(1))
+        ms = re.search(r"Sinopsis:\s*(.*?)(?:Durante|Los índices|El índice|$)", txt, re.S)
+        if ms:
+            out["synopsis"] = re.sub(r"\s+", " ", ms.group(1)).strip()[:600]
+    except Exception as e:
+        out["error_cpc"] = describir_error(e)
+    # DMC
+    dmc_url = "https://climatologia.meteochile.gob.cl/publicaciones/boletinTendenciasClimaticas/boletinTendenciasClimaticas-202611.pdf"
+    try:
+        r = _get("https://climatologia.meteochile.gob.cl/", timeout=15)
+        m = re.search(r"boletinTendenciasClimaticas-(\d{6})\.pdf", r.text)
+        if m:
+            dmc_url = f"https://climatologia.meteochile.gob.cl/publicaciones/boletinTendenciasClimaticas/boletinTendenciasClimaticas-{m.group(1)}.pdf"
+    except Exception:
+        pass
+    out["dmc_link"] = dmc_url
+    if out.get("nino34") is None:
+        out["nino34"] = out.get("oni_actual")
+    if out.get("cpc_status") is None:
+        out["cpc_status"] = out.get("oni_categoria", "—")
+    return out
+
+
 def main():
     ahora = datetime.now().astimezone().isoformat(timespec="seconds")
     estado = {"actualizado": ahora, "fuentes": {}}
@@ -1019,6 +1196,23 @@ def main():
         estado["fuentes"]["conaf"] = "error: " + describir_error(e)
         if not (DATA / "conaf.json").exists():
             guardar("conaf.json", {"actualizado": None, "eventos": []})
+
+    # MAR y ENSO
+    try:
+        guardar("mar.json", {"actualizado": ahora, "focos": fetch_mar()})
+        estado["fuentes"]["mar"] = "ok"
+    except Exception as e:
+        estado["fuentes"]["mar"] = "error: " + describir_error(e)
+        if not (DATA / "mar.json").exists():
+            guardar("mar.json", {"actualizado": ahora, "focos": []})
+
+    try:
+        guardar("enso.json", fetch_enso())
+        estado["fuentes"]["enso"] = "ok"
+    except Exception as e:
+        estado["fuentes"]["enso"] = "error: " + describir_error(e)
+        if not (DATA / "enso.json").exists():
+            guardar("enso.json", {"actualizado": ahora, "error": describir_error(e)})
 
     guardar("estado.json", estado)
     errores = sum(1 for v in estado["fuentes"].values() if not str(v).startswith("ok") and not str(v).startswith("parcial"))
