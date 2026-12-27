@@ -208,7 +208,15 @@
       <h2>Indicadores clave</h2>
       <div class="grid g4" id="indBox"></div>
       <p class="note" id="indNote">Indicadores calculados desde el pronóstico y CAMS.</p>
+    </div>    <div class="card">
+      <div class="row">
+        <h2 style="margin:0;">☀️ Sol y astronomía</h2>
+        <span class="chip neutral" id="solChip">—</span>
+      </div>
+      <div class="grid g4" id="solBox" style="margin-top:10px;"></div>
+      <p class="note">Horas locales. Salida/puesta de sol y duración del día de Open-Meteo; fase lunar calculada localmente.</p>
     </div>
+
     <div class="card">
       <h2>Pronóstico 10 días</h2>
       <div class="forecast" id="forecastBox"><div class="muted">Cargando…</div></div>
@@ -518,7 +526,7 @@ function renderMapaViento(v){ if(!map) return; grupos.viento.clearLayers(); (v?.
 function renderMapaVolcanes(al){ if(!map) return; grupos.volcanes.clearLayers(); const info=al?.fuentes?.sernageomin?.info||""; const conAlerta=al?.fuentes?.sernageomin?.estado==="con_alerta"; VOLCANES.forEach(v=>{ L.circleMarker([v.lat,v.lon],{radius:6,color:conAlerta?"#d64545":"#1f9d55",fillColor:conAlerta?"#d64545":"#1f9d55",fillOpacity:.8}).bindPopup(`<b>${esc(v.nombre)}</b><br>${esc(info)}`).addTo(grupos.volcanes); }); }
 function renderMapaConaf(c){ if(!map || !grupos.conaf) return; grupos.conaf.clearLayers(); (c?.eventos||[]).forEach(e=>{ if(e.lat==null || e.lon==null) return; L.circleMarker([e.lat,e.lon],{radius:6,color:"#d64545",fillColor:"#ff6b35",fillOpacity:.9}).bindPopup(`<b>🔥 ${esc(e.nombre||"Incendio CONAF")}</b><br>${esc(e.comuna||"")} ${esc(e.region||"")}<br>${e.superficie_ha!=null?fmt(e.superficie_ha,1)+" ha":""}`).addTo(grupos.conaf); }); }
 
-async function fetchOpenMeteoDirecto(c){ const url=`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&timezone=America/Santiago&forecast_days=10&hourly=uv_index,temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,cloud_cover&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,et0_fao_evapotranspiration,uv_index_max,wind_speed_10m_max,wind_gusts_10m_max`; const r=await fetch(url); if(!r.ok) throw new Error("Open-Meteo "+r.status); return r.json(); }
+async function fetchOpenMeteoDirecto(c){ const url=`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&timezone=America/Santiago&forecast_days=10&hourly=uv_index,temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,cloud_cover&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,et0_fao_evapotranspiration,uv_index_max,sunrise,sunset,daylight_duration,sunshine_duration,wind_speed_10m_max,wind_gusts_10m_max`; const r=await fetch(url); if(!r.ok) throw new Error("Open-Meteo "+r.status); return r.json(); }
 async function fetchAireDirecto(c){ const url=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${c.lat}&longitude=${c.lon}&current=pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,aerosol_optical_depth,dust,uv_index,us_aqi,european_aqi&timezone=America/Santiago`; const r=await fetch(url); if(!r.ok) throw new Error("Aire "+r.status); return r.json(); }
 async function fetchOleajeDirecto(c){ const url=`https://marine-api.open-meteo.com/v1/marine?latitude=${c.lat}&longitude=${c.lon}&current=wave_height,wave_period,wave_direction,swell_wave_height,sea_surface_temperature&timezone=America/Santiago`; const r=await fetch(url); if(!r.ok) throw new Error("Oleaje "+r.status); return r.json(); }
 function indicadoresDesde(om){ const d=om.daily,cur=om.current; const heladas=d.temperature_2m_min.slice(0,3).filter(t=>t!==null&&t<2).length; const et0=d.et0_fao_evapotranspiration.slice(0,7).reduce((a,x)=>a+(x||0),0); const lluvia=d.precipitation_sum.slice(0,7).reduce((a,x)=>a+(x||0),0); return {noches_con_helada_3d:heladas,evapotranspiracion_7d_mm:Math.round(et0*10)/10,lluvia_pronostico_7d_mm:Math.round(lluvia*10)/10,balance_hidrico_7d_mm:Math.round((lluvia-et0)*10)/10,uv_maximo_hoy:d.uv_index_max[0],riesgo_incendio_simple:cur.temperature_2m>=28&&cur.relative_humidity_2m<=25&&cur.wind_speed_10m>=20}; }
@@ -576,6 +584,58 @@ function renderAire(comuna,aire,oleaje){
   }
   $("airBox").innerHTML=tiles.join("");
 }
+
+function faseLunar(fecha){
+  const ref = Date.UTC(2000, 0, 6, 18, 14, 0);
+  const synodic = 29.530588853 * 86400000;
+  const diff = fecha.getTime() - ref;
+  let age = (diff % synodic) / 86400000;
+  if(age < 0) age += 29.530588853;
+  const phase = age / 29.530588853;
+  let nombre;
+  if(phase < 0.03 || phase >= 0.97) nombre = "Luna nueva";
+  else if(phase < 0.22) nombre = "Creciente";
+  else if(phase < 0.28) nombre = "Cuarto creciente";
+  else if(phase < 0.47) nombre = "Gibosa creciente";
+  else if(phase < 0.53) nombre = "Luna llena";
+  else if(phase < 0.72) nombre = "Gibosa menguante";
+  else if(phase < 0.78) nombre = "Cuarto menguante";
+  else nombre = "Menguante";
+  const iluminacion = Math.round((1 - Math.cos(2 * Math.PI * phase)) / 2 * 100);
+  return { edad: age, fase: nombre, iluminacion };
+}
+function renderSol(om, comuna, actualizado){
+  const box = $("solBox"), chipEl = $("solChip");
+  if(!box || !chipEl) return;
+  const d = om && om.daily;
+  if(!d || !d.sunrise || !d.sunset || !d.sunrise.length || !d.sunset.length){
+    chip(chipEl, "neutral", "Sin datos solares");
+    box.innerHTML = `<div class="tile"><div class="k">Sol</div><div class="v">No disponible</div><div class="s">Open-Meteo no entregó sunrise/sunset.</div></div>`;
+    return;
+  }
+  const i = 0;
+  const sunrise = new Date(d.sunrise[i]);
+  const sunset = new Date(d.sunset[i]);
+  const ahora = new Date();
+  const esDia = ahora >= sunrise && ahora <= sunset;
+  const fmtHora = dt => dt.toLocaleTimeString("es-CL", {hour:"2-digit", minute:"2-digit", hour12:false});
+  const durSeg = d.daylight_duration && d.daylight_duration[i];
+  const durH = durSeg != null ? Math.floor(durSeg / 3600) : null;
+  const durM = durSeg != null ? Math.round((durSeg % 3600) / 60) : null;
+  const mediodia = new Date((sunrise.getTime() + sunset.getTime()) / 2);
+  const luna = faseLunar(ahora);
+
+  chipEl.className = "chip " + (esDia ? "warn" : "neutral");
+  chipEl.textContent = esDia ? "☀️ Es de día" : "🌙 Es de noche";
+
+  box.innerHTML = `
+    <div class="tile"><div class="k">Salida del sol</div><div class="v">${fmtHora(sunrise)}</div><div class="s">${esDia ? "Ya salió" : "Próxima salida"}</div></div>
+    <div class="tile"><div class="k">Puesta del sol</div><div class="v">${fmtHora(sunset)}</div><div class="s">${esDia ? "Hoy" : "Ya se puso"}</div></div>
+    <div class="tile"><div class="k">Duración del día</div><div class="v">${durH != null ? durH + " h " + durM + " min" : "—"}</div><div class="s">Mediodía solar ${fmtHora(mediodia)}</div></div>
+    <div class="tile"><div class="k">Fase lunar</div><div class="v">${luna.fase}</div><div class="s">Edad ${fmt(luna.edad,1)} d · ${luna.iluminacion}% iluminada</div></div>
+  `;
+}
+
 function renderModelos(met){
   if(!met){ $("modeloBox").textContent=""; return; }
   const hora=met.hora_modelo?new Date(met.hora_modelo).toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false}):"";
