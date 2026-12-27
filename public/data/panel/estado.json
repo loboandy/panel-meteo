@@ -1,8 +1,8 @@
 {
-  "actualizado": "2026-12-27T01:48:57+00:00",
+  "actualizado": "2026-12-27T02:20:30+00:00",
   "fuentes": {
     "redmeteo": "ok",
-    "firms": "error: HTTPError: 400 Client Error: Bad Request for url: https://firms.modaps.eosdis.nasa.gov/api/area/csv/Tu%20clave%20de%20NASA%20FIRMS%20(la%20misma%20que%20tienes%20en%20~/Proyectos/sismos/.env)/VIIRS_SNPP_NRT/-74.0,-38.0,-70.5,-34.5/1",
+    "firms": "ok",
     "sismos": "parcial: csn: HTTPError: 403 Client Error: Forbidden for url: https://api.gael.cloud/general/public/sismos",
     "osm": "ok",
     "inia": "ok",
@@ -18,7 +18,7 @@
     "openmeteo/Río Claro": "ok",
     "met_no/Río Claro": "ok",
     "aire/Río Claro": "ok",
-    "openmeteo/Molina": "ok",
+    "openmeteo/Molina": "error: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)",
     "met_no/Molina": "ok",
     "aire/Molina": "ok",
     "openmeteo/Curicó": "ok",
@@ -31,7 +31,7 @@
     "openmeteo/Chillán": "ok",
     "met_no/Chillán": "ok",
     "aire/Chillán": "ok",
-    "openmeteo/Talcahuano": "ok",
+    "openmeteo/Talcahuano": "error: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)",
     "met_no/Talcahuano": "ok",
     "aire/Talcahuano": "ok",
     "oleaje/Talcahuano": "ok",
