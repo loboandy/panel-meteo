@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T04:49:26+00:00",
+  "actualizado": "2026-12-27T05:15:46+00:00",
   "eventos": [
     {
       "mag": 4.7,
@@ -11,6 +11,17 @@
       "depth": 112.964,
       "source": "USGS",
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8rj"
+    },
+    {
+      "mag": 4.4,
+      "place": "8 km W of Colbún, Chile",
+      "time": "2026-12-27T00:48:10.903000+00:00",
+      "ts": 1798332490.903,
+      "lat": -35.686,
+      "lon": -71.495,
+      "depth": 104.18,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8r0"
     },
     {
       "mag": 4.0,

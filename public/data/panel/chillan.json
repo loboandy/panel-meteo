@@ -12,7 +12,7 @@
   "openmeteo": {
     "latitude": -36.59051,
     "longitude": -72.09424,
-    "generationtime_ms": 0.7343292236328125,
+    "generationtime_ms": 0.41687488555908203,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -27,11 +27,11 @@
       "weather_code": "wmo code"
     },
     "current": {
-      "time": "2026-12-27T01:45",
+      "time": "2026-12-27T02:15",
       "interval": 900,
-      "temperature_2m": 15.7,
-      "relative_humidity_2m": 79,
-      "wind_speed_10m": 20.7,
+      "temperature_2m": 15.4,
+      "relative_humidity_2m": 80,
+      "wind_speed_10m": 20.3,
       "wind_direction_10m": 201,
       "weather_code": 0
     },
@@ -723,12 +723,12 @@
     "uv_maximo_hoy": 9.2,
     "riesgo_incendio_simple": false
   },
-  "actualizado": "2026-12-27T04:49:26+00:00",
+  "actualizado": "2026-12-27T05:15:46+00:00",
   "met_no": {
-    "temperatura": 16.3,
-    "viento_ms": 6.5,
-    "humedad": 76.7,
-    "hora_modelo": "2026-12-27T04:00:00Z"
+    "temperatura": 15.6,
+    "viento_ms": 6.3,
+    "humedad": 80.6,
+    "hora_modelo": "2026-12-27T05:00:00Z"
   },
   "hourly": {
     "latitude": -36.59051,
@@ -1496,7 +1496,7 @@
   "calidad_aire": {
     "latitude": -36.6,
     "longitude": -72.1,
-    "generationtime_ms": 0.4279613494873047,
+    "generationtime_ms": 0.3148317337036133,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -1506,30 +1506,21 @@
       "interval": "seconds",
       "pm10": "μg/m³",
       "pm2_5": "μg/m³",
-      "carbon_monoxide": "μg/m³",
-      "nitrogen_dioxide": "μg/m³",
-      "sulphur_dioxide": "μg/m³",
-      "ozone": "μg/m³",
-      "aerosol_optical_depth": "",
-      "dust": "μg/m³",
       "uv_index": "",
       "us_aqi": "USAQI",
       "european_aqi": "EAQI"
     },
     "current": {
-      "time": "2026-12-27T01:00",
+      "time": "2026-12-27T02:00",
       "interval": 3600,
-      "pm10": 4.1,
-      "pm2_5": 3.0,
-      "carbon_monoxide": 80.0,
-      "nitrogen_dioxide": 2.1,
-      "sulphur_dioxide": 1.0,
-      "ozone": 25.0,
-      "aerosol_optical_depth": 0.03,
-      "dust": 0.0,
+      "pm10": 2.9,
+      "pm2_5": 2.3,
       "uv_index": 0.0,
-      "us_aqi": 17,
-      "european_aqi": 12
+      "us_aqi": 16,
+      "european_aqi": 9
     }
-  }
+  },
+  "avisos": [
+    "hourly: se usó último dato válido"
+  ]
 }
