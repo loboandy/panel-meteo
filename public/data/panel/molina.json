@@ -189,7 +189,7 @@
   "calidad_aire": {
     "latitude": -35.1,
     "longitude": -71.299995,
-    "generationtime_ms": 0.34332275390625,
+    "generationtime_ms": 0.453948974609375,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -210,19 +210,22 @@
       "european_aqi": "EAQI"
     },
     "current": {
-      "time": "2026-12-26T23:00",
+      "time": "2026-12-27T00:00",
       "interval": 3600,
-      "pm10": 4.6,
+      "pm10": 4.4,
       "pm2_5": 3.8,
       "carbon_monoxide": 93.0,
-      "nitrogen_dioxide": 4.9,
-      "sulphur_dioxide": 0.6,
-      "ozone": 27.0,
+      "nitrogen_dioxide": 5.7,
+      "sulphur_dioxide": 0.5,
+      "ozone": 21.0,
       "aerosol_optical_depth": 0.03,
       "dust": 0.0,
       "uv_index": 0.0,
-      "us_aqi": 24,
+      "us_aqi": 22,
       "european_aqi": 15
     }
-  }
+  },
+  "avisos": [
+    "openmeteo: se usó último dato válido"
+  ]
 }

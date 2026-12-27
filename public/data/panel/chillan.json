@@ -12,7 +12,7 @@
   "openmeteo": {
     "latitude": -36.59051,
     "longitude": -72.09424,
-    "generationtime_ms": 0.3495216369628906,
+    "generationtime_ms": 0.35881996154785156,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -27,11 +27,11 @@
       "weather_code": "wmo code"
     },
     "current": {
-      "time": "2026-12-26T23:45",
+      "time": "2026-12-27T00:00",
       "interval": 900,
-      "temperature_2m": 17.3,
-      "relative_humidity_2m": 70,
-      "wind_speed_10m": 21.5,
+      "temperature_2m": 17.1,
+      "relative_humidity_2m": 71,
+      "wind_speed_10m": 21.4,
       "wind_direction_10m": 201,
       "weather_code": 0
     },
@@ -49,7 +49,6 @@
     },
     "daily": {
       "time": [
-        "2026-12-26",
         "2026-12-27",
         "2026-12-28",
         "2026-12-29",
@@ -58,10 +57,10 @@
         "2027-01-01",
         "2027-01-02",
         "2027-01-03",
-        "2027-01-04"
+        "2027-01-04",
+        "2027-01-05"
       ],
       "weather_code": [
-        45,
         0,
         45,
         3,
@@ -70,10 +69,10 @@
         0,
         0,
         3,
-        3
+        3,
+        0
       ],
       "temperature_2m_max": [
-        24.8,
         29.5,
         29.1,
         27.1,
@@ -82,10 +81,10 @@
         34.5,
         32.8,
         29.9,
-        28.8
+        28.8,
+        32.4
       ],
       "temperature_2m_min": [
-        11.1,
         13.5,
         14.8,
         12.7,
@@ -94,7 +93,8 @@
         14.0,
         14.4,
         14.0,
-        14.5
+        14.5,
+        14.8
       ],
       "precipitation_sum": [
         0.0,
@@ -109,7 +109,7 @@
         0.0
       ],
       "precipitation_probability_max": [
-        43,
+        0,
         0,
         0,
         0,
@@ -121,7 +121,6 @@
         0
       ],
       "et0_fao_evapotranspiration": [
-        6.19,
         6.5,
         6.98,
         6.87,
@@ -130,10 +129,10 @@
         6.82,
         6.53,
         5.95,
-        6.19
+        6.19,
+        6.93
       ],
       "uv_index_max": [
-        9.25,
         9.2,
         9.25,
         8.85,
@@ -142,10 +141,10 @@
         9.25,
         9.3,
         8.25,
-        9.05
+        9.05,
+        9.25
       ],
       "wind_speed_10m_max": [
-        26.7,
         21.4,
         18.0,
         21.0,
@@ -154,10 +153,10 @@
         13.0,
         11.4,
         13.9,
-        14.8
+        14.8,
+        17.1
       ],
       "wind_gusts_10m_max": [
-        55.1,
         41.0,
         34.2,
         38.2,
@@ -166,20 +165,21 @@
         41.8,
         46.8,
         44.6,
-        41.8
+        41.8,
+        37.4
       ]
     }
   },
   "indicadores": {
     "noches_con_helada_3d": 0,
-    "evapotranspiracion_7d_mm": 47.5,
+    "evapotranspiracion_7d_mm": 47.8,
     "lluvia_pronostico_7d_mm": 0.0,
-    "balance_hidrico_7d_mm": -47.5,
+    "balance_hidrico_7d_mm": -47.8,
     "dato_incompleto": false,
-    "uv_maximo_hoy": 9.25,
+    "uv_maximo_hoy": 9.2,
     "riesgo_incendio_simple": false
   },
-  "actualizado": "2026-12-27T02:49:29+00:00",
+  "actualizado": "2026-12-27T03:00:46+00:00",
   "met_no": {
     "temperatura": 18.0,
     "viento_ms": 7.0,
@@ -189,7 +189,7 @@
   "calidad_aire": {
     "latitude": -36.6,
     "longitude": -72.1,
-    "generationtime_ms": 0.4107952117919922,
+    "generationtime_ms": 0.30219554901123047,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -210,19 +210,19 @@
       "european_aqi": "EAQI"
     },
     "current": {
-      "time": "2026-12-26T23:00",
+      "time": "2026-12-27T00:00",
       "interval": 3600,
-      "pm10": 4.4,
-      "pm2_5": 3.2,
-      "carbon_monoxide": 85.0,
-      "nitrogen_dioxide": 1.9,
+      "pm10": 4.2,
+      "pm2_5": 3.1,
+      "carbon_monoxide": 82.0,
+      "nitrogen_dioxide": 2.0,
       "sulphur_dioxide": 1.0,
-      "ozone": 30.0,
+      "ozone": 27.0,
       "aerosol_optical_depth": 0.03,
       "dust": 0.0,
       "uv_index": 0.0,
       "us_aqi": 18,
-      "european_aqi": 13
+      "european_aqi": 12
     }
   }
 }
