@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-Recolector v4 — Panel Meteorológico y Geofísico.
-Incluye: Open-Meteo, MET Norway, CAMS (aire), oleaje, FIRMS, sismos USGS+EMSC+CSN/Gael,
-alertas MeteoChile/SENAPRED/RedMeteo/SHOA/NOAA/EMSC/SERNAGEOMIN, RedMeteo scraping,
-OSM Overpass, INIA (metadatos), Copernicus/GDACS y grilla de viento.
+Panel Meteorológico — Maule · Biobío · Rapa Nui.
+Recolector unificado: clima, Sol, Meteograma (hourly), Agro, Mar/NOAA WW3,
+Mareas, Armada, Montaña, SINCA, SERNAGEOMIN, DMC RSS, CSN/USGS/EMSC,
+CONAF, FIRMS, METAR, RedMeteo, OSM, INIA, ENSO, CONAF WMS y alertas.
 """
-import csv
-import os, html, io, json, math, re, time, unicodedata
+import csv, html, io, json, math, os, re, subprocess, time, unicodedata
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -14,12 +13,11 @@ from zoneinfo import ZoneInfo
 import requests
 
 BASE = Path(__file__).resolve().parent.parent
-PUBLIC = BASE / "public"
-DATA = PUBLIC / "data" / "panel"
+DATA = BASE / "public" / "data" / "panel"
 ENV_FILE = BASE / ".env"
+TZ = ZoneInfo("America/Santiago")
 TIMEOUT = 20
-REINTENTOS = 2
-PAUSA = 1.0
+HEADERS = {"User-Agent": "PanelMeteoCL/4.0 (contacto@localhost)"}
 
 def load_env(path):
     env = {}
@@ -35,11 +33,9 @@ ENV = load_env(ENV_FILE)
 for _k in ("FIRMS_KEY", "CONTACT_EMAIL", "DMC_TOKEN", "RNVV_API_KEY"):
     if os.environ.get(_k):
         ENV[_k] = os.environ[_k]
-FIRMS_KEY = ENV.get("FIRMS_KEY", "")
-DMC_TOKEN = ENV.get("DMC_TOKEN", "")
-RNVV_API_KEY = ENV.get("RNVV_API_KEY", "")
-CONTACT = ENV.get("CONTACT_EMAIL", "contacto@localhost")
-HEADERS = {"User-Agent": f"PanelMeteoCL/2.0 ({CONTACT})"}
+FIRMS_KEY = ENV.get("FIRMS_KEY", "").strip()
+if ENV.get("CONTACT_EMAIL"):
+    HEADERS["User-Agent"] = f"PanelMeteoCL/4.0 ({ENV['CONTACT_EMAIL']})"
 
 COMUNAS = {
     "Talca":        {"lat": -35.4264, "lon": -71.6554, "costera": False},
@@ -54,9 +50,13 @@ COMUNAS = {
     "Concepción":   {"lat": -36.83,   "lon": -73.05,   "costera": True},
     "Rapa Nui":     {"lat": -27.15,   "lon": -109.43,  "costera": True},
 }
-BBOXS_FIRMS = [
-    (-74.0, -38.0, -70.5, -34.5),
-    (-110.0, -28.0, -108.5, -26.0),
+BBOXS_FIRMS = [(-74.0, -38.0, -70.5, -34.5), (-110.0, -28.0, -108.5, -26.0)]
+METAR_IDS = [
+    {"icao": "SCTL", "nombre": "Talca / Panguilemo", "zona": "Maule", "lat": -35.42, "lon": -71.62},
+    {"icao": "SCIC", "nombre": "Curicó / General Freire", "zona": "Maule", "lat": -34.97, "lon": -71.22},
+    {"icao": "SCIE", "nombre": "Concepción / Carriel Sur", "zona": "Biobío", "lat": -36.77, "lon": -73.06},
+    {"icao": "SCCH", "nombre": "Chillán", "zona": "Ñuble", "lat": -36.58, "lon": -72.03},
+    {"icao": "SCIP", "nombre": "Rapa Nui / Mataveri", "zona": "Valparaíso (insular)", "lat": -27.16, "lon": -109.42},
 ]
 REDMETEO = [
     {"nombre": "Hualpén — Faro Punta Hualpén", "codigo": "RMCL0139", "lat": -36.80, "lon": -73.15},
@@ -69,45 +69,39 @@ INIA = [
     {"nombre": "Santa Rita — Porvenir",  "zona": "Maule (Molina)",    "url": "https://agromet.cl"},
 ]
 VOLCANES = [
-    {"nombre": "Descabezado Grande", "lat": -35.58, "lon": -70.75},
-    {"nombre": "Cerro Azul", "lat": -35.65, "lon": -70.76},
-    {"nombre": "Nevados de Chillán", "lat": -36.86, "lon": -71.38},
-    {"nombre": "Copahue", "lat": -37.85, "lon": -71.17},
-    {"nombre": "Planchón-Peteroa", "lat": -35.24, "lon": -70.57},
+    {"nombre": "Descabezado Grande", "lat": -35.58, "lon": -70.75, "elev": 3000},
+    {"nombre": "Cerro Azul", "lat": -35.65, "lon": -70.76, "elev": 3000},
+    {"nombre": "Nevados de Chillán", "lat": -36.86, "lon": -71.38, "elev": 2500},
+    {"nombre": "Copahue", "lat": -37.85, "lon": -71.17, "elev": 2500},
+    {"nombre": "Planchón-Peteroa", "lat": -35.24, "lon": -70.57, "elev": 3000},
+]
+MAR_FOCOS = [
+    {"id": "maule", "nombre": "Maule / Constitución", "lat": -35.33, "lon": -72.42, "ww3_lat": -35.0, "ww3_lon": -72.5},
+    {"id": "biobio", "nombre": "Biobío / Concepción", "lat": -36.80, "lon": -73.10, "ww3_lat": -36.5, "ww3_lon": -73.5},
+    {"id": "rapa", "nombre": "Rapa Nui", "lat": -27.15, "lon": -109.43, "ww3_lat": -27.0, "ww3_lon": -109.5},
 ]
 FUENTES_ALERTA = ["meteochile", "onemi", "redmeteo", "shoa", "noaa_tsunami", "emsc", "sernageomin"]
+REGIONES = ["Maule", "Biobío", "Biobio", "Ñuble", "Valparaíso", "Valparaiso", "Rapa Nui"]
 
-def limpiar(texto):
-    if FIRMS_KEY:
-        texto = texto.replace(FIRMS_KEY, "***")
-    return texto
+def limpiar(txt):
+    return txt.replace(FIRMS_KEY, "***") if FIRMS_KEY else txt
 
 def describir_error(e):
-    return limpiar(f"{type(e).__name__}: {e}")
+    s = limpiar(f"{type(e).__name__}: {e}")
+    if "Timeout" in s or "timed out" in s.lower() or "Max retries" in s:
+        return "Timeout de conexión"
+    if "500 Server Error" in s:
+        return "Error 500 del servidor remoto"
+    if "403" in s or "405" in s:
+        return "Bloqueo HTTP 403/405"
+    return s[:180]
+
+def slug_id(nombre):
+    s = unicodedata.normalize("NFKD", nombre).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-zA-Z0-9]+", "-", s).strip("-").lower()
 
 def slug(nombre):
-    s = unicodedata.normalize("NFKD", nombre).encode("ascii", "ignore").decode()
-    s = re.sub(r"[^a-zA-Z0-9]+", "-", s).strip("-").lower()
-    return s + ".json"
-
-def _get(url, params=None, timeout=TIMEOUT):
-    for intento in range(REINTENTOS + 1):
-        try:
-            r = requests.get(url, params=params, headers=HEADERS, timeout=timeout)
-        except requests.RequestException:
-            if intento == REINTENTOS:
-                raise
-            time.sleep(2 ** (intento + 1))
-            continue
-        if r.status_code >= 500 and intento < REINTENTOS:
-            time.sleep(2 ** (intento + 1))
-            continue
-        r.raise_for_status()
-        return r
-    raise RuntimeError("agotados los reintentos")
-
-def get_json(url, params=None, timeout=TIMEOUT):
-    return _get(url, params, timeout).json()
+    return slug_id(nombre) + ".json"
 
 def limpiar_html(h):
     h = re.sub(r"<script.*?</script>|<style.*?</style>", " ", h, flags=re.S | re.I)
@@ -115,689 +109,25 @@ def limpiar_html(h):
     return re.sub(r"\s+", " ", html.unescape(h)).strip()
 
 def parse_float(s):
-    try:
-        return float(str(s).replace(",", "."))
-    except Exception:
-        return None
+    if s is None: return None
+    try: return float(str(s).replace(",", ".").strip())
+    except Exception: return None
 
-# ---------- CLIMA ----------
-def fetch_openmeteo(lat, lon):
-    return get_json("https://api.open-meteo.com/v1/forecast", {
-        "latitude": lat, "longitude": lon,
-        "timezone": "America/Santiago", "forecast_days": 10,
-        "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code",
-        "hourly": "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,uv_index,cloud_cover,snowfall,snow_depth",
-        "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,"
-                 "precipitation_probability_max,et0_fao_evapotranspiration,uv_index_max,"
-                 "sunrise,sunset,daylight_duration,sunshine_duration,"
-                 "wind_speed_10m_max,wind_gusts_10m_max",
-    })
-
-
-def validar_openmeteo(om):
-    cur, d = om.get("current"), om.get("daily")
-    if not isinstance(cur, dict) or not isinstance(d, dict):
-        raise ValueError("respuesta sin current/daily")
-    n = len(d.get("time", []))
-    if n < 7:
-        raise ValueError(f"pronóstico con solo {n} días")
-    for k in ("temperature_2m_max", "temperature_2m_min", "precipitation_sum",
-              "et0_fao_evapotranspiration", "uv_index_max", "weather_code"):
-        if k not in d or len(d[k]) != n:
-            raise ValueError(f"campo {k} ausente")
-    t = cur.get("temperature_2m")
-    if t is None or not (-50 <= t <= 50):
-        raise ValueError(f"temperatura fuera de rango: {t}")
-    return om
-
-def fetch_openmeteo_hourly(lat, lon):
-    return get_json("https://api.open-meteo.com/v1/forecast", {
-        "latitude": lat, "longitude": lon,
-        "timezone": "America/Santiago", "forecast_days": 3,
-        "hourly": "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,uv_index,cloud_cover",
-    })
-
-
-def fetch_met(lat, lon):
-    d = get_json("https://api.met.no/weatherapi/locationforecast/2.0/compact",
-                 {"lat": round(lat, 4), "lon": round(lon, 4)})
-    s = d["properties"]["timeseries"][0]
-    det = s["data"]["instant"]["details"]
-    return {"temperatura": det.get("air_temperature"), "viento_ms": det.get("wind_speed"),
-            "humedad": det.get("relative_humidity"), "hora_modelo": s["time"]}
-
-def fetch_calidad_aire(lat, lon):
-    base = {"latitude": lat, "longitude": lon, "timezone": "America/Santiago"}
-    try:
-        return get_json("https://air-quality-api.open-meteo.com/v1/air-quality", {
-            **base,
-            "current": "pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,"
-                       "ozone,aerosol_optical_depth,dust,uv_index,us_aqi,european_aqi",
-        })
-    except Exception:
-        return get_json("https://air-quality-api.open-meteo.com/v1/air-quality", {
-            **base, "current": "pm10,pm2_5,uv_index,us_aqi,european_aqi",
-        })
-
-def fetch_oleaje(lat, lon):
-    base = {"latitude": lat, "longitude": lon, "timezone": "America/Santiago"}
-    try:
-        return get_json("https://marine-api.open-meteo.com/v1/marine", {
-            **base,
-            "current": "wave_height,wave_period,wave_direction,swell_wave_height,sea_surface_temperature",
-        })
-    except Exception:
-        return get_json("https://marine-api.open-meteo.com/v1/marine", {
-            **base, "current": "wave_height,wave_period",
-        })
-
-# ---------- FIRMS ----------
-def confiable(c):
-    c = str(c).strip().lower()
-    return c in ("h", "n") or (c.isdigit() and int(c) >= 50)
-
-def fetch_firms():
-    if not FIRMS_KEY:
-        raise RuntimeError("falta FIRMS_KEY en .env")
-    filas, vistos, cabecera_ok = [], set(), False
-    for w, s, e, n in BBOXS_FIRMS:
-        url = (f"https://firms.modaps.eosdis.nasa.gov/api/area/csv/"
-               f"{FIRMS_KEY}/VIIRS_SNPP_NRT/{w},{s},{e},{n}/1")
-        texto = _get(url).text.strip()
-        if not texto:
-            continue
-        cab = [c.strip().lower() for c in next(csv.reader([texto.splitlines()[0]]))]
-        if "latitude" not in cab or "confidence" not in cab:
-            raise ValueError("FIRMS no devolvió detecciones (revisar FIRMS_KEY)")
-        cabecera_ok = True
-        for f in csv.DictReader(io.StringIO(texto)):
-            clave = (f.get("latitude"), f.get("longitude"), f.get("acq_date"), f.get("acq_time"))
-            if clave in vistos:
-                continue
-            vistos.add(clave)
-            try:
-                lat, lon = float(f.get("latitude")), float(f.get("longitude"))
-            except Exception:
-                continue
-            bright = parse_float(f.get("bright_ti4") or f.get("brightness"))
-            frp = parse_float(f.get("frp"))
-            filas.append({
-                "lat": lat, "lon": lon, "brightness": bright, "frp": frp,
-                "confidence": f.get("confidence"), "confiable": confiable(f.get("confidence")),
-                "acq_date": f.get("acq_date"), "acq_time": f.get("acq_time"),
-                "satellite": f.get("satellite"),
-            })
-    if not cabecera_ok:
-        raise ValueError("FIRMS respondió vacío en todos los sectores")
-    filas.sort(key=lambda x: (x.get("acq_date") or "", x.get("acq_time") or ""), reverse=True)
-    return {
-        "detecciones_24h": len(filas),
-        "confiables": sum(1 for f in filas if f["confiable"]),
-        "focos": filas[:250],
-    }
-
-# ---------- SISMOS ----------
-def ts_desde_iso(s):
-    if not s:
-        return 0
-    try:
-        return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
-    except Exception:
-        return 0
-
-def parse_fecha_local(s):
-    if not s:
-        return 0, s
-    s = str(s).strip()
-    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%d-%m-%Y %H:%M:%S"):
+def _get(url, params=None, timeout=TIMEOUT):
+    for intento in range(3):
         try:
-            dt = datetime.strptime(s, fmt).replace(tzinfo=ZoneInfo("America/Santiago"))
-            return dt.timestamp(), dt.isoformat()
-        except Exception:
-            continue
-    return 0, s
+            r = requests.get(url, params=params, headers=HEADERS, timeout=timeout)
+        except requests.RequestException:
+            if intento == 2: raise
+            time.sleep(2 ** intento); continue
+        if r.status_code >= 500 and intento < 2:
+            time.sleep(2 ** intento); continue
+        r.raise_for_status()
+        return r
+    raise RuntimeError("agotados los reintentos")
 
-def fetch_usgs():
-    start = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
-    d = get_json("https://earthquake.usgs.gov/fdsnws/event/1/query", {
-        "format": "geojson", "starttime": start, "minmagnitude": 4.0,
-        "minlatitude": -56, "maxlatitude": -17,
-        "minlongitude": -112, "maxlongitude": -60,
-        "orderby": "time", "limit": 200,
-    })
-    out = []
-    for f in d.get("features", []):
-        p, c = f.get("properties", {}), f.get("geometry", {}).get("coordinates", [])
-        if len(c) < 2:
-            continue
-        t = p.get("time")
-        iso = datetime.fromtimestamp(t / 1000, tz=timezone.utc).isoformat() if t else None
-        out.append({
-            "mag": p.get("mag"), "place": p.get("place"), "time": iso, "ts": (t / 1000 if t else 0),
-            "lat": c[1], "lon": c[0], "depth": c[2] if len(c) > 2 else None,
-            "source": "USGS", "url": p.get("url"),
-        })
-    return out
-
-def fetch_emsc():
-    start = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%S")
-    d = get_json("https://www.seismicportal.eu/fdsnws/event/1/query", {
-        "format": "json", "starttime": start, "minmag": 4.0,
-        "minlat": -56, "maxlat": -17, "minlon": -112, "maxlon": -60, "limit": 100,
-    })
-    feats = d.get("features") if isinstance(d, dict) else None
-    out = []
-    for f in feats or []:
-        p = f.get("properties", {})
-        g = f.get("geometry", {}).get("coordinates", [])
-        if len(g) < 2:
-            continue
-        tm = p.get("time") or p.get("lastupdate")
-        ts = ts_desde_iso(tm) if isinstance(tm, str) else 0
-        out.append({
-            "mag": p.get("mag"), "place": p.get("place") or p.get("flynn_region"),
-            "time": tm, "ts": ts, "lat": g[1], "lon": g[0],
-            "depth": g[2] if len(g) > 2 else None, "source": "EMSC",
-        })
-    return out
-
-def fetch_gael():
-    d = get_json("https://api.gael.cloud/general/public/sismos")
-    if not isinstance(d, list):
-        return []
-    out = []
-    for it in d:
-        mag = it.get("Magnitud") or it.get("magnitud")
-        place = it.get("RefGeografica") or it.get("ref") or it.get("Lugar") or ""
-        fecha = it.get("Fecha") or it.get("fecha") or ""
-        lat = it.get("Latitud") or it.get("lat")
-        lon = it.get("Longitud") or it.get("lon")
-        if lat is None or lon is None:
-            coords = str(it.get("Coordenadas") or it.get("coordenadas") or "")
-            m = re.search(r"(-?\d+(?:\.\d+)?)\s*[,;]\s*(-?\d+(?:\.\d+)?)", coords)
-            if m:
-                lat, lon = m.group(1), m.group(2)
-        try:
-            lat, lon = float(lat), float(lon)
-        except Exception:
-            continue
-        ts, iso = parse_fecha_local(fecha)
-        out.append({
-            "mag": parse_float(mag), "place": place, "time": iso or fecha, "ts": ts,
-            "lat": lat, "lon": lon, "depth": parse_float(it.get("Profundidad")),
-            "source": "CSN/Gael",
-        })
-    return out
-
-def fetch_sismos():
-    eventos, errores = [], []
-    for nombre, fn in (("usgs", fetch_usgs), ("emsc", fetch_emsc), ("csn", fetch_gael), ("csn_xor", fetch_csn_xor)):
-        try:
-            eventos.extend(fn())
-        except Exception as e:
-            errores.append(f"{nombre}: {describir_error(e)}")
-    vistos, salida = set(), []
-    eventos.sort(key=lambda e: e.get("ts") or 0, reverse=True)
-    for e in eventos:
-        try:
-            mag = round(float(e.get("mag")), 1)
-            lat, lon = round(float(e["lat"]), 1), round(float(e["lon"]), 1)
-        except Exception:
-            continue
-        hora = int((e.get("ts") or 0) // 3600)
-        clave = (lat, lon, mag, hora)
-        if clave in vistos:
-            continue
-        vistos.add(clave)
-        e["mag"] = mag
-        salida.append(e)
-        if len(salida) >= 150:
-            break
-    return salida, errores
-
-# ---------- REDMETEO / INIA / OSM ----------
-def parse_redmeteo_html(raw):
-    # Quitamos tags SIN meter espacios para no romper números como 20.6
-    txt = re.sub(r"<script.*?</script>|<style.*?</style>", " ", raw, flags=re.S | re.I)
-    txt = re.sub(r"<[^>]+>", "", txt)
-    txt = re.sub(r"\s+", " ", html.unescape(txt)).strip()
-
-    res = {}
-    m = re.search(r"(-?\d+(?:[.,]\d+)?)\s*(?:°C|ºC)", txt, re.I)
-    if not m:
-        m = re.search(r"Temperatura[^0-9-]*(-?\d+(?:[.,]\d+)?)", txt, re.I)
-    res["temperatura"] = parse_float(m.group(1)) if m else None
-
-    m = re.search(r"Humedad[^0-9]*([0-9]+(?:[.,][0-9]+)?)\s*%", txt, re.I) or re.search(r"([0-9]+(?:[.,][0-9]+)?)\s*%", txt)
-    res["humedad"] = parse_float(m.group(1)) if m else None
-
-    m = re.search(r"Viento[^0-9]*([0-9]+(?:[.,][0-9]+)?)", txt, re.I)
-    res["viento"] = parse_float(m.group(1)) if m else None
-
-    m = re.search(r"Radiaci[oó]n[^0-9]*([0-9]+(?:[.,][0-9]+)?)", txt, re.I)
-    res["radiacion"] = parse_float(m.group(1)) if m else None
-
-    m = re.search(r"hace\s*(\d+)\s*minutos?", txt, re.I)
-    res["hace_min"] = int(m.group(1)) if m else None
-
-    m = re.search(r"\((\d{1,2}:\d{2}\s*CLT[^)]*)\)", txt, re.I)
-    res["recibido"] = m.group(1) if m else None
-
-    res["ok"] = any(res.get(k) is not None for k in ("temperatura", "humedad", "viento", "radiacion"))
-    return res
-
-
-def fetch_redmeteo():
-    prev = leer_previo("redmeteo.json") or {}
-    prev_por_cod = {e["codigo"]: e for e in prev.get("estaciones", []) if e.get("codigo")}
-    estaciones = []
-    for est in REDMETEO:
-        item = {**est}
-        url = f"https://redmeteo.cl/compartir.php?codigo={est['codigo']}"
-        item["url"] = url
-        try:
-            r = _get(url, timeout=15)
-            item.update(parse_redmeteo_html(r.text))
-        except Exception as e:
-            item["ok"] = False
-            item["error"] = describir_error(e)
-            if est["codigo"] in prev_por_cod:
-                item = {**prev_por_cod[est["codigo"]], "error": describir_error(e)}
-        estaciones.append(item)
-    return estaciones
-
-
-def fetch_inia():
-    out = []
-    for est in INIA:
-        item = {**est, "ok": False, "nota": "Sin API pública; revisar agromet.cl"}
-        out.append(item)
-    return out
-
-def fetch_osm():
-    query = """[out:json][timeout:25];
-    (
-      node["man_made"="monitoring_station"]["monitoring:weather"="yes"](-38.0,-74.0,-34.5,-70.5);
-      node["man_made"="weather_station"](-38.0,-74.0,-34.5,-70.5);
-      node["man_made"="monitoring_station"]["monitoring:weather"="yes"](-28.0,-110.0,-26.0,-108.5);
-      node["man_made"="weather_station"](-28.0,-110.0,-26.0,-108.5);
-    );
-    out body;"""
-    r = requests.post("https://overpass-api.de/api/interpreter", data={"data": query},
-                      headers=HEADERS, timeout=30)
-    r.raise_for_status()
-    d = r.json()
-    out = []
-    for el in d.get("elements", []):
-        if el.get("type") == "node" and el.get("lat") is not None and el.get("lon") is not None:
-            tags = el.get("tags", {})
-            out.append({
-                "id": el.get("id"), "lat": el["lat"], "lon": el["lon"],
-                "nombre": tags.get("name") or "Estación OSM",
-                "operador": tags.get("operator") or tags.get("network") or "",
-            })
-    return out[:100]
-
-METAR_IDS = [
-    {"icao": "SCTL", "nombre": "Talca / Panguilemo", "zona": "Maule", "lat": -35.42, "lon": -71.62},
-    {"icao": "SCIC", "nombre": "Curicó / General Freire", "zona": "Maule", "lat": -34.97, "lon": -71.22},
-    {"icao": "SCIE", "nombre": "Concepción / Carriel Sur", "zona": "Biobío", "lat": -36.77, "lon": -73.06},
-    {"icao": "SCCH", "nombre": "Chillán", "zona": "Ñuble", "lat": -36.58, "lon": -72.03},
-    {"icao": "SCIP", "nombre": "Rapa Nui / Mataveri", "zona": "Valparaíso (insular)", "lat": -27.16, "lon": -109.42},
-]
-
-
-def fetch_metar():
-    ids = ",".join(x["icao"] for x in METAR_IDS)
-    d = get_json("https://aviationweather.gov/api/data/metar", {"ids": ids, "format": "json"})
-    if isinstance(d, dict):
-        d = d.get("data") or d.get("features") or []
-    by_icao = {}
-    for x in (d if isinstance(d, list) else []):
-        icao = str(x.get("icaoId") or x.get("icao") or x.get("station_id") or "").upper().strip()
-        if icao:
-            by_icao[icao] = x
-    out = []
-    for est in METAR_IDS:
-        x = by_icao.get(est["icao"], {})
-        out.append({
-            **est,
-            "ok": bool(x),
-            "temp": x.get("temp"),
-            "dewp": x.get("dewp"),
-            "wdir": x.get("wdir"),
-            "wspd": x.get("wspd"),
-            "altim": x.get("altim"),
-            "raw": x.get("rawOb") or x.get("raw_text"),
-            "reportTime": x.get("reportTime") or x.get("obsTime") or x.get("observation_time"),
-        })
-    return out
-
-
-# ---------- ALERTAS ----------
-def ventanas_region(txt, regiones):
-    low = txt.lower()
-    out = []
-    for reg in regiones:
-        for m in re.finditer(re.escape(reg.lower()), low):
-            a, b = max(0, m.start() - 220), min(len(low), m.end() + 220)
-            win = low[a:b]
-            if any(k in win for k in ["alerta", "emergencia", "evacuaci", "incendio", "precauci", "amarilla", "naranja", "roja"]):
-                if "sin alerta" not in win and "no hay alerta" not in win:
-                    out.append(txt[a:b][:240])
-    return list(dict.fromkeys(out))[:5]
-
-def leer_meteochile():
-    import subprocess
-    urls = [
-        "https://www.meteochile.gob.cl/PortalDMC-web/index.xhtml",
-        "https://www.meteochile.gob.cl/PortalDMC-web/avisos.xhtml",
-        "https://www.meteochile.gob.cl",
-    ]
-    headers_nav = {
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "es-CL,es;q=0.9,en;q=0.8",
-    }
-    for url in urls:
-        try:
-            r = requests.get(url, headers=headers_nav, timeout=10)
-            if r.status_code in (403, 405, 429):
-                out = subprocess.run(
-                    ["curl", "-sL", "--max-time", "12", "-A", headers_nav["User-Agent"], url],
-                    capture_output=True, text=True
-                )
-                if out.returncode != 0 or not out.stdout.strip():
-                    continue
-                txt = limpiar_html(out.stdout)
-            else:
-                r.raise_for_status()
-                txt = limpiar_html(r.text)
-            al = ventanas_region(txt, ["Maule", "Biobío", "Biobio", "Valparaíso", "Valparaiso", "Rapa Nui"])
-            if al:
-                return {"estado": "con_alerta", "alertas": al, "info": "Lectura del sitio público de MeteoChile"}
-            return {"estado": "sin_alerta", "alertas": [], "info": "MeteoChile consultado; sin avisos explícitos para las zonas"}
-        except Exception:
-            continue
-    return {"estado": "sin_datos", "alertas": [], "info": "MeteoChile no respondió desde este entorno (timeout/bloqueo). Revisar enlace oficial."}
-
-
-def leer_senapred():
-    regiones = ["Maule", "Biobío", "Biobio", "Valparaíso", "Valparaiso", "Rapa Nui"]
-    try:
-        d = get_json("https://sig.senapred.cl/arcgis/rest/services/Visor_Senapred/Alertas/MapServer/0/query",
-                     {"where": "1=1", "outFields": "*", "returnGeometry": "false", "f": "json", "resultRecordCount": "50"}, timeout=15)
-        feats = d.get("features", [])
-        al = []
-        for ft in feats:
-            blob = " ".join(str(v) for v in (ft.get("attributes") or {}).values() if v is not None)
-            if any(reg.lower() in blob.lower() for reg in regiones) and any(k in blob.lower() for k in ["alerta", "emergencia", "incendio"]):
-                al.append(blob[:240])
-        if feats:
-            return {"estado": "con_alerta" if al else "sin_alerta", "alertas": al[:5],
-                    "info": f"{len(feats)} eventos en ArcGIS SENAPRED"}
-    except Exception:
-        pass
-    err = None
-    for url in ["https://www.senapred.cl/alertas/", "https://www.senapred.cl/"]:
-        try:
-            r = _get(url, timeout=15)
-            txt = limpiar_html(r.text)
-            al = ventanas_region(txt, regiones)
-            if al:
-                return {"estado": "con_alerta", "alertas": al, "info": "Lectura del sitio público de SENAPRED"}
-            return {"estado": "sin_alerta", "alertas": [], "info": "SENAPRED consultado; sin alertas detectadas para las zonas"}
-        except Exception as e:
-            err = e
-    raise RuntimeError(describir_error(err))
-
-def leer_shoa():
-    import subprocess
-    urls = [
-        "https://snamchile.cl/",
-        "https://www.shoa.cl/php/tsunami.php",
-        "https://www.shoa.cl/alerta-de-tsunami",
-        "https://www.shoa.cl/",
-    ]
-    headers_nav = {
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "es-CL,es;q=0.9,en;q=0.8",
-    }
-    for url in urls:
-        try:
-            out = subprocess.run(
-                ["curl", "-sL", "--max-time", "12", "-A", headers_nav["User-Agent"], url],
-                capture_output=True, text=True
-            )
-            if out.returncode == 0 and out.stdout.strip():
-                txt = limpiar_html(out.stdout)
-                low = txt.lower()
-                if "no hay alerta" in low or "sin alerta" in low or "normalidad" in low:
-                    return {"estado": "sin_alerta", "alertas": [], "info": "SHOA/SNAM: sin alerta de tsunami detectada"}
-                if "alerta de tsunami" in low or "amenaza de tsunami" in low or "evacuación" in low or "evacuacion" in low:
-                    return {"estado": "con_alerta", "alertas": ["Posible alerta de tsunami: revisar boletín SHOA/SNAM"], "info": "SHOA/SNAM consultado"}
-                return {"estado": "sin_alerta", "alertas": [], "info": "SHOA/SNAM consultado; sin alerta vigente detectada"}
-        except Exception:
-            continue
-    return {"estado": "sin_datos", "alertas": [], "info": "SHOA/SNAM bloqueó la lectura automática desde la nube (405/WAF). Revisar enlace oficial."}
-
-
-def leer_noaa_tsunami():
-    feeds = ["https://www.tsunami.gov/events/xml/PAAQAtom.xml", "https://www.tsunami.gov/events/xml/PHEBAtom.xml"]
-    entradas, err = [], None
-    for url in feeds:
-        try:
-            r = _get(url, timeout=15)
-            root = ET.fromstring(r.text)
-            ns = {"a": "http://www.w3.org/2005/Atom"}
-            for e in root.findall("a:entry", ns) or root.findall("entry"):
-                def ft(tag):
-                    el = e.find(f"a:{tag}", ns) if ns else None
-                    return (el.text if el is not None and el.text else (e.findtext(tag) or "")).strip()
-                entradas.append({"title": ft("title"), "summary": ft("summary"), "updated": ft("updated")})
-        except Exception as e:
-            err = e
-    if not entradas and err:
-        raise RuntimeError(describir_error(err))
-    activas = []
-    for ent in entradas:
-        blob = (ent["title"] + " " + ent["summary"]).lower()
-        if any(k in blob for k in ["tsunami warning", "tsunami watch", "tsunami advisory"]) and "chile" in blob:
-            activas.append(ent["title"][:160])
-    if activas:
-        return {"estado": "con_alerta", "alertas": activas[:3], "info": "Boletines PTWC/NTWC con mención a Chile"}
-    ultimo = entradas[0]["title"][:120] if entradas else "sin boletines recientes"
-    return {"estado": "sin_alerta", "alertas": [], "info": f"Sin alerta para Chile en PTWC/NTWC; último: {ultimo}"}
-
-def leer_emsc():
-    eventos = fetch_emsc()
-    if not eventos:
-        return {"estado": "sin_alerta", "alertas": [], "info": "EMSC sin sismos M4+ recientes en la región"}
-    eventos.sort(key=lambda e: e.get("ts") or 0, reverse=True)
-    top = eventos[:3]
-    info = "; ".join(f"M{e['mag']} {e['place']}" for e in top)
-    return {"estado": "sin_alerta", "alertas": [], "info": f"Últimos EMSC: {info}"}
-
-def leer_sernageomin():
-    import re
-    url = "https://www.sernageomin.cl/alertas-volcanicas/"
-    headers_nav = {
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "es-CL,es;q=0.9,en;q=0.8",
-    }
-    r = requests.get(url, headers=headers_nav, timeout=15)
-    r.raise_for_status()
-    txt = limpiar_html(r.text)
-    low = txt.lower()
-
-    # Detectar Nevados de Chillán (CVNCh) que es el volcán activo de la zona Maule/Biobío/Ñuble
-    alertas = []
-    if "nevados de chillán" in low or "cvnch" in low:
-        # Buscar si hay alerta técnica vigente (amarilla, naranja, roja, o EAV >= 2)
-        ventana = ""
-        m = re.search(r"nevados de chillán", low)
-        if m:
-            ventana = low[max(0, m.start()-400): m.end()+400]
-
-        if any(k in ventana for k in ["alerta técnica amarilla", "alerta amarilla", "amarilla vigente"]):
-            alertas.append("Nevados de Chillán: Alerta Técnica Amarilla")
-        elif any(k in ventana for k in ["alerta técnica naranja", "alerta naranja"]):
-            alertas.append("Nevados de Chillán: Alerta Técnica Naranja")
-        elif any(k in ventana for k in ["alerta técnica roja", "alerta roja"]):
-            alertas.append("Nevados de Chillán: Alerta Técnica Roja")
-        elif "eav 3" in ventana or "eav 4" in ventana or "eav 5" in ventana:
-            alertas.append("Nevados de Chillán: EAV 3-5 (erupción activa)")
-
-    # Otros volcanes de la zona: Descabezado Grande / Cerro Azul (Maule)
-    for nombre, clave in [("Descabezado Grande", "descabezado grande"), ("Cerro Azul", "cerro azul")]:
-        if clave in low:
-            m = re.search(clave, low)
-            ventana = low[max(0, m.start()-300): m.end()+300]
-            if any(k in ventana for k in ["alerta técnica amarilla", "alerta amarilla"]):
-                alertas.append(f"{nombre}: Alerta Técnica Amarilla")
-            elif any(k in ventana for k in ["alerta técnica naranja", "alerta naranja"]):
-                alertas.append(f"{nombre}: Alerta Técnica Naranja")
-            elif any(k in ventana for k in ["alerta técnica roja", "alerta roja"]):
-                alertas.append(f"{nombre}: Alerta Técnica Roja")
-
-    if alertas:
-        return {"estado": "con_alerta", "alertas": list(dict.fromkeys(alertas))[:5],
-                "info": "Lectura de SERNAGEOMIN/OVDAS (alertas vigentes)"}
-
-    # Si no se detectó alerta explícita, informar que el volcán de la zona está en nivel base
-    return {"estado": "sin_alerta", "alertas": [],
-            "info": "SERNAGEOMIN consultado; Nevados de Chillán sin alerta técnica vigente (nivel base)"}
-
-
-def leer_redmeteo_alert():
-    d = leer_previo("redmeteo.json") or {}
-    ests = d.get("estaciones", [])
-    ok = [e for e in ests if e.get("ok")]
-    if not ests:
-        raise RuntimeError("sin datos de RedMeteo")
-    info = f"{len(ok)}/{len(ests)} estaciones con datos"
-    if ok and ok[0].get("temperatura") is not None:
-        info += f"; {ok[0]['nombre']}: {ok[0]['temperatura']}°C"
-    return {"estado": "sin_alerta", "alertas": [], "info": info}
-
-LECTORES_ALERTA = {
-    "meteochile": leer_meteochile,
-    "onemi": leer_senapred,
-    "redmeteo": leer_redmeteo_alert,
-    "shoa": leer_shoa,
-    "noaa_tsunami": leer_noaa_tsunami,
-    "emsc": leer_emsc,
-    "sernageomin": leer_sernageomin,
-}
-
-# ---------- COPERNICUS / GDACS / VIENTO ----------
-def fetch_gdacs():
-    r = _get("https://www.gdacs.org/xml/rss.xml", timeout=20)
-    root = ET.fromstring(r.text)
-    out = []
-    for it in root.findall(".//item"):
-        title = (it.findtext("title") or "").strip()
-        desc = limpiar_html(it.findtext("description") or "")
-        pub = (it.findtext("pubDate") or "").strip()
-        link = (it.findtext("link") or "").strip()
-        blob = (title + " " + desc).lower()
-        if "chile" in blob or "rapa nui" in blob or "easter island" in blob:
-            out.append({"titulo": title[:180], "descripcion": desc[:260], "fecha": pub, "link": link})
-    return out[:20]
-
-def fetch_ems():
-    out = []
-    try:
-        r = _get("https://emergency.copernicus.eu/mapping/list-of-activations", timeout=20)
-        txt = limpiar_html(r.text)
-        for m in re.finditer(r"Chile", txt, re.I):
-            frag = txt[max(0, m.start() - 160): m.end() + 160]
-            out.append({"titulo": frag[:240]})
-            if len(out) >= 10:
-                break
-    except Exception:
-        pass
-    return out
-
-def fetch_viento_grid():
-    coords = []
-    for i in range(8):
-        lat = round(-38.0 + i * 0.5, 2)
-        for j in range(9):
-            lon = round(-74.0 + j * 0.5, 2)
-            coords.append((lat, lon))
-    for i in range(5):
-        lat = round(-28.0 + i * 0.5, 2)
-        for j in range(4):
-            lon = round(-110.0 + j * 0.5, 2)
-            coords.append((lat, lon))
-    puntos = []
-    for start in range(0, len(coords), 25):
-        chunk = coords[start:start + 25]
-        try:
-            d = get_json("https://api.open-meteo.com/v1/forecast", {
-                "latitude": ",".join(str(c[0]) for c in chunk),
-                "longitude": ",".join(str(c[1]) for c in chunk),
-                "current": "wind_speed_10m,wind_direction_10m",
-                "timezone": "America/Santiago",
-            })
-            items = d if isinstance(d, list) else [d]
-            for c, it in zip(chunk, items):
-                cur = it.get("current") or {}
-                if cur.get("wind_speed_10m") is not None:
-                    puntos.append({
-                        "lat": c[0], "lon": c[1],
-                        "velocidad": cur.get("wind_speed_10m"),
-                        "direccion": cur.get("wind_direction_10m"),
-                    })
-        except Exception:
-            continue
-    return puntos
-
-# ---------- INDICADORES Y GUARDADO ----------
-def indicadores(om):
-    d, cur = om["daily"], om["current"]
-    heladas = sum(1 for t in d["temperature_2m_min"][:3] if t is not None and t < 2)
-    et0 = d["et0_fao_evapotranspiration"][:7]
-    lluvia = d["precipitation_sum"][:7]
-    incompleto = any(x is None for x in et0 + lluvia)
-    et0_t = None if any(x is None for x in et0) else round(sum(et0), 1)
-    lluvia_t = None if any(x is None for x in lluvia) else round(sum(lluvia), 1)
-    balance = None if incompleto else round(lluvia_t - et0_t, 1)
-    riesgo = (cur["temperature_2m"] >= 28 and cur["relative_humidity_2m"] <= 25
-              and cur["wind_speed_10m"] >= 20)
-    uv_actual = None
-    uv_hora_max = None
-    hourly = om.get("hourly") or {}
-    htimes = hourly.get("time") or []
-    huv = hourly.get("uv_index") or []
-    if htimes and huv:
-        ahora_local = datetime.now(ZoneInfo("America/Santiago")).strftime("%Y-%m-%dT%H:00")
-        try:
-            idx = htimes.index(ahora_local)
-        except ValueError:
-            idx = next((i for i, tm in enumerate(htimes) if tm >= ahora_local), 0)
-        if idx < len(huv):
-            uv_actual = huv[idx]
-        hoy = ahora_local[:10]
-        today_pairs = [(tm, v) for tm, v in zip(htimes, huv) if tm.startswith(hoy) and v is not None]
-        if today_pairs:
-            tmax, _ = max(today_pairs, key=lambda x: x[1])
-            uv_hora_max = tmax[11:16]
-
-    return {
-        "uv_actual": uv_actual,
-        "uv_hora_max": uv_hora_max,
-        "noches_con_helada_3d": heladas,
-        "evapotranspiracion_7d_mm": et0_t,
-        "lluvia_pronostico_7d_mm": lluvia_t,
-        "balance_hidrico_7d_mm": balance,
-        "dato_incompleto": incompleto,
-        "uv_maximo_hoy": d["uv_index_max"][0],
-        "riesgo_incendio_simple": riesgo,
-    }
+def get_json(url, params=None, timeout=TIMEOUT):
+    return _get(url, params, timeout).json()
 
 def guardar(nombre, obj):
     DATA.mkdir(parents=True, exist_ok=True)
@@ -807,693 +137,962 @@ def guardar(nombre, obj):
 
 def leer_previo(nombre):
     p = DATA / nombre
-    if not p.exists():
-        return None
-    try:
-        return json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
-        return None
+    if not p.exists(): return None
+    try: return json.loads(p.read_text(encoding="utf-8"))
+    except Exception: return None
 
-def obtener(clave, fn, previo, estado, etiqueta, avisos):
-    try:
-        valor = fn()
-        estado["fuentes"][etiqueta] = "ok"
-        return valor
-    except Exception as e:
-        estado["fuentes"][etiqueta] = "error: " + describir_error(e)
-        if previo and previo.get(clave) is not None:
-            avisos.append(clave)
-            return previo[clave]
-        return None
+def indice_hora(tiempos):
+    if not tiempos: raise ValueError("serie horaria vacía")
+    ahora = datetime.now(TZ).replace(tzinfo=None)
+    difs = []
+    for i, tm in enumerate(tiempos):
+        try: difs.append((abs((datetime.fromisoformat(str(tm)) - ahora).total_seconds()), i))
+        except ValueError: continue
+    if not difs or min(difs)[0] > 7200:
+        raise ValueError("la serie no cubre la hora actual")
+    return min(difs)[1]
 
-def construir_alertas(ahora, estado):
-    fuentes = {}
-    for fid in FUENTES_ALERTA:
-        lector = LECTORES_ALERTA.get(fid)
-        if lector is None:
-            fuentes[fid] = {"estado": "sin_datos", "alertas": [], "info": "Sin lector"}
-            continue
-        try:
-            res = lector()
-            est = res.get("estado", "sin_datos")
-            if est not in ("sin_datos", "sin_alerta", "con_alerta"):
-                raise ValueError(f"estado desconocido: {est}")
-            fuentes[fid] = {"estado": est, "alertas": res.get("alertas", []), "info": res.get("info", "")}
-            estado["fuentes"][f"alerta/{fid}"] = "ok"
-        except Exception as e:
-            err = describir_error(e)
-            fuentes[fid] = {"estado": "sin_datos", "alertas": [], "info": "Lectura automática falló: " + err[:140]}
-            estado["fuentes"][f"alerta/{fid}"] = "error: " + err
-    return {"actualizado": ahora, "fuentes": fuentes}
+def fetch_openmeteo(lat, lon):
+    return get_json("https://api.open-meteo.com/v1/forecast", {
+        "latitude": lat, "longitude": lon,
+        "timezone": "America/Santiago", "forecast_days": 10,
+        "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code",
+        "hourly": "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,uv_index,cloud_cover,snowfall,snow_depth",
+        "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,et0_fao_evapotranspiration,uv_index_max,sunrise,sunset,daylight_duration,sunshine_duration,wind_speed_10m_max,wind_gusts_10m_max",
+    })
 
-def fetch_conaf():
-    base = "https://esri.ciren.cl/server/rest/services/IDEMINAGRI/INCENDIOS/MapServer"
-    eventos = []
-    vistos = set()
-    for layer in ("0", "1"):
-        try:
-            url = f"{base}/{layer}/query"
-            r = _get(url, params={"where": "1=1", "outFields": "*", "returnGeometry": "false", "f": "json"}, timeout=15)
-            d = r.json()
-            for ft in d.get("features", []):
-                a = ft.get("attributes") or {}
-                nombre = a.get("NOMBRE") or a.get("nombre") or a.get("NOM_INC") or "Incendio"
-                comuna = a.get("COMUNA") or a.get("comuna") or ""
-                region = a.get("REGION") or a.get("region") or ""
-                sup = a.get("SUPERFICIE") or a.get("superficie") or a.get("SUP_HA") or a.get("sup_ha")
-                lat = a.get("LATITUD") or a.get("latitud") or a.get("LAT") or a.get("lat")
-                lon = a.get("LONGITUD") or a.get("longitud") or a.get("LON") or a.get("lon")
-                clave = (str(nombre), str(comuna), str(region), str(sup))
-                if clave in vistos:
-                    continue
-                vistos.add(clave)
-                eventos.append({
-                    "nombre": str(nombre),
-                    "comuna": str(comuna),
-                    "region": str(region),
-                    "superficie_ha": parse_float(sup),
-                    "lat": parse_float(lat),
-                    "lon": parse_float(lon),
-                    "capa": layer,
-                })
-        except Exception:
-            continue
-    return eventos[:200]
+def validar_openmeteo(om):
+    cur, d = om.get("current"), om.get("daily")
+    if not isinstance(cur, dict) or not isinstance(d, dict):
+        raise ValueError("respuesta sin current/daily")
+    n = len(d.get("time", []))
+    if n < 7: raise ValueError(f"pronóstico con solo {n} días")
+    for k in ("temperature_2m_max","temperature_2m_min","precipitation_sum","et0_fao_evapotranspiration","uv_index_max","weather_code"):
+        if k not in d or len(d[k]) != n: raise ValueError(f"campo {k} ausente")
+    t = cur.get("temperature_2m")
+    if t is None or not (-50 <= t <= 50): raise ValueError(f"temperatura fuera de rango: {t}")
+    if not (om.get("hourly") or {}).get("time"): raise ValueError("openmeteo sin hourly")
+    return om
 
-
-MAR_FOCOS = [
-    {"id": "maule", "nombre": "Maule / Constitución", "lat": -35.33, "lon": -72.42, "ww3_lat": -35.0, "ww3_lon": -72.5},
-    {"id": "biobio", "nombre": "Biobío / Concepción", "lat": -36.80, "lon": -73.10, "ww3_lat": -36.5, "ww3_lon": -73.5},
-    {"id": "rapa", "nombre": "Rapa Nui", "lat": -27.15, "lon": -109.43, "ww3_lat": -27.0, "ww3_lon": -109.5},
-]
-
-
-def _fetch_marine_openmeteo(lat, lon):
-    sets = [
-        "wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,wind_wave_height,wind_wave_direction,wind_wave_period,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl",
-        "wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,wind_wave_height,sea_surface_temperature",
-        "wave_height,wave_direction,wave_period,swell_wave_height,sea_surface_temperature",
-    ]
-    last_err = None
-    for vars_ in sets:
-        try:
-            return get_json("https://marine-api.open-meteo.com/v1/marine", {
-                "latitude": lat, "longitude": lon,
-                "timezone": "America/Santiago", "forecast_days": 3,
-                "hourly": vars_, "current": vars_,
-            }, timeout=25)
-        except Exception as e:
-            last_err = e
-    raise RuntimeError(describir_error(last_err))
-
-
-def _fetch_ww3(lat, lon):
-    base = "https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.json"
-    lon360 = lon % 360.0
-    now = datetime.now(timezone.utc)
-    start = (now - timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    end = (now + timedelta(hours=48)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    vars_ = "Thgt,Tper,Tdir,shgt,sper,sdir,whgt,wper,wdir"
-    queries = [
-        f"{vars_}[({start}):1:({end})][(0.0)][({lat:.1f})][({lon360:.1f})]",
-        f"{vars_}[({start}):1:({end})][({lat:.1f})][({lon360:.1f})]",
-    ]
-    last_err = None
-    for q in queries:
-        try:
-            d = get_json(f"{base}?{q}", timeout=30)
-            table = d.get("table") or {}
-            rows = table.get("rows") or []
-            cols = [c.lower() for c in (table.get("columnNames") or [])]
-            if not rows:
-                raise ValueError("WW3 sin filas")
-            data = dict(zip(cols, rows[-1]))
-            return {
-                "ok": True,
-                "h_sig": data.get("thgt"),
-                "periodo_pico": data.get("tper"),
-                "direccion_pico": data.get("tdir"),
-                "swell_h": data.get("shgt"),
-                "swell_periodo": data.get("sper"),
-                "swell_direccion": data.get("sdir"),
-                "wind_h": data.get("whgt"),
-                "wind_periodo": data.get("wper"),
-                "wind_direccion": data.get("wdir"),
-                "tiempo": data.get("time"),
-                "punto": {"lat": lat, "lon": lon},
-            }
-        except Exception as e:
-            last_err = e
-    return {"ok": False, "error": describir_error(last_err)}
-
-
-def fetch_mar():
-    out = []
-    for f in MAR_FOCOS:
-        item = {**f}
-        try:
-            item["openmeteo"] = _fetch_marine_openmeteo(f["lat"], f["lon"])
-            item["openmeteo_ok"] = True
-        except Exception as e:
-            item["openmeteo"] = None
-            item["openmeteo_ok"] = False
-            item["openmeteo_error"] = describir_error(e)
-        item["ww3"] = _fetch_ww3(f["ww3_lat"], f["ww3_lon"])
-        out.append(item)
-    return out
-
-
-def _enso_categoria(anom):
-    if anom is None:
-        return "desconocido"
-    if anom >= 2.0:
-        return "El Niño muy fuerte"
-    if anom >= 1.5:
-        return "El Niño fuerte"
-    if anom >= 1.0:
-        return "El Niño moderado"
-    if anom >= 0.5:
-        return "El Niño débil"
-    if anom <= -2.0:
-        return "La Niña muy fuerte"
-    if anom <= -1.5:
-        return "La Niña fuerte"
-    if anom <= -1.0:
-        return "La Niña moderada"
-    if anom <= -0.5:
-        return "La Niña débil"
-    return "Neutral"
-
-
-def fetch_enso():
-    out = {"actualizado": datetime.now().astimezone().isoformat(timespec="seconds")}
-    # ONI histórico
-    oni_rows = []
-    try:
-        r = _get("https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt", timeout=20)
-        toks = r.text.split()
-        for i in range(0, len(toks) - 3, 4):
-            seas, yr, total, anom = toks[i], toks[i + 1], toks[i + 2], toks[i + 3]
-            if seas in ("DJF", "JFM", "FMA", "MAM", "AMJ", "MJJ", "JJA", "JAS", "ASO", "SON", "OND", "NDJ"):
-                try:
-                    oni_rows.append({"season": seas, "year": int(yr), "anom": float(anom)})
-                except Exception:
-                    pass
-    except Exception as e:
-        out["error_oni"] = describir_error(e)
-    if oni_rows:
-        out["oni_actual"] = oni_rows[-1]["anom"]
-        out["oni_trimestre"] = f'{oni_rows[-1]["season"]} {oni_rows[-1]["year"]}'
-        out["oni_categoria"] = _enso_categoria(out["oni_actual"])
-        out["historial_oni"] = oni_rows[-36:]
-    # CPC diagnóstico
-    try:
-        r = _get("https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc_Sp.shtml", timeout=20)
-        txt = limpiar_html(r.text)
-        m = re.search(r"(\d{1,2}\s+de\s+\w+\s+de\s+\d{4})", txt)
-        out["cpc_fecha"] = m.group(1) if m else None
-        low = txt.lower()
-        if "advertencia de el niño" in low or "el niño advisory" in low:
-            out["cpc_status"] = "El Niño Advisory (Advertencia de El Niño)"
-        elif "advertencia de la niña" in low or "la niña advisory" in low:
-            out["cpc_status"] = "La Niña Advisory (Advertencia de La Niña)"
-        elif "vigilancia de el niño" in low:
-            out["cpc_status"] = "El Niño Watch (Vigilancia de El Niño)"
-        elif "vigilancia de la niña" in low:
-            out["cpc_status"] = "La Niña Watch (Vigilancia de La Niña)"
-        else:
-            out["cpc_status"] = "Neutral / sin advertencia"
-        m3 = re.search(r"Niño-3\s+y\s+Niño-1\+2[^+\-]*([+-]?\d+[.,]\d+)\s*°C\s*y\s*([+-]?\d+[.,]\d+)\s*°C", txt, re.I)
-        if m3:
-            out["nino3"] = parse_float(m3.group(1))
-            out["nino12"] = parse_float(m3.group(2))
-        m34 = re.search(r"Niño-3\.4[^+\-]*([+-]?\d+[.,]\d+)\s*°C", txt, re.I)
-        if m34:
-            out["nino34"] = parse_float(m34.group(1))
-        m4 = re.search(r"Niño-4[^+\-]*([+-]?\d+[.,]\d+)\s*°C", txt, re.I)
-        if m4:
-            out["nino4"] = parse_float(m4.group(1))
-        mp = re.search(r"(?:probabilidad[^.]{0,80}?|mayor al)\s*(\d+)\s*%", txt, re.I)
-        if mp:
-            out["probabilidad_el_nino"] = int(mp.group(1))
-        ms = re.search(r"Sinopsis:\s*(.*?)(?:Durante|Los índices|El índice|$)", txt, re.S)
-        if ms:
-            out["synopsis"] = re.sub(r"\s+", " ", ms.group(1)).strip()[:600]
-    except Exception as e:
-        out["error_cpc"] = describir_error(e)
-    # DMC
-    dmc_url = "https://climatologia.meteochile.gob.cl/publicaciones/boletinTendenciasClimaticas/boletinTendenciasClimaticas-202611.pdf"
-    try:
-        r = _get("https://climatologia.meteochile.gob.cl/", timeout=15)
-        m = re.search(r"boletinTendenciasClimaticas-(\d{6})\.pdf", r.text)
-        if m:
-            dmc_url = f"https://climatologia.meteochile.gob.cl/publicaciones/boletinTendenciasClimaticas/boletinTendenciasClimaticas-{m.group(1)}.pdf"
-    except Exception:
-        pass
-    out["dmc_link"] = dmc_url
-    if out.get("nino34") is None:
-        out["nino34"] = out.get("oni_actual")
-    if out.get("cpc_status") is None:
-        out["cpc_status"] = out.get("oni_categoria", "—")
-    return out
-
-
-
-def fetch_ecmwf(lat, lon):
+def fetch_openmeteo_hourly(lat, lon):
     d = get_json("https://api.open-meteo.com/v1/forecast", {
         "latitude": lat, "longitude": lon,
-        "timezone": "America/Santiago", "forecast_days": 3,
-        "models": "ecmwf_ifs04",
+        "timezone": "America/Santiago", "forecast_days": 4,
+        "hourly": "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,uv_index,cloud_cover",
+    }, timeout=25)
+    return d.get("hourly") or {}
+
+def fetch_modelo_openmeteo(lat, lon, modelo):
+    d = get_json("https://api.open-meteo.com/v1/forecast", {
+        "latitude": lat, "longitude": lon, "timezone": "America/Santiago",
+        "forecast_days": 3, "models": modelo,
         "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code",
     })
     cur = d.get("current") or {}
-    return {
-        "temperatura": cur.get("temperature_2m"),
-        "humedad": cur.get("relative_humidity_2m"),
-        "viento_kmh": cur.get("wind_speed_10m"),
-        "viento_dir": cur.get("wind_direction_10m"),
-        "hora_modelo": d.get("current_units", {}).get("time") or None,
-    }
+    if cur.get("temperature_2m") is None: raise ValueError(f"{modelo} sin datos")
+    return {"modelo": modelo, "temperatura": cur.get("temperature_2m"), "humedad": cur.get("relative_humidity_2m"),
+            "viento_kmh": cur.get("wind_speed_10m"), "viento_dir": cur.get("wind_direction_10m")}
 
+def fetch_met(lat, lon):
+    d = get_json("https://api.met.no/weatherapi/locationforecast/2.0/compact", {"lat": round(lat,4), "lon": round(lon,4)})
+    s = d["properties"]["timeseries"][0]; det = s["data"]["instant"]["details"]
+    return {"temperatura": det.get("air_temperature"), "viento_ms": det.get("wind_speed"),
+            "humedad": det.get("relative_humidity"), "hora_modelo": s["time"]}
 
-def fetch_mareas():
-    import json as _json
-    r = _get("https://raw.githubusercontent.com/dbarrientosbarria-cmyk/mareas-pwa/main/data.js", timeout=25)
-    txt = r.text.strip()
-    if txt.startswith("const TIDE_DB="):
-        txt = txt[len("const TIDE_DB="):]
-    txt = txt.rstrip(";").strip()
-    db = _json.loads(txt)
-    tides = db.get("tides") or {}
-    puertos = [
-        ("CONSTITUCION", "Constitución"),
-        ("TALCAHUANO", "Talcahuano"),
-        ("HANGA PIKO", "Rapa Nui / Hanga Piko"),
-    ]
-    hoy = datetime.now(ZoneInfo("America/Santiago"))
-    fechas = [(hoy + timedelta(days=i)).strftime("%m-%d") for i in range(3)]
-    salida = []
-    for pid, nombre in puertos:
-        bloque = tides.get(pid) or {}
-        mareas = []
-        for f in fechas:
-            lista = bloque.get(f) or []
-            for idx, par in enumerate(lista):
-                if not isinstance(par, (list, tuple)) or len(par) < 2:
-                    continue
-                minutos, altura = par[0], par[1]
-                hh = int(minutos) // 60
-                mm = int(minutos) % 60
-                # P/B: comparar con el siguiente punto (si baja => pleamar; si sube => bajamar)
-                if idx < len(lista) - 1:
-                    sig = lista[idx + 1][1]
-                    tipo = "P" if altura >= sig else "B"
-                else:
-                    ant = lista[idx - 1][1] if idx > 0 else altura
-                    tipo = "P" if altura >= ant else "B"
-                mareas.append({
-                    "fecha": f"2026-{f}",
-                    "hora": f"{hh:02d}:{mm:02d}",
-                    "altura": round(float(altura), 2),
-                    "tipo": tipo,
-                })
-        salida.append({"id": pid, "nombre": nombre, "mareas": mareas})
-    return salida
+def fetch_calidad_aire(lat, lon):
+    base = {"latitude": lat, "longitude": lon, "timezone": "America/Santiago"}
+    try:
+        return get_json("https://air-quality-api.open-meteo.com/v1/air-quality", {
+            **base, "current": "pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,aerosol_optical_depth,dust,uv_index,us_aqi,european_aqi"})
+    except Exception:
+        return get_json("https://air-quality-api.open-meteo.com/v1/air-quality", {**base, "current": "pm10,pm2_5,uv_index,us_aqi,european_aqi"})
 
-
-def fetch_armada():
-    url = "https://meteoarmada.directemar.cl/meteo/site/edic/base/port/inicio_liviana.html"
-    r = _get(url, timeout=20)
-    txt = limpiar_html(r.text)
-    avisos = []
-    for m in re.finditer(r'(Aviso[^.]{0,120}marejadas[^.]{0,200})', txt, re.I):
-        avisos.append({"centro": "Armada de Chile", "texto": m.group(1).strip()[:300], "url": url})
-    if not avisos:
-        avisos.append({"centro": "Armada de Chile", "texto": "Sin aviso de marejadas destacado en la versión liviana.", "url": url})
-    return avisos[:6]
-
-
-def fetch_montana():
-    puntos = [
-        {"nombre": "Nevados de Chillán", "lat": -36.86, "lon": -71.38, "elev": 2500},
-        {"nombre": "Descabezado Grande", "lat": -35.58, "lon": -70.75, "elev": 3000},
-        {"nombre": "Cerro Azul", "lat": -35.65, "lon": -70.76, "elev": 3000},
-        {"nombre": "Copahue", "lat": -37.85, "lon": -71.17, "elev": 2500},
-        {"nombre": "Planchón-Peteroa", "lat": -35.24, "lon": -70.57, "elev": 3000},
-    ]
-    salida = []
-    for p in puntos:
-        try:
-            d = get_json("https://api.open-meteo.com/v1/forecast", {
-                "latitude": p["lat"], "longitude": p["lon"],
-                "elevation": p["elev"],
-                "timezone": "America/Santiago", "forecast_days": 3,
-                "hourly": "temperature_2m,snowfall,snow_depth,freezing_level_height,wind_speed_10m,wind_gusts_10m",
-            })
-            h = d.get("hourly") or {}
-            temps = h.get("temperature_2m") or []
-            snow = h.get("snowfall") or []
-            sd = h.get("snow_depth") or []
-            fz = h.get("freezing_level_height") or []
-            wg = h.get("wind_gusts_10m") or []
-            ws = h.get("wind_speed_10m") or []
-            # últimas 24 horas aprox
-            n = len(snow)
-            reciente = sum(x for x in snow[-24:] if x is not None)
-            vmax = max([x for x in wg[-24:] if x is not None] or [0])
-            tmean = sum(x for x in temps[-24:] if x is not None) / max(1, len([x for x in temps[-24:] if x is not None]))
-            sd_ult = next((x for x in reversed(sd) if x is not None), None)
-            fz_ult = next((x for x in reversed(fz) if x is not None), None)
-            if reciente >= 20 and vmax >= 50:
-                peligro = "Alto"
-            elif reciente >= 10 or vmax >= 40:
-                peligro = "Moderado"
-            else:
-                peligro = "Bajo"
-            salida.append({
-                "nombre": p["nombre"], "lat": p["lat"], "lon": p["lon"], "elev": p["elev"],
-                "nieve_24h": round(reciente, 1),
-                "viento_max": round(vmax, 1),
-                "temp_media": round(tmean, 1),
-                "snow_depth": sd_ult,
-                "isoterma": fz_ult,
-                "peligro": peligro,
-            })
-        except Exception as e:
-            salida.append({"nombre": p["nombre"], "error": describir_error(e)})
-    return salida
-
+def fetch_oleaje(lat, lon):
+    base = {"latitude": lat, "longitude": lon, "timezone": "America/Santiago"}
+    try:
+        return get_json("https://marine-api.open-meteo.com/v1/marine", {
+            **base, "current": "wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period,swell_wave_direction,wind_wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl"})
+    except Exception:
+        return get_json("https://marine-api.open-meteo.com/v1/marine", {**base, "current": "wave_height,wave_period,swell_wave_height,sea_surface_temperature"})
 
 def fetch_agro(lat, lon, nombre, archivo_slug):
-    hoy = datetime.now(ZoneInfo("America/Santiago")).date()
-    hoy_str = hoy.isoformat()
+    hoy = datetime.now(TZ).date(); hoy_str = hoy.isoformat()
     d_fc = get_json("https://api.open-meteo.com/v1/forecast", {
-        "latitude": lat, "longitude": lon,
-        "timezone": "America/Santiago", "forecast_days": 1,
-        "hourly": "temperature_2m,relative_humidity_2m,soil_temperature_0cm,soil_temperature_6cm,soil_moisture_3_to_9cm,soil_moisture_9_to_27cm",
-    })
+        "latitude": lat, "longitude": lon, "timezone": "America/Santiago", "past_days": 7, "forecast_days": 2,
+        "hourly": "temperature_2m,relative_humidity_2m,soil_temperature_0cm,soil_temperature_6cm,soil_moisture_3_to_9cm,soil_moisture_9_to_27cm"}, timeout=25)
     h_fc = d_fc.get("hourly") or {}
-    times_fc = h_fc.get("time") or []
-    ahora_h = datetime.now(ZoneInfo("America/Santiago")).strftime("%Y-%m-%dT%H:00")
-    idx = times_fc.index(ahora_h) if ahora_h in times_fc else 0
+    idx = indice_hora(h_fc.get("time") or [])
     def val_h(k):
         arr = h_fc.get(k) or []
         return arr[idx] if idx < len(arr) else None
-    temp_act = val_h("temperature_2m")
-    hr_act = val_h("relative_humidity_2m")
+    temp_act, hr_act = val_h("temperature_2m"), val_h("relative_humidity_2m")
     vpd = None
     if temp_act is not None and hr_act is not None:
         es = 0.6108 * math.exp(17.27 * temp_act / (temp_act + 237.3))
-        vpd = round(es * (1 - hr_act / 100), 2)
-    d_rec = get_json("https://api.open-meteo.com/v1/forecast", {
-        "latitude": lat, "longitude": lon,
-        "timezone": "America/Santiago", "past_days": 7, "forecast_days": 3,
-        "hourly": "temperature_2m",
-    })
-    temps = (d_rec.get("hourly") or {}).get("temperature_2m") or []
+        vpd = round(es * (1.0 - hr_act / 100.0), 2)
+    temps = (h_fc.get("temperature_2m") or [])[max(0, idx - 167):idx + 1]
     frio_7d = sum(1 for x in temps if x is not None and x < 7.0)
     bajo_cero_7d = sum(1 for x in temps if x is not None and x < 0.0)
     cache = leer_previo("agro_cache.json") or {}
     if cache.get("fecha") != hoy_str:
         cache = {"fecha": hoy_str, "por_comuna": {}}
     por_comuna = cache.setdefault("por_comuna", {})
-    estacional = por_comuna.get(archivo_slug) or {}
-    if not estacional:
+    estacional = por_comuna.get(archivo_slug) or {
+        "horas_frio_temporada": None, "horas_bajo_cero_temporada": None,
+        "gdd_temporada": None, "gdd_7d": None, "inicio_frio": None}
+    if estacional.get("horas_frio_temporada") is None:
         start_year = hoy.year if hoy.month >= 5 else hoy.year - 1
         start_date = f"{start_year}-05-01"
         end_date = (hoy - timedelta(days=1)).isoformat()
-        estacional = {"horas_frio_temporada": None, "horas_bajo_cero_temporada": None, "gdd_temporada": None, "gdd_7d": None}
+        estacional["inicio_frio"] = start_date
         if start_date <= end_date:
             try:
                 d_ar = get_json("https://archive-api.open-meteo.com/v1/archive", {
                     "latitude": lat, "longitude": lon, "timezone": "America/Santiago",
                     "start_date": start_date, "end_date": end_date,
-                    "hourly": "temperature_2m",
-                    "daily": "temperature_2m_max,temperature_2m_min",
-                }, timeout=25)
+                    "hourly": "temperature_2m", "daily": "temperature_2m_max,temperature_2m_min"}, timeout=30)
                 t_ar = (d_ar.get("hourly") or {}).get("temperature_2m") or []
-                if t_ar:
+                if any(x is not None for x in t_ar):
                     estacional["horas_frio_temporada"] = sum(1 for x in t_ar if x is not None and x < 7.0)
                     estacional["horas_bajo_cero_temporada"] = sum(1 for x in t_ar if x is not None and x < 0.0)
                 dd = d_ar.get("daily") or {}
-                fechas = dd.get("time") or []
-                tmax = dd.get("temperature_2m_max") or []
-                tmin = dd.get("temperature_2m_min") or []
+                fechas, tmax, tmin = dd.get("time") or [], dd.get("temperature_2m_max") or [], dd.get("temperature_2m_min") or []
                 gdd_year = hoy.year if hoy.month >= 9 else hoy.year - 1
                 gdd_start = f"{gdd_year}-09-01"
-                gdd_total = 0.0
-                gdd_7 = 0.0
+                gdd_total = gdd_7 = 0.0
                 fecha_7 = (hoy - timedelta(days=7)).isoformat()
                 for f, tx, tn in zip(fechas, tmax, tmin):
-                    if tx is None or tn is None:
-                        continue
-                    gdd_dia = max(0.0, (tx + tn) / 2 - 10)
-                    if f >= gdd_start:
-                        gdd_total += gdd_dia
-                    if f >= fecha_7:
-                        gdd_7 += gdd_dia
+                    if tx is None or tn is None: continue
+                    gdd_dia = max(0.0, ((tx + tn) / 2.0) - 10.0)
+                    if f >= gdd_start: gdd_total += gdd_dia
+                    if f >= fecha_7: gdd_7 += gdd_dia
                 estacional["gdd_temporada"] = round(gdd_total, 1)
                 estacional["gdd_7d"] = round(gdd_7, 1)
             except Exception:
                 pass
-        por_comuna[archivo_slug] = estacional
-        guardar("agro_cache.json", cache)
+        if estacional.get("horas_frio_temporada") is not None:
+            por_comuna[archivo_slug] = estacional
+            guardar("agro_cache.json", cache)
     return {
         "temp_actual": temp_act, "hr_actual": hr_act, "vpd_kpa": vpd,
-        "suelo_temp_0cm": val_h("soil_temperature_0cm"),
-        "suelo_temp_6cm": val_h("soil_temperature_6cm"),
-        "suelo_humedad_3_9cm": val_h("soil_moisture_3_to_9cm"),
-        "suelo_humedad_9_27cm": val_h("soil_moisture_9_to_27cm"),
+        "suelo_temp_0cm": val_h("soil_temperature_0cm"), "suelo_temp_6cm": val_h("soil_temperature_6cm"),
+        "suelo_humedad_3_9cm": val_h("soil_moisture_3_to_9cm"), "suelo_humedad_9_27cm": val_h("soil_moisture_9_to_27cm"),
         "horas_frio_7d": frio_7d, "horas_bajo_cero_7d": bajo_cero_7d,
         "horas_frio_temporada": estacional.get("horas_frio_temporada"),
         "horas_bajo_cero_temporada": estacional.get("horas_bajo_cero_temporada"),
-        "gdd_temporada": estacional.get("gdd_temporada"),
-        "gdd_7d": estacional.get("gdd_7d"),
+        "gdd_temporada": estacional.get("gdd_temporada"), "gdd_7d": estacional.get("gdd_7d"),
+        "inicio_frio": estacional.get("inicio_frio"),
     }
 
+def confiable(c):
+    c = str(c).strip().lower()
+    return c in ("h", "n") or (c.isdigit() and int(c) >= 50)
 
-def fetch_dmc_rss():
-    import xml.etree.ElementTree as ET
-    r = _get("https://archivos.meteochile.gob.cl/portaldmc/rss/rss.php", timeout=20)
-    root = ET.fromstring(r.text)
-    avisos = []
-    for item in root.findall(".//item"):
-        titulo = (item.findtext("title") or "").strip()
-        desc = limpiar_html(item.findtext("description") or "")
-        fecha = (item.findtext("pubDate") or "").strip()
-        link = (item.findtext("link") or "").strip()
-        blob = (titulo + " " + desc).lower()
-        if any(k in blob for k in ("maule", "ñuble", "nuble", "biobío", "biobio", "valparaíso", "valparaiso", "rapa nui")):
-            avisos.append({"titulo": titulo[:180], "descripcion": desc[:300], "fecha": fecha, "link": link})
-    return avisos[:10]
+def fetch_firms():
+    if not FIRMS_KEY: raise RuntimeError("falta FIRMS_KEY en .env / Secrets")
+    filas, vistos, fallidos = [], set(), []
+    for i, (w, s, e, n) in enumerate(BBOXS_FIRMS):
+        sector = "continente" if i == 0 else "Rapa Nui"
+        try:
+            url = f"https://firms.modaps.eosdis.nasa.gov/api/area/csv/{FIRMS_KEY}/VIIRS_SNPP_NRT/{w},{s},{e},{n}/1"
+            texto = _get(url).text.strip()
+            lineas = texto.splitlines()
+            cab = [c.strip().lower() for c in lineas[0].split(",")] if lineas else []
+            if "latitude" not in cab or "confidence" not in cab:
+                raise ValueError("respuesta sin CSV válido (revisar FIRMS_KEY)")
+        except Exception as err:
+            if i == 0: raise
+            fallidos.append(f"{sector}: {describir_error(err)}"); continue
+        for f in csv.DictReader(io.StringIO(texto)):
+            clave = (f.get("latitude"), f.get("longitude"), f.get("acq_date"), f.get("acq_time"))
+            lat, lon = parse_float(f.get("latitude")), parse_float(f.get("longitude"))
+            if clave in vistos or lat is None or lon is None: continue
+            vistos.add(clave)
+            filas.append({"lat": lat, "lon": lon, "brightness": parse_float(f.get("bright_ti4") or f.get("brightness")),
+                          "frp": parse_float(f.get("frp")), "confidence": f.get("confidence"), "confiable": confiable(f.get("confidence")),
+                          "acq_date": f.get("acq_date"), "acq_time": f.get("acq_time"), "satellite": f.get("satellite")})
+    filas.sort(key=lambda x: (x.get("acq_date") or "", x.get("acq_time") or ""), reverse=True)
+    return {"detecciones_24h": len(filas), "confiables": sum(1 for f in filas if f["confiable"]), "focos": filas[:250], "sectores_fallidos": fallidos}
 
+def ts_desde_iso(s):
+    if not s: return 0
+    try: return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+    except Exception: return 0
+
+def parse_fecha_local(s):
+    if not s: return 0, s
+    s = str(s).strip()
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%d-%m-%Y %H:%M:%S"):
+        try:
+            dt = datetime.strptime(s, fmt).replace(tzinfo=TZ)
+            return dt.timestamp(), dt.isoformat()
+        except Exception: continue
+    return 0, s
+
+def en_zona_chile(lat, lon):
+    try: lat, lon = float(lat), float(lon)
+    except Exception: return False
+    return (-56.0 <= lat <= -17.0 and -80.0 <= lon <= -66.0) or (-28.5 <= lat <= -25.5 and -110.5 <= lon <= -108.0)
+
+def fetch_usgs():
+    start = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
+    d = get_json("https://earthquake.usgs.gov/fdsnws/event/1/query", {
+        "format": "geojson", "starttime": start, "minmagnitude": 4.0,
+        "minlatitude": -56, "maxlatitude": -17, "minlongitude": -112, "maxlongitude": -60, "orderby": "time", "limit": 200})
+    out = []
+    for f in d.get("features", []):
+        p, c = f.get("properties", {}), f.get("geometry", {}).get("coordinates", [])
+        if len(c) < 2: continue
+        t = p.get("time")
+        iso = datetime.fromtimestamp(t/1000, tz=timezone.utc).isoformat() if t else None
+        out.append({"mag": p.get("mag"), "place": p.get("place"), "time": iso, "ts": (t/1000 if t else 0),
+                    "lat": c[1], "lon": c[0], "depth": c[2] if len(c) > 2 else None, "source": "USGS", "url": p.get("url")})
+    return out
+
+def fetch_emsc():
+    start = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%S")
+    d = get_json("https://www.seismicportal.eu/fdsnws/event/1/query", {
+        "format": "json", "starttime": start, "minmag": 4.0,
+        "minlat": -56, "maxlat": -17, "minlon": -112, "maxlon": -60, "limit": 100})
+    if not isinstance(d, dict) or "features" not in d: raise ValueError("EMSC formato")
+    out = []
+    for f in d["features"]:
+        p, g = f.get("properties", {}), f.get("geometry", {}).get("coordinates", [])
+        if len(g) < 2: continue
+        tm = p.get("time") or p.get("lastupdate")
+        out.append({"mag": p.get("mag"), "place": p.get("place") or p.get("flynn_region"),
+                    "time": tm, "ts": ts_desde_iso(tm) if isinstance(tm, str) else 0,
+                    "lat": g[1], "lon": g[0], "depth": p.get("depth"), "source": "EMSC"})
+    return out
+
+def fetch_gael():
+    d = get_json("https://api.gael.cloud/general/public/sismos")
+    if not isinstance(d, list): raise ValueError("Gael formato")
+    out = []
+    for it in d:
+        mag = it.get("Magnitud") or it.get("magnitud")
+        place = it.get("RefGeografica") or it.get("ref") or it.get("Lugar") or ""
+        fecha = it.get("Fecha") or it.get("fecha") or ""
+        lat, lon = it.get("Latitud") or it.get("lat"), it.get("Longitud") or it.get("lon")
+        if lat is None or lon is None:
+            m = re.search(r"(-?\d+(?:\.\d+)?)\s*[,;]\s*(-?\d+(?:\.\d+)?)", str(it.get("Coordenadas") or ""))
+            if m: lat, lon = m.group(1), m.group(2)
+        ts, iso = parse_fecha_local(fecha)
+        out.append({"mag": parse_float(mag), "place": place, "time": iso or fecha, "ts": ts,
+                    "lat": parse_float(lat), "lon": parse_float(lon), "depth": parse_float(it.get("Profundidad")), "source": "CSN"})
+    return out
 
 def fetch_csn_xor():
     d = get_json("https://api.xor.cl/sismo/recent", timeout=20)
+    if not isinstance(d, dict) or "events" not in d: raise ValueError("XOR formato")
     out = []
-    for ev in d.get("events", []):
-        mag = (ev.get("magnitude") or {}).get("value")
-        fecha = ev.get("local_date") or ev.get("utc_date")
-        ts = ts_desde_iso(fecha.replace(" ", "T")) if fecha else 0
-        out.append({
-            "mag": mag,
-            "place": ev.get("geo_reference") or "Chile",
-            "time": fecha,
-            "ts": ts,
-            "lat": ev.get("latitude"),
-            "lon": ev.get("longitude"),
-            "depth": ev.get("depth"),
-            "source": "CSN",
-        })
+    for ev in d["events"]:
+        if ev.get("local_date"): ts, iso = parse_fecha_local(ev["local_date"])
+        else:
+            iso = str(ev.get("utc_date") or "").replace(" ", "T")
+            ts = ts_desde_iso(iso + "+00:00") if iso else 0
+        out.append({"mag": (ev.get("magnitude") or {}).get("value"), "place": ev.get("geo_reference") or "Chile",
+                    "time": iso, "ts": ts, "lat": parse_float(ev.get("latitude")), "lon": parse_float(ev.get("longitude")),
+                    "depth": ev.get("depth"), "source": "CSN"})
     return out
 
+def mismo_sismo(a, b):
+    if not a.get("ts") or not b.get("ts"): return False
+    return (abs(a["ts"]-b["ts"]) <= 90 and abs(a["mag"]-b["mag"]) <= 0.8
+            and abs(float(a["lat"])-float(b["lat"])) <= 1.5 and abs(float(a["lon"])-float(b["lon"])) <= 1.5)
+
+def fetch_sismos():
+    eventos, errores, sin_coords = [], [], []
+    for nombre, fn in (("csn_xor", fetch_csn_xor), ("csn", fetch_gael), ("usgs", fetch_usgs), ("emsc", fetch_emsc)):
+        try: eventos.extend(fn())
+        except Exception as e: errores.append(f"{nombre}: {describir_error(e)}")
+    if len(errores) == 4: raise RuntimeError("ninguna fuente de sismos respondió")
+    salida = []
+    for e in eventos:
+        mag = parse_float(e.get("mag"))
+        if mag is None: continue
+        e["mag"] = round(mag, 1)
+        if e.get("lat") is None or e.get("lon") is None:
+            sin_coords.append(e); continue
+        if not en_zona_chile(e["lat"], e["lon"]): continue
+        if any(mismo_sismo(e, x) for x in salida): continue
+        salida.append(e)
+    salida.sort(key=lambda e: e.get("ts") or 0, reverse=True)
+    return salida[:150], errores, sin_coords[:30]
+
+def fetch_metar():
+    ids = ",".join(x["icao"] for x in METAR_IDS)
+    d = get_json("https://aviationweather.gov/api/data/metar", {"ids": ids, "format": "json"})
+    if isinstance(d, dict): d = d.get("data") or d.get("features") or []
+    by_icao = {}
+    for x in (d if isinstance(d, list) else []):
+        icao = str(x.get("icaoId") or x.get("icao") or x.get("station_id") or "").upper().strip()
+        if icao: by_icao[icao] = x
+    if not by_icao: raise ValueError("METAR sin estaciones")
+    return [{**est, "ok": bool(by_icao.get(est["icao"])),
+             "temp": by_icao.get(est["icao"], {}).get("temp"), "dewp": by_icao.get(est["icao"], {}).get("dewp"),
+             "wdir": by_icao.get(est["icao"], {}).get("wdir"), "wspd": by_icao.get(est["icao"], {}).get("wspd"),
+             "altim": by_icao.get(est["icao"], {}).get("altim"), "raw": by_icao.get(est["icao"], {}).get("rawOb"),
+             "reportTime": by_icao.get(est["icao"], {}).get("reportTime")} for est in METAR_IDS]
+
+def parse_redmeteo_html(raw):
+    txt = re.sub(r"<script.*?</script>|<style.*?</style>", " ", raw, flags=re.S | re.I)
+    txt = re.sub(r"<[^>]+>", "", txt); txt = re.sub(r"\s+", " ", html.unescape(txt)).strip()
+    res = {}
+    for pat in (r"(-?\d+(?:[.,]\d+)?)\s*(?:°C|ºC)\s*Temperatura", r"Temperatura[^0-9-]{0,40}(-?\d+(?:[.,]\d+)?)\s*(?:°C|ºC)?", r"(-?\d+(?:[.,]\d+)?)\s*(?:°C|ºC)"):
+        m = re.search(pat, txt, re.I)
+        if m: res["temperatura"] = parse_float(m.group(1)); break
+    for pat in (r"([0-9]+(?:[.,][0-9]+)?)\s*%\s*Humedad", r"Humedad[^0-9]{0,30}([0-9]+(?:[.,][0-9]+)?)\s*%"):
+        m = re.search(pat, txt, re.I)
+        if m: res["humedad"] = parse_float(m.group(1)); break
+    m = re.search(r"([0-9]+(?:[.,][0-9]+)?)\s*(?:km/h|m/s|kt)\s*Viento", txt, re.I) or re.search(r"Viento[^0-9]{0,30}([0-9]+(?:[.,][0-9]+)?)", txt, re.I)
+    res["viento"] = parse_float(m.group(1)) if m else None
+    m = re.search(r"Radiaci[oó]n(?:\s+Solar)?[^0-9]{0,30}([0-9]+(?:[.,][0-9]+)?)", txt, re.I)
+    res["radiacion"] = parse_float(m.group(1)) if m else None
+    m = re.search(r"hace\s*(\d+)\s*minutos?", txt, re.I); res["hace_min"] = int(m.group(1)) if m else None
+    m = re.search(r"\((\d{1,2}:\d{2}\s*CLT[^)]*)\)", txt, re.I); res["recibido"] = m.group(1) if m else None
+    res["ok"] = any(res.get(k) is not None for k in ("temperatura","humedad","viento","radiacion"))
+    return res
+
+def fetch_redmeteo():
+    prev = leer_previo("redmeteo.json") or {}
+    prev_por_cod = {e["codigo"]: e for e in prev.get("estaciones", []) if e.get("codigo")}
+    estaciones = []
+    for est in REDMETEO:
+        item = {**est, "url": f"https://redmeteo.cl/compartir.php?codigo={est['codigo']}"}
+        try:
+            r = _get(item["url"], timeout=15)
+            item.update(parse_redmeteo_html(r.text))
+        except Exception as e:
+            item["ok"] = False; item["error"] = describir_error(e)
+            if est["codigo"] in prev_por_cod: item = {**prev_por_cod[est["codigo"]], "ok": False, "error": describir_error(e)}
+        estaciones.append(item)
+    return estaciones
+
+def fetch_inia():
+    return [{**est, "ok": False, "nota": "Sin API pública; revisar agromet.cl"} for est in INIA]
+
+def fetch_osm():
+    query = """[out:json][timeout:25];
+    (node["man_made"="monitoring_station"]["monitoring:weather"="yes"](-38.0,-74.0,-34.5,-70.5);
+     node["man_made"="weather_station"](-38.0,-74.0,-34.5,-70.5);
+     node["man_made"="monitoring_station"]["monitoring:weather"="yes"](-28.0,-110.0,-26.0,-108.5);
+     node["man_made"="weather_station"](-28.0,-110.0,-26.0,-108.5););
+    out body;"""
+    r = requests.post("https://overpass-api.de/api/interpreter", data={"data": query}, headers=HEADERS, timeout=30)
+    r.raise_for_status()
+    out = []
+    for el in r.json().get("elements", []):
+        if el.get("type") == "node" and el.get("lat") is not None:
+            tags = el.get("tags", {})
+            out.append({"id": el.get("id"), "lat": el["lat"], "lon": el["lon"],
+                        "nombre": tags.get("name") or "Estación OSM", "operador": tags.get("operator") or tags.get("network") or ""})
+    return out[:100]
+
+def fetch_conaf():
+    base = "https://esri.ciren.cl/server/rest/services/IDEMINAGRI/INCENDIOS/MapServer"
+    eventos, vistos, respondieron = [], set(), 0
+    for layer in ("0", "1", "2", "3"):
+        try:
+            d = get_json(f"{base}/{layer}/query", {"where": "1=1", "outFields": "*", "returnGeometry": "true", "outSR": "4326", "f": "json"}, timeout=15)
+            if "features" not in d: continue
+            respondieron += 1
+            for ft in d["features"]:
+                a = ft.get("attributes") or {}
+                nombre = a.get("NOMBRE") or a.get("nombre") or a.get("NOM_INC") or "Incendio"
+                comuna = a.get("COMUNA") or a.get("comuna") or ""; region = a.get("REGION") or a.get("region") or ""
+                sup = a.get("SUPERFICIE") or a.get("superficie") or a.get("SUP_HA") or a.get("sup_ha")
+                lat, lon = a.get("LATITUD") or a.get("latitud"), a.get("LONGITUD") or a.get("longitud")
+                geom = ft.get("geometry") or {}
+                if lat is None and geom.get("y") is not None: lat = geom.get("y")
+                if lon is None and geom.get("x") is not None: lon = geom.get("x")
+                if lat is None and geom.get("rings"):
+                    try: lon, lat = geom["rings"][0][0][0], geom["rings"][0][0][1]
+                    except Exception: pass
+                clave = (str(nombre), str(comuna), str(region), str(sup))
+                if clave in vistos: continue
+                vistos.add(clave)
+                eventos.append({"nombre": str(nombre), "comuna": str(comuna), "region": str(region),
+                                "superficie_ha": parse_float(sup), "lat": parse_float(lat), "lon": parse_float(lon), "capa": layer})
+        except Exception: continue
+    if not respondieron: raise RuntimeError("ninguna capa de incendios respondió")
+    return eventos[:200]
+
+def fetch_gdacs():
+    root = ET.fromstring(_get("https://www.gdacs.org/xml/rss.xml", timeout=20).content)
+    out = []
+    for it in root.findall(".//item"):
+        title = (it.findtext("title") or "").strip(); desc = limpiar_html(it.findtext("description") or "")
+        if any(k in (title + " " + desc).lower() for k in ("chile", "rapa nui", "easter island")):
+            out.append({"titulo": title[:180], "descripcion": desc[:260],
+                        "fecha": (it.findtext("pubDate") or "").strip(), "link": (it.findtext("link") or "").strip()})
+    return out[:20]
+
+def fetch_ems():
+    out = []
+    api_urls = [
+        "https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?limit=50",
+        "https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/",
+    ]
+    for url in api_urls:
+        try:
+            d = get_json(url, timeout=20)
+            items = d if isinstance(d, list) else (d.get("results") if isinstance(d, dict) else [])
+            for it in items or []:
+                blob = " ".join(str(v) for v in it.values() if isinstance(v, (str, int, float))).lower()
+                if "chile" in blob or "rapa nui" in blob:
+                    titulo = it.get("name") or it.get("title") or it.get("code") or "Activación EMS"
+                    fecha = it.get("activation_time") or it.get("created") or it.get("date") or ""
+                    out.append({"titulo": str(titulo)[:200], "fecha": str(fecha)[:30], "link": it.get("url") or ""})
+            if out or items is not None:
+                return out[:10]
+        except Exception:
+            continue
+    for url in ("https://emergency.copernicus.eu/", "https://rapidmapping.emergency.copernicus.eu/"):
+        try:
+            txt = limpiar_html(_get(url, timeout=20).text)
+            for m in re.finditer(r"Chile", txt, re.I):
+                frag = txt[max(0, m.start() - 160): m.end() + 160].strip()
+                if len(frag) > 40:
+                    out.append({"titulo": frag[:220], "fecha": "", "link": url})
+                if len(out) >= 10: break
+            if out: return out[:10]
+        except Exception: continue
+    return []
+
+def fetch_eonet():
+    d = get_json("https://eonet.gsfc.nasa.gov/api/v3/events?status=open", timeout=20)
+    out = []
+    for ev in d.get("events", []):
+        titulo = ev.get("title") or "Evento EONET"
+        categorias = ", ".join(c.get("title", "") for c in (ev.get("categories") or []))
+        geom = (ev.get("geometry") or [{}])[-1]
+        coords = geom.get("coordinates") or []
+        blob = (titulo + " " + categorias).lower()
+        in_chile = any(k in blob for k in ("chile", "rapa nui", "pacific", "south america"))
+        near_chile = False
+        if isinstance(coords, list) and len(coords) >= 2 and all(isinstance(x, (int, float)) for x in coords[:2]):
+            lon, lat = coords[0], coords[1]
+            near_chile = (-90 <= lon <= -60 and -56 <= lat <= -15) or (-115 <= lon <= -105 and -30 <= lat <= -24)
+        if in_chile or near_chile:
+            out.append({"titulo": str(titulo)[:180], "categoria": categorias[:120],
+                        "fecha": str(geom.get("date") or "")[:30],
+                        "link": (ev.get("sources") or [{}])[0].get("url") or "", "fuente": "NASA EONET"})
+    return out[:12]
+
+def fetch_reliefweb():
+    """ReliefWeb v2 (POST); si falla o cambia, devuelve [] sin romper."""
+    try:
+        url = "https://api.reliefweb.int/v2/disasters"
+        payload = {"limit": 10, "sort": ["date:desc"], "filter": {"field": "country", "value": "Chile"}}
+        r = requests.post(url, params={"appname": "panel-meteo-cl"}, json=payload, headers=HEADERS, timeout=20)
+        if r.status_code == 200:
+            out = []
+            for item in r.json().get("data", []):
+                f = item.get("fields") or {}
+                out.append({"titulo": str(f.get("name") or "Desastre Chile")[:180],
+                            "estado": str(f.get("status") or "")[:40],
+                            "fecha": str((f.get("date") or {}).get("created") or "")[:30],
+                            "link": f.get("url") or ""})
+            return out[:10]
+    except Exception:
+        pass
+    return []
+
+def fetch_viento_grid():
+    coords = [(round(-38.0+i*0.5,2), round(-74.0+j*0.5,2)) for i in range(8) for j in range(8)]
+    coords += [(round(-28.0+i*0.5,2), round(-110.0+j*0.5,2)) for i in range(5) for j in range(4)]
+    puntos = []
+    for start in range(0, len(coords), 25):
+        chunk = coords[start:start+25]
+        try:
+            d = get_json("https://api.open-meteo.com/v1/forecast", {
+                "latitude": ",".join(str(c[0]) for c in chunk), "longitude": ",".join(str(c[1]) for c in chunk),
+                "current": "wind_speed_10m,wind_direction_10m", "timezone": "America/Santiago"})
+            items = d if isinstance(d, list) else [d]
+            for c, it in zip(chunk, items):
+                cur = it.get("current") or {}
+                if cur.get("wind_speed_10m") is not None:
+                    puntos.append({"lat": c[0], "lon": c[1], "velocidad": cur.get("wind_speed_10m"), "direccion": cur.get("wind_direction_10m")})
+        except Exception: continue
+    if not puntos: raise RuntimeError("sin puntos de viento")
+    return puntos
+
+def _fetch_marine_openmeteo(lat, lon):
+    sets = [
+        "wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,wind_wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl",
+        "wave_height,wave_direction,wave_period,swell_wave_height,sea_surface_temperature",
+    ]
+    last_err = None
+    for vars_ in sets:
+        try:
+            return get_json("https://marine-api.open-meteo.com/v1/marine", {
+                "latitude": lat, "longitude": lon, "timezone": "America/Santiago", "forecast_days": 3,
+                "hourly": vars_, "current": vars_}, timeout=25)
+        except Exception as e: last_err = e
+    raise RuntimeError(describir_error(last_err))
+
+def _fetch_ww3(lat, lon):
+    now = datetime.now(timezone.utc)
+    start = (now - timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    end = (now + timedelta(hours=48)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    variables = ["Thgt","Tper","Tdir","shgt","sper","sdir","whgt","wper","wdir"]
+    candidatos = [
+        ("https://upwell.pfeg.noaa.gov/erddap/griddap/ww3_global_lon180.json", lon),
+        ("https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.json", lon % 360.0),
+    ]
+    last_err = None
+    for base, lon_q in candidatos:
+        dims = f"[({start}):1:({end})][(0.0)][({lat:.1f})][({lon_q:.1f})]"
+        q = ",".join(v + dims for v in variables)
+        try:
+            d = get_json(f"{base}?{q}", timeout=12)
+            table = d.get("table") or {}
+            rows = table.get("rows") or []
+            cols = [c.lower() for c in (table.get("columnNames") or [])]
+            if not rows: raise ValueError("sin filas")
+            i_t = cols.index("time")
+            fila = min(rows, key=lambda r: abs(ts_desde_iso(r[i_t]) - now.timestamp()))
+            data = dict(zip(cols, fila))
+            return {"ok": True, "h_sig": data.get("thgt"), "periodo_pico": data.get("tper"), "direccion_pico": data.get("tdir"),
+                    "swell_h": data.get("shgt"), "swell_periodo": data.get("sper"), "swell_direccion": data.get("sdir"),
+                    "wind_h": data.get("whgt"), "wind_periodo": data.get("wper"), "wind_direccion": data.get("wdir"),
+                    "tiempo": data.get("time"), "punto": {"lat": lat, "lon": lon}}
+        except Exception as e: last_err = e
+    return {"ok": False, "error": "NOAA WW3 no respondió (" + describir_error(last_err) + ")"}
+
+def fetch_mar():
+    out = []
+    for f in MAR_FOCOS:
+        item = {**f}
+        try:
+            item["openmeteo"] = _fetch_marine_openmeteo(f["lat"], f["lon"]); item["openmeteo_ok"] = True
+        except Exception as e:
+            item["openmeteo"] = None; item["openmeteo_ok"] = False; item["openmeteo_error"] = describir_error(e)
+        item["ww3"] = _fetch_ww3(f["ww3_lat"], f["ww3_lon"])
+        out.append(item)
+    if not any(i["openmeteo_ok"] or i["ww3"].get("ok") for i in out):
+        raise RuntimeError("sin datos de oleaje")
+    return out
+
+def fetch_mareas():
+    puertos = [("CONSTITUCION","Constitución"), ("TALCAHUANO","Talcahuano"), ("HANGA PIKO","Rapa Nui / Hanga Piko")]
+    hoy = datetime.now(TZ)
+    try:
+        txt = _get("https://raw.githubusercontent.com/dbarrientosbarria-cmyk/mareas-pwa/main/data.js", timeout=20).text.strip()
+        if txt.startswith("const TIDE_DB="): txt = txt[len("const TIDE_DB="):]
+        tides = (json.loads(txt.rstrip(";").strip()).get("tides") or {})
+        dias = [hoy + timedelta(days=i) for i in range(3)]
+        salida = []
+        for pid, nombre in puertos:
+            bloque = tides.get(pid) or {}
+            mareas = []
+            for dia in dias:
+                lista = bloque.get(dia.strftime("%m-%d")) or []
+                for idx, par in enumerate(lista):
+                    if not isinstance(par, (list, tuple)) or len(par) < 2: continue
+                    minutos, altura = par[0], par[1]
+                    tipo = "P" if (idx < len(lista)-1 and altura >= lista[idx+1][1]) or (idx == len(lista)-1 and (idx == 0 or altura >= lista[idx-1][1])) else "B"
+                    mareas.append({"fecha": dia.strftime("%Y-%m-%d"), "hora": f"{int(minutos)//60:02d}:{int(minutos)%60:02d}",
+                                   "altura": round(float(altura),2), "tipo": tipo})
+            salida.append({"id": pid, "nombre": nombre, "mareas": mareas[:12]})
+        if all(p["mareas"] for p in salida): return salida
+    except Exception:
+        pass
+    salida = []
+    for foco in MAR_FOCOS:
+        try:
+            h = get_json("https://marine-api.open-meteo.com/v1/marine", {
+                "latitude": foco["lat"], "longitude": foco["lon"], "timezone": "America/Santiago",
+                "forecast_days": 2, "hourly": "sea_level_height_msl"}, timeout=20).get("hourly") or {}
+            tiempos, niv = h.get("time") or [], h.get("sea_level_height_msl") or []
+            mareas = []
+            for i in range(1, len(niv)-1):
+                if None in (niv[i], niv[i-1], niv[i+1]): continue
+                if niv[i] >= niv[i-1] and niv[i] > niv[i+1]: tipo = "P"
+                elif niv[i] <= niv[i-1] and niv[i] < niv[i+1]: tipo = "B"
+                else: continue
+                mareas.append({"fecha": tiempos[i][:10], "hora": tiempos[i][11:16], "altura": round(niv[i],2), "tipo": tipo})
+            salida.append({"id": foco["id"].upper(), "nombre": foco["nombre"], "mareas": mareas[:12], "modelo": True})
+        except Exception as e:
+            salida.append({"id": foco["id"].upper(), "nombre": foco["nombre"], "mareas": [], "error": describir_error(e)})
+    if not any(p["mareas"] for p in salida): raise RuntimeError("sin datos de mareas")
+    return salida
+
+def fetch_armada():
+    urls = [
+        "https://meteoarmada.directemar.cl/meteo/site/edic/base/port/inicio_liviana.html",
+        "https://meteoarmada.directemar.cl",
+    ]
+    for url in urls:
+        try:
+            txt = limpiar_html(_get(url, timeout=15).text)
+            avisos = []
+            for m in re.finditer(r"((?:Aviso|Alerta)[^.]{0,180}(?:marejadas|temporal|viento|resaca)[^.]{0,220})", txt, re.I):
+                frag = m.group(1).strip()
+                if any(bad in frag.lower() for bad in ("cartas sinópticas", "fotografías satelitales", "frecuencias de emisión", "pronósticos meteorológicos")):
+                    continue
+                avisos.append({"centro": "Armada de Chile", "texto": frag[:280], "url": url})
+            if avisos:
+                return avisos[:4]
+            return [{"centro": "Armada de Chile",
+                     "texto": "Sin aviso de marejadas destacado en portada; revisar meteoarmada.directemar.cl.",
+                     "url": "https://meteoarmada.directemar.cl"}]
+        except Exception:
+            continue
+    return [{"centro": "Armada de Chile",
+             "texto": "Servicio de la Armada no respondió; usar recomendaciones automáticas por estado del mar.",
+             "url": "https://meteoarmada.directemar.cl"}]
+
+def fetch_montana():
+    salida = []
+    for p in VOLCANES:
+        try:
+            d = get_json("https://api.open-meteo.com/v1/forecast", {
+                "latitude": p["lat"], "longitude": p["lon"], "elevation": min(p["elev"], 3000),
+                "timezone": "America/Santiago", "past_days": 1, "forecast_days": 2,
+                "hourly": "temperature_2m,snowfall,snow_depth,freezing_level_height,wind_gusts_10m"}, timeout=35)
+            h = d.get("hourly") or {}; idx = indice_hora(h.get("time") or [])
+            def ultimas(k): return [x for x in (h.get(k) or [])[max(0,idx-23):idx+1] if x is not None]
+            def actual(k):
+                arr = h.get(k) or []
+                return arr[idx] if idx < len(arr) else None
+            nieve, viento, tvals = ultimas("snowfall"), ultimas("wind_gusts_10m"), ultimas("temperature_2m")
+            if not (nieve and viento and tvals): raise ValueError("series vacías")
+            reciente, vmax = sum(nieve), max(viento)
+            peligro = "Alto" if ((reciente >= 15 and vmax >= 45) or reciente >= 25) else ("Moderado" if (reciente >= 5 or vmax >= 40) else "Bajo")
+            salida.append({"nombre": p["nombre"], "lat": p["lat"], "lon": p["lon"], "elev": p["elev"],
+                           "nieve_24h": round(reciente,1), "viento_max": round(vmax,1),
+                           "temp_media": round(sum(tvals)/len(tvals),1), "snow_depth": actual("snow_depth"),
+                           "isoterma": actual("freezing_level_height"), "peligro": peligro})
+        except Exception as e:
+            salida.append({"nombre": p["nombre"], "lat": p["lat"], "lon": p["lon"], "elev": p["elev"], "error": describir_error(e)})
+    if all("error" in s for s in salida): raise RuntimeError("sin datos de montaña")
+    return salida
+
+def _enso_categoria(anom):
+    if anom is None: return "desconocido"
+    if abs(anom) < 0.5: return "Neutral"
+    nino, a = anom > 0, abs(anom)
+    nivel = "muy fuerte" if a >= 2.0 else "fuerte" if a >= 1.5 else ("moderado" if nino else "moderada") if a >= 1.0 else "débil"
+    return f"{'El Niño' if nino else 'La Niña'} {nivel}"
+
+def fetch_enso():
+    out = {"actualizado": datetime.now().astimezone().isoformat(timespec="seconds")}
+    oni_rows = []
+    try:
+        toks = _get("https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt", timeout=20).text.split()
+        for i in range(0, len(toks)-3, 4):
+            if toks[i] in ("DJF","JFM","FMA","MAM","AMJ","MJJ","JJA","JAS","ASO","SON","OND","NDJ"):
+                try: oni_rows.append({"season": toks[i], "year": int(toks[i+1]), "anom": float(toks[i+3])})
+                except Exception: pass
+    except Exception as e: out["error_oni"] = describir_error(e)
+    if oni_rows:
+        out["oni_actual"] = oni_rows[-1]["anom"]
+        out["oni_trimestre"] = f'{oni_rows[-1]["season"]} {oni_rows[-1]["year"]}'
+        out["oni_categoria"] = _enso_categoria(out["oni_actual"])
+        out["historial_oni"] = oni_rows[-36:]
+    try:
+        txt = limpiar_html(_get("https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc_Sp.shtml", timeout=20).text)
+        m = re.search(r"(\d{1,2}\s+de\s+\w+\s+de\s+\d{4})", txt); out["cpc_fecha"] = m.group(1) if m else None
+        low = txt.lower()
+        for cond, label in (("advertencia de el niño","El Niño Advisory"), ("advertencia de la niña","La Niña Advisory"),
+                            ("vigilancia de el niño","El Niño Watch"), ("vigilancia de la niña","La Niña Watch")):
+            if cond in low: out["cpc_status"] = label; break
+        for clave, region in (("nino34", r"3\.4"), ("nino3", r"3(?![.\d])"), ("nino12", r"1\+2"), ("nino4", r"4")):
+            mm = re.search(rf"Niño-{region}[^+\-]*([+-]?\d+[.,]\d+)\s*°C", txt, re.I)
+            if mm: out[clave] = parse_float(mm.group(1))
+        mp = re.search(r"(?:probabilidad[^.]{0,80}?|mayor al)\s*(\d+)\s*%", txt, re.I)
+        if mp: out["probabilidad_el_nino"] = int(mp.group(1))
+        ms = re.search(r"Sinopsis:\s*(.*?)(?:Durante|Los índices|El índice|$)", txt, re.S)
+        if ms: out["synopsis"] = re.sub(r"\s+", " ", ms.group(1)).strip()[:600]
+    except Exception as e: out["error_cpc"] = describir_error(e)
+    if not oni_rows and "error_cpc" in out: raise RuntimeError("sin datos ENSO")
+    out["dmc_link"] = "https://climatologia.meteochile.gob.cl/"
+    out["nino34"] = out.get("nino34") if out.get("nino34") is not None else out.get("oni_actual")
+    out["cpc_status"] = out.get("cpc_status") or out.get("oni_categoria", "—")
+    return out
+
+def fetch_dmc_rss():
+    root = ET.fromstring(_get("https://archivos.meteochile.gob.cl/portaldmc/rss/rss.php", timeout=20).content)
+    if root.tag != "rss": raise ValueError("DMC formato inesperado")
+    return [{"titulo": (it.findtext("title") or "").strip()[:180],
+             "descripcion": limpiar_html(it.findtext("description") or "")[:300],
+             "fecha": (it.findtext("pubDate") or "").strip(), "link": (it.findtext("link") or "").strip()}
+            for it in root.findall(".//item")][:12]
+
+def fetch_sinca():
+    d = get_json("https://sinca.mma.gob.cl/index.php/json/listadomapa2k19/", timeout=25)
+    estaciones = []
+    if isinstance(d, list):
+        for est in d:
+            if not isinstance(est, dict): continue
+            lat = parse_float(est.get("latitud") or est.get("lat"))
+            lon = parse_float(est.get("longitud") or est.get("lon"))
+            if lat is None or not ((-38.0 <= lat <= -34.0) or (-28.5 <= lat <= -25.5)): continue
+            estaciones.append({"nombre": est.get("nombre"), "region": est.get("region"), "comuna": est.get("comuna"),
+                               "pm25": parse_float(est.get("pm25")), "pm10": parse_float(est.get("pm10")),
+                               "estado": est.get("estado"), "lat": lat, "lon": lon})
+    elif isinstance(d, dict):
+        for reg in d.get("region", []):
+            for est in reg.get("estaciones", []):
+                lat = parse_float(est.get("latitud") or est.get("lat"))
+                lon = parse_float(est.get("longitud") or est.get("lon"))
+                if lat is None or not ((-38.0 <= lat <= -34.0) or (-28.5 <= lat <= -25.5)): continue
+                estaciones.append({"nombre": est.get("nombre"), "region": reg.get("nombre"), "comuna": est.get("comuna"),
+                                   "pm25": parse_float(est.get("pm25")), "pm10": parse_float(est.get("pm10")),
+                                   "estado": est.get("estado"), "lat": lat, "lon": lon})
+    else:
+        raise ValueError("SINCA formato inesperado")
+    return estaciones[:120]
+
+def fetch_sernageomin():
+    for url in ("https://www.sernageomin.cl/alertas-volcanicas/", "https://rnvv.sernageomin.cl/"):
+        try:
+            txt = limpiar_html(_get(url, timeout=15).text)
+            low = txt.lower()
+            alertas = []
+            for v in VOLCANES:
+                m = re.search(re.escape(v["nombre"].lower()), low)
+                if m:
+                    ventana = low[max(0, m.start()-350):m.end()+350]
+                    if any(k in ventana for k in ("alerta técnica amarilla","alerta amarilla","alerta naranja","alerta roja","eav 2","eav 3","eav 4","eav 5")):
+                        alertas.append(f"{v['nombre']}: alerta técnica vigente")
+            return alertas[:10]
+        except Exception: continue
+    raise RuntimeError("SERNAGEOMIN no respondió")
+
+def respuesta(estado, info, alertas=None):
+    return {"estado": estado, "alertas": alertas or [], "info": info}
+
+def ventanas_region(txt, regiones):
+    low = txt.lower(); out = []
+    for reg in regiones:
+        for m in re.finditer(re.escape(reg.lower()), low):
+            a, b = max(0, m.start()-220), min(len(low), m.end()+220); win = low[a:b]
+            if any(k in win for k in ("alerta","emergencia","evacuaci")) and "sin alerta" not in win and "no hay alerta" not in win:
+                out.append(txt[a:b][:240])
+    return list(dict.fromkeys(out))[:5]
+
+def leer_meteochile():
+    try:
+        avisos = fetch_dmc_rss()
+        if not avisos: return respuesta("sin_alerta", "DMC CAP: sin avisos publicados")
+        propios = [a["titulo"] for a in avisos if any(r.lower() in (a["titulo"]+" "+a["descripcion"]).lower() for r in REGIONES)]
+        return respuesta("con_alerta", "Avisos DMC para tus zonas", propios[:5]) if propios else respuesta("sin_alerta", f"{len(avisos)} avisos DMC sin zona explícita")
+    except Exception as e: return respuesta("sin_datos", "DMC falló: " + describir_error(e))
+
+def leer_senapred():
+    try:
+        r = _get("https://www.senapred.cl/alertas/", timeout=15)
+        al = ventanas_region(limpiar_html(r.text), REGIONES)
+        return respuesta("con_alerta", "Alertas leídas en senapred.cl; verificar", al) if al else respuesta("sin_alerta", "SENAPRED consultado; sin alertas detectadas para tus zonas")
+    except Exception as e: return respuesta("sin_datos", "SENAPRED falló: " + describir_error(e))
+
+def leer_shoa():
+    for url in ("https://snamchile.cl/", "https://www.shoa.cl/php/tsunami.php", "https://www.shoa.cl/"):
+        try:
+            out = subprocess.run(["curl","-sL","--max-time","12","-A","Mozilla/5.0",url], capture_output=True, text=True)
+            if out.returncode == 0 and out.stdout.strip():
+                low = limpiar_html(out.stdout).lower()
+                if any(k in low for k in ("no hay alerta","sin alerta","normalidad")):
+                    return respuesta("sin_alerta", "SHOA/SNAM: sin alerta de tsunami")
+                if any(k in low for k in ("alerta de tsunami","amenaza de tsunami","evacuación","evacuacion")):
+                    return respuesta("con_alerta", "Posible alerta de tsunami: revisar boletín SHOA/SNAM", ["Revisar snamchile.cl"])
+        except Exception: continue
+    return respuesta("sin_datos", "SHOA/SNAM bloqueó lectura automática; revisar snamchile.cl")
+
+def leer_noaa_tsunami():
+    ns = {"a": "http://www.w3.org/2005/Atom"}; textos, leidos, ultimo_error = [], 0, None
+    for url in ("https://www.tsunami.gov/events/xml/PHEBAtom.xml", "https://www.tsunami.gov/events/xml/PAAQAtom.xml"):
+        try:
+            root = ET.fromstring(_get(url, timeout=15).content); leidos += 1
+            for e in root.findall("a:entry", ns): textos.append(limpiar_html(" ".join(e.itertext())))
+        except Exception as e: ultimo_error = e
+    if not leidos: return respuesta("sin_datos", "NOAA tsunami no respondió: " + describir_error(ultimo_error))
+    claves = ["tsunami warning","tsunami watch","tsunami advisory","tsunami threat"]
+    activas = [t[:160] for t in textos if any(k in re.sub(r"(there is no|no) tsunami (warning|watch|advisory|threat)"," ",t.lower()) for k in claves)]
+    con_chile = [t for t in activas if "chile" in t.lower()]
+    return respuesta("con_alerta", "Boletín PTWC/NTWC menciona Chile; confirmar en snamchile.cl", con_chile[:3]) if con_chile else respuesta("sin_alerta", "Sin mención a Chile en PTWC/NTWC; ver SNAM")
+
+def leer_emsc():
+    eventos = [e for e in fetch_emsc() if en_zona_chile(e.get("lat"), e.get("lon"))]
+    if not eventos: return respuesta("sin_alerta", "EMSC: sin sismos M4+ en Chile")
+    eventos.sort(key=lambda e: e.get("ts") or 0, reverse=True)
+    return respuesta("sin_alerta", "Últimos EMSC: " + "; ".join(f"M{e['mag']} {e['place']}" for e in eventos[:3]))
+
+def leer_sernageomin():
+    try:
+        alertas = fetch_sernageomin()
+        return respuesta("con_alerta", "RNVV: alertas detectadas", alertas[:5]) if alertas else respuesta("sin_alerta", "RNVV consultada; sin alertas distintas de verde en la zona")
+    except Exception as e: return respuesta("sin_datos", "RNVV falló: " + describir_error(e))
+
+def leer_redmeteo_alert():
+    d = leer_previo("redmeteo.json") or {}
+    ests = d.get("estaciones", []); ok = [e for e in ests if e.get("ok")]
+    if not ok: return respuesta("sin_datos", "RedMeteo sin estaciones con datos")
+    info = f"{len(ok)}/{len(ests)} estaciones con datos"
+    if ok[0].get("temperatura") is not None: info += f"; {ok[0]['nombre']}: {ok[0]['temperatura']}°C"
+    return respuesta("sin_alerta", info)
+
+LECTORES_ALERTA = {"meteochile": leer_meteochile, "onemi": leer_senapred, "redmeteo": leer_redmeteo_alert,
+                   "shoa": leer_shoa, "noaa_tsunami": leer_noaa_tsunami, "emsc": leer_emsc, "sernageomin": leer_sernageomin}
+
+def construir_alertas(ahora, estado):
+    fuentes = {}
+    for fid in FUENTES_ALERTA:
+        try:
+            fuentes[fid] = LECTORES_ALERTA[fid]()
+            estado["fuentes"][f"alerta/{fid}"] = "ok"
+        except Exception as e:
+            err = describir_error(e)
+            fuentes[fid] = respuesta("sin_datos", "Lectura falló: " + err)
+            estado["fuentes"][f"alerta/{fid}"] = "error: " + err
+    return {"actualizado": ahora, "fuentes": fuentes}
+
+def indicadores(om):
+    d, cur = om["daily"], om["current"]
+    heladas = sum(1 for t in d["temperature_2m_min"][:3] if t is not None and t < 2)
+    et0, lluvia = d["et0_fao_evapotranspiration"][:7], d["precipitation_sum"][:7]
+    incompleto = any(x is None for x in et0 + lluvia)
+    et0_t = None if any(x is None for x in et0) else round(sum(et0), 1)
+    lluvia_t = None if any(x is None for x in lluvia) else round(sum(lluvia), 1)
+    balance = None if incompleto else round(lluvia_t - et0_t, 1)
+    uv_actual = uv_hora_max = None
+    hourly = om.get("hourly") or {}; htimes = hourly.get("time") or []; huv = hourly.get("uv_index") or []
+    if htimes and huv:
+        ahora_local = datetime.now(TZ).strftime("%Y-%m-%dT%H:00")
+        if ahora_local in htimes: uv_actual = huv[htimes.index(ahora_local)]
+        hoy = ahora_local[:10]
+        pares = [(tm, v) for tm, v in zip(htimes, huv) if tm.startswith(hoy) and v is not None]
+        if pares: uv_hora_max = max(pares, key=lambda x: x[1])[0][11:16]
+    t, hr, v = cur.get("temperature_2m"), cur.get("relative_humidity_2m"), cur.get("wind_speed_10m")
+    riesgo = None if None in (t, hr, v) else (t >= 28 and hr <= 25 and v >= 20)
+    return {"noches_con_helada_3d": heladas, "evapotranspiracion_7d_mm": et0_t, "lluvia_pronostico_7d_mm": lluvia_t,
+            "balance_hidrico_7d_mm": balance, "dato_incompleto": incompleto,
+            "uv_maximo_hoy": d["uv_index_max"][0], "uv_actual": uv_actual, "uv_hora_max": uv_hora_max,
+            "riesgo_incendio_simple": riesgo}
+
+def write_sec(archivo, clave_estado, fn, k1, k2, ahora, estado):
+    prev = leer_previo(archivo) or {}
+    try:
+        data = fn()
+        guardar(archivo, {"actualizado": ahora, k1: data, k2: data})
+        estado["fuentes"][clave_estado] = "ok"
+    except Exception as e:
+        err = describir_error(e)
+        estado["fuentes"][clave_estado] = "error: " + err
+        data = prev.get(k1) if isinstance(prev, dict) else []
+        if data is None and isinstance(prev, dict): data = prev.get(k2)
+        data = data or []
+        guardar(archivo, {"actualizado": prev.get("actualizado") if isinstance(prev, dict) else None,
+                          k1: data, k2: data, "error_ultimo": err})
 
 def main():
     ahora = datetime.now().astimezone().isoformat(timespec="seconds")
     estado = {"actualizado": ahora, "fuentes": {}}
 
-    # RedMeteo global
-    try:
-        rm = fetch_redmeteo()
-        guardar("redmeteo.json", {"actualizado": ahora, "estaciones": rm})
-        estado["fuentes"]["redmeteo"] = "ok"
-    except Exception as e:
-        estado["fuentes"]["redmeteo"] = "error: " + describir_error(e)
-        if not (DATA / "redmeteo.json").exists():
-            guardar("redmeteo.json", {"actualizado": None, "estaciones": []})
-
-
-    # FIRMS
-    prev_f = leer_previo("firms.json")
-    try:
-        res = fetch_firms()
-        guardar("firms.json", {"actualizado": ahora, **res})
-        estado["fuentes"]["firms"] = "ok"
-    except Exception as e:
-        err = describir_error(e)
-        estado["fuentes"]["firms"] = "error: " + err
-        if prev_f and prev_f.get("focos"):
-            prev_f["error_ultimo"] = err
-            guardar("firms.json", prev_f)
-        else:
-            guardar("firms.json", {"actualizado": None, "detecciones_24h": 0, "confiables": 0, "focos": [], "error": err})
-
-    # Sismos
-    try:
-        eventos, errores = fetch_sismos()
-        guardar("sismos.json", {"actualizado": ahora, "eventos": eventos, "errores": errores})
-        estado["fuentes"]["sismos"] = "ok" if not errores else "parcial: " + "; ".join(errores)
-    except Exception as e:
-        estado["fuentes"]["sismos"] = "error: " + describir_error(e)
-        if not (DATA / "sismos.json").exists():
-            guardar("sismos.json", {"actualizado": None, "eventos": []})
-
-    # OSM
-    try:
-        guardar("osm_estaciones.json", {"actualizado": ahora, "estaciones": fetch_osm()})
-        estado["fuentes"]["osm"] = "ok"
-    except Exception as e:
-        estado["fuentes"]["osm"] = "error: " + describir_error(e)
-        if not (DATA / "osm_estaciones.json").exists():
-            guardar("osm_estaciones.json", {"actualizado": None, "estaciones": []})
-
-    # INIA
-    try:
-        guardar("inia.json", {"actualizado": ahora, "estaciones": fetch_inia()})
-        estado["fuentes"]["inia"] = "ok"
-    except Exception as e:
-        estado["fuentes"]["inia"] = "error: " + describir_error(e)
-
-    # Copernicus / GDACS
-    try:
-        gdacs = fetch_gdacs()
-    except Exception as e:
-        gdacs = []
-        estado["fuentes"]["gdacs"] = "error: " + describir_error(e)
-    else:
-        estado["fuentes"]["gdacs"] = "ok"
-    try:
-        ems = fetch_ems()
-    except Exception as e:
-        ems = []
-        estado["fuentes"]["ems"] = "error: " + describir_error(e)
-    else:
-        estado["fuentes"]["ems"] = "ok"
-    guardar("copernicus.json", {
-        "actualizado": ahora,
-        "cams": {"fuente": "Open-Meteo Air Quality (CAMS/Copernicus)"},
-        "gdacs": {"eventos": gdacs},
-        "ems": {"activaciones": ems},
-    })
-
-    # Viento grilla
-    prev_v = leer_previo("viento_grid.json")
-    try:
-        guardar("viento_grid.json", {"actualizado": ahora, "puntos": fetch_viento_grid()})
-        estado["fuentes"]["viento_grid"] = "ok"
-    except Exception as e:
-        estado["fuentes"]["viento_grid"] = "error: " + describir_error(e)
-        if prev_v:
-            guardar("viento_grid.json", prev_v)
-        else:
-            guardar("viento_grid.json", {"actualizado": None, "puntos": []})
-
-    # Por comuna
-    for idx, (nombre, c) in enumerate(COMUNAS.items()):
-        if idx:
-            time.sleep(PAUSA)
-        archivo = slug(nombre)
-        previo = leer_previo(archivo)
-        avisos = []
-        om = obtener("openmeteo",
-                     lambda: validar_openmeteo(fetch_openmeteo(c["lat"], c["lon"])),
-                     previo, estado, f"openmeteo/{nombre}", avisos)
-        if om is None:
-            print(f"[{nombre}] sin Open-Meteo ni respaldo; omitida")
-            continue
-        out = {
-            "comuna": nombre, "lat": c["lat"], "lon": c["lon"],
-            "unidades": {"temperatura": "°C", "humedad": "%", "viento": "km/h", "lluvia": "mm", "pm": "µg/m³"},
-            "openmeteo": om, "indicadores": indicadores(om),
-            "actualizado": previo.get("actualizado", ahora) if "openmeteo" in avisos and previo else ahora,
-        }
-        out["ecmwf"] = obtener("ecmwf", lambda: fetch_ecmwf(c["lat"], c["lon"]), previo, estado, f"ecmwf/{nombre}", avisos)
-        out["agro"] = obtener("agro", lambda: fetch_agro(c["lat"], c["lon"], nombre, slug(nombre)[:-5]), previo, estado, f"agro/{nombre}", avisos)
-        out["met_no"] = obtener("met_no", lambda: fetch_met(c["lat"], c["lon"]),
-                                previo, estado, f"met_no/{nombre}", avisos)
-        out["hourly"] = obtener("hourly", lambda: fetch_openmeteo_hourly(c["lat"], c["lon"]),
-                                previo, estado, f"hourly/{nombre}", avisos)
-        out["calidad_aire"] = obtener("calidad_aire", lambda: fetch_calidad_aire(c["lat"], c["lon"]),
-                                      previo, estado, f"aire/{nombre}", avisos)
-        if c["costera"]:
-            out["oleaje"] = obtener("oleaje", lambda: fetch_oleaje(c["lat"], c["lon"]),
-                                    previo, estado, f"oleaje/{nombre}", avisos)
-        if avisos:
-            out["avisos"] = [f"{k}: se usó último dato válido" for k in avisos]
-        guardar(archivo, out)
-        print(f"[{nombre}] guardado" + (f" (respaldo: {', '.join(avisos)})" if avisos else ""))
-
-    alertas = construir_alertas(ahora, estado)
-    guardar("alertas.json", alertas)
-    # METAR (Talca, Concepción, Rapa Nui, Curicó, Chillán)
-    try:
-        guardar("metar.json", {"actualizado": ahora, "estaciones": fetch_metar()})
-        estado["fuentes"]["metar"] = "ok"
-    except Exception as e:
-        estado["fuentes"]["metar"] = "error: " + describir_error(e)
-        guardar("metar.json", {"actualizado": None, "estaciones": [], "error": describir_error(e)})
-
-    # CONAF incendios
-    try:
-        guardar("conaf.json", {"actualizado": ahora, "eventos": fetch_conaf()})
-        estado["fuentes"]["conaf"] = "ok"
-    except Exception as e:
-        estado["fuentes"]["conaf"] = "error: " + describir_error(e)
-        if not (DATA / "conaf.json").exists():
-            guardar("conaf.json", {"actualizado": None, "eventos": []})
-
-    # MAR, MAREAS, ARMADA, MONTAÑA, DMC RSS
-    try:
-        guardar("mareas.json", {"actualizado": ahora, "puertos": fetch_mareas()})
-        estado["fuentes"]["mareas"] = "ok"
-    except Exception as e:
-        estado["fuentes"]["mareas"] = "error: " + describir_error(e)
-    try:
-        guardar("armada.json", {"actualizado": ahora, "avisos": fetch_armada()})
-        estado["fuentes"]["armada"] = "ok"
-    except Exception as e:
-        estado["fuentes"]["armada"] = "error: " + describir_error(e)
-    try:
-        guardar("montana.json", {"actualizado": ahora, "puntos": fetch_montana()})
-        estado["fuentes"]["montana"] = "ok"
-    except Exception as e:
-        estado["fuentes"]["montana"] = "error: " + describir_error(e)
-    try:
-        guardar("dmc_rss.json", {"actualizado": ahora, "avisos": fetch_dmc_rss()})
-        estado["fuentes"]["dmc_rss"] = "ok"
-    except Exception as e:
-        estado["fuentes"]["dmc_rss"] = "error: " + describir_error(e)
-
-    # MAR y ENSO
-    try:
-        guardar("mar.json", {"actualizado": ahora, "focos": fetch_mar()})
-        estado["fuentes"]["mar"] = "ok"
-    except Exception as e:
-        estado["fuentes"]["mar"] = "error: " + describir_error(e)
-        if not (DATA / "mar.json").exists():
-            guardar("mar.json", {"actualizado": ahora, "focos": []})
+    write_sec("mareas.json", "mareas", fetch_mareas, "puertos", "mareas", ahora, estado)
+    write_sec("armada.json", "armada", fetch_armada, "avisos", "armada", ahora, estado)
+    write_sec("montana.json", "montana", fetch_montana, "puntos", "montana", ahora, estado)
+    write_sec("dmc_rss.json", "dmc_rss", fetch_dmc_rss, "avisos", "dmc_rss", ahora, estado)
+    write_sec("sinca.json", "sinca", fetch_sinca, "estaciones", "sinca", ahora, estado)
+    write_sec("sernageomin.json", "sernageomin", fetch_sernageomin, "alertas", "sernageomin", ahora, estado)
+    write_sec("redmeteo.json", "redmeteo", fetch_redmeteo, "estaciones", "estaciones", ahora, estado)
+    write_sec("metar.json", "metar", fetch_metar, "estaciones", "estaciones", ahora, estado)
+    write_sec("osm_estaciones.json", "osm", fetch_osm, "estaciones", "estaciones", ahora, estado)
+    write_sec("inia.json", "inia", fetch_inia, "estaciones", "estaciones", ahora, estado)
+    write_sec("conaf.json", "conaf", fetch_conaf, "eventos", "eventos", ahora, estado)
+    write_sec("viento_grid.json", "viento_grid", fetch_viento_grid, "puntos", "puntos", ahora, estado)
+    write_sec("mar.json", "mar", fetch_mar, "focos", "focos", ahora, estado)
 
     try:
         guardar("enso.json", fetch_enso())
         estado["fuentes"]["enso"] = "ok"
     except Exception as e:
         estado["fuentes"]["enso"] = "error: " + describir_error(e)
-        if not (DATA / "enso.json").exists():
-            guardar("enso.json", {"actualizado": ahora, "error": describir_error(e)})
 
+    try:
+        res = fetch_firms(); guardar("firms.json", {"actualizado": ahora, **res}); estado["fuentes"]["firms"] = "ok"
+    except Exception as e:
+        estado["fuentes"]["firms"] = "error: " + describir_error(e)
+        prev = leer_previo("firms.json") or {"actualizado": None, "detecciones_24h": 0, "confiables": 0, "focos": []}
+        prev["error_ultimo"] = describir_error(e); guardar("firms.json", prev)
+
+    try:
+        eventos, errores, sin_coords = fetch_sismos()
+        guardar("sismos.json", {"actualizado": ahora, "eventos": eventos, "errores": errores, "csn_sin_coords": sin_coords})
+        estado["fuentes"]["sismos"] = "ok" if not errores else "parcial: " + "; ".join(errores)
+    except Exception as e:
+        estado["fuentes"]["sismos"] = "error: " + describir_error(e)
+        prev = leer_previo("sismos.json") or {"actualizado": None, "eventos": []}
+        prev["errores"] = [describir_error(e)]; guardar("sismos.json", prev)
+
+    partes = {}
+    for clave, fn in (("gdacs", fetch_gdacs), ("ems", fetch_ems), ("eonet", fetch_eonet), ("reliefweb", fetch_reliefweb)):
+        try:
+            partes[clave] = fn(); estado["fuentes"][clave] = "ok"
+        except Exception as e:
+            partes[clave] = []; estado["fuentes"][clave] = "error: " + describir_error(e)
+    guardar("copernicus.json", {
+        "actualizado": ahora,
+        "cams": {"fuente": "Open-Meteo Air Quality (CAMS/Copernicus)"},
+        "gdacs": {"eventos": partes["gdacs"]},
+        "ems": {"activaciones": partes["ems"]},
+        "eonet": {"eventos": partes["eonet"]},
+        "reliefweb": {"desastres": partes["reliefweb"]},
+    })
+
+    for idx, (nombre, c) in enumerate(COMUNAS.items()):
+        if idx: time.sleep(0.6)
+        archivo = slug(nombre); previo = leer_previo(archivo) or {}; avisos = []
+        try:
+            om = validar_openmeteo(fetch_openmeteo(c["lat"], c["lon"]))
+            estado["fuentes"][f"openmeteo/{nombre}"] = "ok"
+        except Exception as e:
+            estado["fuentes"][f"openmeteo/{nombre}"] = "error: " + describir_error(e)
+            om = previo.get("openmeteo")
+            if om is None:
+                print(f"[{nombre}] sin Open-Meteo ni respaldo; omitida"); continue
+            avisos.append("openmeteo")
+        hourly = (om.get("hourly") if isinstance(om, dict) else None) or {}
+        if not (hourly.get("time")):
+            try:
+                hourly = fetch_openmeteo_hourly(c["lat"], c["lon"])
+                if isinstance(om, dict): om["hourly"] = hourly
+                estado["fuentes"][f"hourly/{nombre}"] = "ok"
+            except Exception as e:
+                estado["fuentes"][f"hourly/{nombre}"] = "error: " + describir_error(e)
+        out = {"comuna": nombre, "lat": c["lat"], "lon": c["lon"],
+               "unidades": {"temperatura":"°C","humedad":"%","viento":"km/h","lluvia":"mm","pm":"µg/m³"},
+               "openmeteo": om, "hourly": hourly, "indicadores": indicadores(om),
+               "actualizado": previo.get("actualizado", ahora) if "openmeteo" in avisos and previo else ahora}
+        for k, fn in (("ecmwf", lambda: fetch_modelo_openmeteo(c["lat"], c["lon"], "ecmwf_ifs025")),
+                      ("gfs", lambda: fetch_modelo_openmeteo(c["lat"], c["lon"], "gfs_seamless")),
+                      ("met_no", lambda: fetch_met(c["lat"], c["lon"])),
+                      ("calidad_aire", lambda: fetch_calidad_aire(c["lat"], c["lon"])),
+                      ("agro", lambda: fetch_agro(c["lat"], c["lon"], nombre, slug_id(nombre)))):
+            try:
+                out[k] = fn(); estado["fuentes"][f"{k}/{nombre}"] = "ok"
+            except Exception as e:
+                estado["fuentes"][f"{k}/{nombre}"] = "error: " + describir_error(e)
+                if previo.get(k) is not None: out[k] = previo[k]; avisos.append(k)
+                else: out[k] = None
+        if c["costera"]:
+            try:
+                out["oleaje"] = fetch_oleaje(c["lat"], c["lon"]); estado["fuentes"][f"oleaje/{nombre}"] = "ok"
+            except Exception as e:
+                estado["fuentes"][f"oleaje/{nombre}"] = "error: " + describir_error(e)
+                if previo.get("oleaje") is not None: out["oleaje"] = previo["oleaje"]; avisos.append("oleaje")
+        if avisos: out["avisos"] = [f"{k}: se usó último dato válido" for k in avisos]
+        guardar(archivo, out)
+        print(f"[{nombre}] guardado" + (f" (respaldo: {', '.join(avisos)})" if avisos else ""))
+
+    guardar("alertas.json", construir_alertas(ahora, estado))
     guardar("estado.json", estado)
-    errores = sum(1 for v in estado["fuentes"].values() if not str(v).startswith("ok") and not str(v).startswith("parcial"))
-    print(f"Listo. Fuentes con error/aviso: {errores}")
+    fallas = {k: v for k, v in estado["fuentes"].items() if v != "ok"}
+    for k, v in fallas.items(): print(f"  {k}: {v}")
+    print(f"Listo. Fuentes con error/aviso: {len(fallas)}")
 
 if __name__ == "__main__":
     main()

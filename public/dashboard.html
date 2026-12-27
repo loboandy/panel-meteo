@@ -555,7 +555,7 @@ function renderMapaSismos(s){ if(!map) return; grupos.sismos.clearLayers(); (s?.
 function renderMapaFirms(f){ if(!map) return; grupos.firms.clearLayers(); (f?.focos||[]).forEach(x=>{ if(x.lat==null||x.lon==null) return; L.circleMarker([x.lat,x.lon],{radius:4,color:x.confiable?"#d64545":"#e67e22",fillColor:"#ff6b35",fillOpacity:.85}).bindPopup(`FIRMS ${esc(x.acq_date)} ${esc(x.acq_time)}`).addTo(grupos.firms); }); }
 function renderMapaMetar(m){ if(!map) return; grupos.metar.clearLayers(); (m?.estaciones||[]).forEach(e=>{ if(e.lat==null||e.lon==null) return; const color=e.ok?"#0ea5e9":"#8b95a7"; L.circleMarker([e.lat,e.lon],{radius:6,color,fillColor:color,fillOpacity:.9}).bindPopup(`<b>${esc(e.nombre)} (${esc(e.icao)})</b><br>${e.ok?`T: ${fmt(e.temp,1)} °C`:"Sin dato"}`).addTo(grupos.metar); }); }
 function renderMapaRedMeteo(rm){ if(!map) return; grupos.redmeteo.clearLayers(); (rm?.estaciones||[]).forEach(e=>{ if(e.lat==null||e.lon==null) return; L.circleMarker([e.lat,e.lon],{radius:6,color:e.ok?"#1f9d55":"#999",fillColor:e.ok?"#1f9d55":"#999",fillOpacity:.85}).bindPopup(`<b>${esc(e.nombre)}</b><br>T: ${fmt(e.temperatura,1)} °C`).addTo(grupos.redmeteo); }); }
-function renderMapaOSM(os){ if(!map) return; grupos.osm.clearLayers(); (os?.estaciones||[]).forEach(e=>{ L.circleMarker([e.lat,e.lon],{radius:4,color:"#7c3aed",fillColor:"#b79cf0",fillOpacity:.8}).bindPopup(`<b>${esc(e.nombre)}</b>`).addTo(grupos.osm); }); }
+function renderMapaOSM(os){ if(!map) return; grupos.osm.clearLayers(); (o(s?.estaciones || s?.sinca)||[]).forEach(e=>{ L.circleMarker([e.lat,e.lon],{radius:4,color:"#7c3aed",fillColor:"#b79cf0",fillOpacity:.8}).bindPopup(`<b>${esc(e.nombre)}</b>`).addTo(grupos.osm); }); }
 function renderMapaViento(v){ if(!map) return; grupos.viento.clearLayers(); (v?.puntos||[]).forEach(p=>{ const vel=p.velocidad??0; const color=vel<15?"#4f6bed":vel<30?"#1f9d55":vel<45?"#c98a00":"#d64545"; const rot=((p.direccion??0)+180)%360; const icon=L.divIcon({className:"wind-arrow",html:`<div style="transform:rotate(${rot}deg);color:${color};font-size:16px;font-weight:700;line-height:1;">↑</div>`,iconSize:[16,16],iconAnchor:[8,8]}); L.marker([p.lat,p.lon],{icon}).bindPopup(`Viento ${fmt(vel)} km/h`).addTo(grupos.viento); }); }
 function renderMapaVolcanes(al){ if(!map) return; grupos.volcanes.clearLayers(); const info=al?.fuentes?.sernageomin?.info||""; const conAlerta=al?.fuentes?.sernageomin?.estado==="con_alerta"; VOLCANES.forEach(v=>{ L.circleMarker([v.lat,v.lon],{radius:6,color:conAlerta?"#d64545":"#1f9d55",fillColor:conAlerta?"#d64545":"#1f9d55",fillOpacity:.8}).bindPopup(`<b>${esc(v.nombre)}</b><br>${esc(info)}`).addTo(grupos.volcanes); }); }
 function renderMapaConaf(c){ if(!map || !grupos.conaf) return; grupos.conaf.clearLayers(); (c?.eventos||[]).forEach(e=>{ if(e.lat==null || e.lon==null) return; L.circleMarker([e.lat,e.lon],{radius:6,color:"#d64545",fillColor:"#ff6b35",fillOpacity:.9}).bindPopup(`<b>🔥 ${esc(e.nombre||"Incendio CONAF")}</b><br>${esc(e.comuna||"")} ${esc(e.region||"")}<br>${e.superficie_ha!=null?fmt(e.superficie_ha,1)+" ha":""}`).addTo(grupos.conaf); }); }
@@ -787,7 +787,7 @@ function renderRedMeteoCards(rm,comuna){
     </div>`).join("");
 }
 function renderOSMCard(os){
-  const ests=os?.estaciones||[];
+  const ests=o(s?.estaciones || s?.sinca)||[];
   if(!ests.length){ $("osmBox").innerHTML=`<span class="muted">Sin estaciones OSM.</span>`; return; }
   $("osmBox").innerHTML=ests.slice(0,12).map(e=>`<div class="quake"><span><b>${esc(e.nombre)}</b> ${esc(e.operador||"")}</span><span class="muted">${fmt(e.lat,2)}, ${fmt(e.lon,2)}</span></div>`).join("");
 }
@@ -995,7 +995,7 @@ function _marCard(f){
       <b>Corriente:</b> ${fmt(curVel,2)} m/s ${esc(_dirTxt(curDir))} · <b>Marea aprox.:</b> ${fmt(tide,2)} m
     </div>
     <div class="muted" style="margin-top:6px;">
-      <b>NOAA WW3 (aguas profundas):</b> ${ww3Ok ? `${fmt(w.h_sig,2)} m · Tp ${fmt(w.periodo_pico,1)} s · ${esc(_dirTxt(w.direccion_pico))}<br>Swell ${fmt(w.swell_h,2)} m · Viento ${fmt(w.wind_h,2)} m` : `<span class="err">${esc(w.error||"sin dato")}</span>`}
+      <b>NOAA WW3 (aguas profundas):</b> ${ww3Ok ? `${fmt(w.h_sig,2)} m · Tp ${fmt(w.periodo_pico,1)} s · ${esc(_dirTxt(w.direccion_pico))}<br>Swell ${fmt(w.swell_h,2)} m · Viento ${fmt(w.wind_h,2)} m` : `<span class="muted">NOAA WW3 no disponible; ver Open-Meteo Marine.</span>`}
     </div>
   </div>`;
 }
@@ -1144,9 +1144,9 @@ async function cargarMarEnso(){
 function renderMontana(m){
   const box=$("montanaBox"), chipEl=$("montanaChip");
   if(!box||!chipEl) return;
-  if(!m||!m.puntos||!m.puntos.length){ chip(chipEl,"neutral","Sin datos"); box.innerHTML=`<div class="muted">Sin lectura de montaña.</div>`; return; }
+  if(!m||!(m.puntos || m.montana)||!(m.puntos || m.montana).length){ chip(chipEl,"neutral","Sin datos"); box.innerHTML=`<div class="muted">Sin lectura de montaña.</div>`; return; }
   chip(chipEl,"ok","Actualizado");
-  box.innerHTML=m.puntos.map(p=>{
+  box.innerHTML=(m.puntos || m.montana).map(p=>{
     if(p.error) return `<div class="station"><div class="head"><span>${esc(p.nombre)}</span></div><div class="err">${esc(p.error)}</div></div>`;
     const color=p.peligro==="Alto"?"#d64545":p.peligro==="Moderado"?"#f59e0b":"#1f9d55";
     return `<div class="station">
@@ -1173,8 +1173,8 @@ function renderAgro(agro, comuna){
 function renderMareas(m){
   const box=$("mareasBox");
   if(!box) return;
-  if(!m||!m.puertos||!m.puertos.length){ box.innerHTML=`<div class="muted">Sin datos de mareas.</div>`; return; }
-  box.innerHTML=m.puertos.map(p=>{
+  if(!m||!(m.puertos || m.mareas)||!(m.puertos || m.mareas).length){ box.innerHTML=`<div class="muted">Sin datos de mareas.</div>`; return; }
+  box.innerHTML=(m.puertos || m.mareas).map(p=>{
     const filas=(p.mareas||[]).map(x=>`<div class="quake"><span>${esc(x.fecha)} ${esc(x.hora)} · ${x.tipo==="P"?"Pleamar":"Bajamar"}</span><span class="muted">${fmt(x.altura,2)} m</span></div>`).join("");
     return `<div class="station"><div class="head"><span>${esc(p.nombre)}</span><small>${esc(p.id)}</small></div>${filas||"<div class='muted'>Sin mareas</div>"}</div>`;
   }).join("");
@@ -1233,10 +1233,10 @@ async function cargarComuna(){
   if(map) map.setView([c.lat,c.lon], c.lat<-20?10:8);
   const zona=c.costera?"Costa":"Interior";
   const zb=$("zoneBadge"); if(zb) zb.textContent=zona;
-  let om,ind,met=null,aire=null,oleaje=null,actualizado=null,hourly=null;
+  let om,ind,met=null,aire=null,oleaje=null,actualizado=null,hourly=null,p=null;
   try{
-    const p=await leerJSON(c.slug+".json");
-    om=p.openmeteo; ind=p.indicadores; met=p.met_no||null; aire=p.calidad_aire||null; oleaje=p.oleaje||null; actualizado=p.actualizado; hourly=p.hourly||null;
+    p=await leerJSON(c.slug+".json");
+    om=p.openmeteo; ind=p.indicadores; met=p.met_no||null; aire=p.calidad_aire||null; oleaje=p.oleaje||null; actualizado=p.actualizado; hourly = p.hourly || (p.openmeteo && p.openmeteo.hourly) || null; hourly = p.hourly || om.hourly || null;
     const viejo=horasDesde(actualizado)>UMBRAL_HORAS;
     chip($("fuenteChip"),viejo?"warn":"ok",viejo?"Datos antiguos (>2 h)":"Datos del recolector");
   }catch{
@@ -1248,7 +1248,7 @@ async function cargarComuna(){
   }
   renderClima(om,actualizado);
   renderIndicadores(ind,zona,aire);
-  renderAire(c,aire,oleaje); renderSol(om,c,actualizado); renderMeteograma(hourly,om,c); renderAgro(p.agro||null,c);
+  renderAire(c,aire,oleaje); renderSol(om,c,actualizado); renderMeteograma(hourly,om,c); renderAgro(p?p.agro:null,c);
   renderModelos(met);
   cacheGlobal.diarioActual = {
     slug: c.slug,
