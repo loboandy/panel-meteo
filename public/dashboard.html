@@ -187,6 +187,8 @@
     <button class="tab-btn" data-tab="mapa">Mapa</button>
     <button class="tab-btn" data-tab="aire">Aire</button>
     <button class="tab-btn" data-tab="mar">🌊 Mar</button>
+    <button class="tab-btn" data-tab="montana">⛰️ Montaña</button>
+    <button class="tab-btn" data-tab="agro">🌱 Agro</button>
     <button class="tab-btn" data-tab="enso">🌡️ ENSO</button>
     <button class="tab-btn" data-tab="alertas">Alertas y Riesgos</button>
     <button class="tab-btn" data-tab="estaciones">Estaciones</button>
@@ -302,6 +304,16 @@
       <p class="note" id="marChartNote">Altura de ola total, swell y mar de viento; período en el eje derecho.</p>
     </div>
     <div class="card">
+      <h2>🌊 Tabla de mareas (SHOA/SNAM)</h2>
+      <div class="stations" id="mareasBox"><div class="muted">Cargando mareas…</div></div>
+      <p class="note">Pleamares y bajamares de hoy y próximos días para Constitución, Talcahuano y Hanga Piko (Rapa Nui).</p>
+    </div>
+    <div class="card">
+      <h2>🧭 Recomendaciones para navegación y costa</h2>
+      <div id="recoMarBox" class="muted">Cargando…</div>
+    </div>
+
+    <div class="card">
       <h2>🧭 Enlaces oficiales y notas para navegación</h2>
       <div class="grid g3">
         <div class="tile"><div class="k">SHOA / SNAM</div><div class="s">Mareas, avisos a los navegantes, cartas náuticas y condiciones reales.</div><a href="https://www.shoa.cl" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-weight:700;color:var(--accent);">Abrir SHOA ↗</a></div>
@@ -328,6 +340,28 @@
     <div class="card">
       <h2>🇨🇱 Impactos típicos en Chile y enlace DMC</h2>
       <div id="ensoImpacto" class="muted">Cargando…</div>
+    </div>
+  </section>
+
+  <section id="tab-montana" class="tab-pane">
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0;">⛰️ Condición de montaña — Maule · Ñuble · Biobío</h2>
+        <span class="chip neutral" id="montanaChip">Cargando…</span>
+      </div>
+      <div class="stations" id="montanaBox" style="margin-top:10px;"></div>
+      <p class="note">Nieve reciente, viento en altura, isoterma 0 °C e índice simple de peligro de avalancha (Open-Meteo en altura). No reemplaza avisos oficiales de DMC/SERNAGEOMIN.</p>
+    </div>
+  </section>
+
+  <section id="tab-agro" class="tab-pane">
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0;">🌱 Indicadores agroclimáticos</h2>
+        <span class="chip neutral" id="agroChip">Cargando…</span>
+      </div>
+      <div class="grid g4" id="agroBox" style="margin-top:10px;"><div class="tile"><div class="k">Cargando…</div></div></div>
+      <p class="note">Horas de frío (&lt;7 °C y &lt;0 °C), GDD base 10 °C desde el 1 de septiembre, humedad/temperatura de suelo y VPD.</p>
     </div>
   </section>
 
@@ -442,7 +476,7 @@ const UMBRAL_HORAS = 2;
 let map, grupos = {}, cacheGlobal = {}, comunaActual = null, meteoChart = null;
 
 function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function esc(s){ let x=String(s ?? ""); x=x.replace(/[\u{1F1E6}-\u{1F1FF}]{2}/gu,""); return x.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function chip(el,cls,txt){ el.className="chip "+cls; el.textContent=txt; }
 function distanciaKm(a,b){ const R=6371,t=x=>x*Math.PI/180; const dLat=t(b.lat-a.lat),dLon=t(b.lon-a.lon); const h=Math.sin(dLat/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLon/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
 function horasDesde(iso){ if(!iso) return Infinity; return (Date.now()-new Date(iso).getTime())/3600000; }
@@ -1106,19 +1140,75 @@ async function cargarMarEnso(){
   renderEnso(enso);
 }
 
+
+function renderMontana(m){
+  const box=$("montanaBox"), chipEl=$("montanaChip");
+  if(!box||!chipEl) return;
+  if(!m||!m.puntos||!m.puntos.length){ chip(chipEl,"neutral","Sin datos"); box.innerHTML=`<div class="muted">Sin lectura de montaña.</div>`; return; }
+  chip(chipEl,"ok","Actualizado");
+  box.innerHTML=m.puntos.map(p=>{
+    if(p.error) return `<div class="station"><div class="head"><span>${esc(p.nombre)}</span></div><div class="err">${esc(p.error)}</div></div>`;
+    const color=p.peligro==="Alto"?"#d64545":p.peligro==="Moderado"?"#f59e0b":"#1f9d55";
+    return `<div class="station">
+      <div class="head"><span>${esc(p.nombre)}</span><small>${fmt(p.elev,0)} m</small></div>
+      <div class="vals"><b>Nieve 24h:</b> ${fmt(p.nieve_24h,1)} cm · <b>Viento máx:</b> ${fmt(p.viento_max,0)} km/h<br>
+      <b>Temp. media:</b> ${fmt(p.temp_media,1)} °C · <b>Isoterma 0°C:</b> ${fmt(p.isoterma,0)} m<br>
+      <b>Altura de nieve:</b> ${p.snow_depth!=null?fmt(p.snow_depth,2)+" m":"—"}</div>
+      <div class="chip" style="background:${color};color:#fff;margin-top:6px;">Peligro de avalancha: ${esc(p.peligro)}</div>
+    </div>`;
+  }).join("");
+}
+function renderAgro(agro, comuna){
+  const box=$("agroBox"), chipEl=$("agroChip");
+  if(!box||!chipEl) return;
+  if(!agro){ chip(chipEl,"neutral","Sin datos agro"); box.innerHTML=`<div class="tile"><div class="k">Agro</div><div class="v">Pendiente</div></div>`; return; }
+  chip(chipEl,"ok","Datos agro");
+  box.innerHTML=`
+    <div class="tile"><div class="k">Horas de frío (temporada)</div><div class="v">${agro.horas_frio_temporada!=null?fmt(agro.horas_frio_temporada,0)+" h":"—"}</div><div class="s">&lt;0 °C: ${fmt(agro.horas_bajo_cero_temporada,0)} h · 7d: ${fmt(agro.horas_frio_7d,0)} h</div></div>
+    <div class="tile"><div class="k">GDD base 10 °C</div><div class="v">${agro.gdd_temporada!=null?"+"+fmt(agro.gdd_temporada,1):"—"}</div><div class="s">Últimos 7d: +${fmt(agro.gdd_7d,1)}</div></div>
+    <div class="tile"><div class="k">Humedad suelo (3–9 cm)</div><div class="v">${fmt(agro.suelo_humedad_3_9cm,1)}%</div><div class="s">9–27 cm: ${fmt(agro.suelo_humedad_9_27cm,1)}%</div></div>
+    <div class="tile"><div class="k">VPD actual</div><div class="v">${fmt(agro.vpd_kpa,2)} kPa</div><div class="s">Temp. suelo 0 cm: ${fmt(agro.suelo_temp_0cm,1)} °C</div></div>
+  `;
+}
+function renderMareas(m){
+  const box=$("mareasBox");
+  if(!box) return;
+  if(!m||!m.puertos||!m.puertos.length){ box.innerHTML=`<div class="muted">Sin datos de mareas.</div>`; return; }
+  box.innerHTML=m.puertos.map(p=>{
+    const filas=(p.mareas||[]).map(x=>`<div class="quake"><span>${esc(x.fecha)} ${esc(x.hora)} · ${x.tipo==="P"?"Pleamar":"Bajamar"}</span><span class="muted">${fmt(x.altura,2)} m</span></div>`).join("");
+    return `<div class="station"><div class="head"><span>${esc(p.nombre)}</span><small>${esc(p.id)}</small></div>${filas||"<div class='muted'>Sin mareas</div>"}</div>`;
+  }).join("");
+}
+function renderRecoMar(mar, armada){
+  const box=$("recoMarBox");
+  if(!box) return;
+  const focos=mar?.focos||[];
+  const recos=[];
+  focos.forEach(f=>{
+    const c=f.openmeteo?.current||{};
+    const h=c.wave_height, tp=c.wave_period, w=c.wind_wave_height;
+    if(h!=null && h>=2.5) recos.push(`${f.nombre}: oleaje ${fmt(h,1)} m — precaución para navegación menor.`);
+    if(tp!=null && tp>=12) recos.push(`${f.nombre}: período ${fmt(tp,1)} s — swell largo, posible resaca.`);
+    if(w!=null && w>=1.5) recos.push(`${f.nombre}: mar de viento ${fmt(w,1)} m — viento local fuerte.`);
+  });
+  (armada?.avisos||[]).forEach(a=>recos.push(`Armada: ${a.texto}`));
+  if(!recos.length) recos.push("Condiciones marinas dentro de rangos normales; mantener vigilancia de avisos oficiales.");
+  box.innerHTML=recos.map(r=>`<div class="quake"><span>${esc(r)}</span></div>`).join("");
+}
+
 async function cargarTodoGlobal(){
   const resultados = await Promise.allSettled([
     leerJSON("sismos.json"), leerJSON("firms.json"), leerJSON("redmeteo.json"),
     leerJSON("osm_estaciones.json"), leerJSON("viento_grid.json"),
     leerJSON("alertas.json"), leerJSON("copernicus.json"), leerJSON("inia.json"),
-    leerJSON("metar.json"), leerJSON("conaf.json")
+    leerJSON("metar.json"), leerJSON("conaf.json"), leerJSON("mareas.json"), leerJSON("armada.json"), leerJSON("montana.json")
   ]);
   const val = r => r.status==="fulfilled" ? r.value : null;
-  const [s,f,rm,os,v,al,co,inia,me,cf] = resultados.map(val);
-  cacheGlobal = {sismos:s,firms:f,redmeteo:rm,osm:os,viento:v,alertas:al,copernicus:co,inia,metar:me,conaf:cf};
+  const [s,f,rm,os,v,al,co,inia,me,cf,ma,ar,mo] = resultados.map(val);
+  cacheGlobal = {sismos:s,firms:f,redmeteo:rm,osm:os,viento:v,alertas:al,copernicus:co,inia,metar:me,conaf:cf,mareas:ma,armada:ar,montana:mo};
   renderSismosList(s);
   renderFirmsCard(f);
-  renderConafCard(cf);
+  renderConafCard(cf); renderMareas(cacheGlobal.mareas); renderRecoMar(cacheGlobal.mar, cacheGlobal.armada);
   renderAlertasData(al);
   renderCopernicusCard(co);
   renderOSMCard(os);
@@ -1133,7 +1223,7 @@ async function cargarTodoGlobal(){
   renderMapaOSM(os);
   renderMapaViento(v);
   renderMapaVolcanes(al);
-  renderMapaConaf(cf);
+  renderMapaConaf(cf); renderMontana(mo);
   renderMapaZonas();
 }
 async function cargarComuna(){
@@ -1158,7 +1248,7 @@ async function cargarComuna(){
   }
   renderClima(om,actualizado);
   renderIndicadores(ind,zona,aire);
-  renderAire(c,aire,oleaje);
+  renderAire(c,aire,oleaje); renderSol(om,c,actualizado); renderMeteograma(hourly,om,c); renderAgro(p.agro||null,c);
   renderModelos(met);
   cacheGlobal.diarioActual = {
     slug: c.slug,

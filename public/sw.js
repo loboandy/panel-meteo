@@ -1,4 +1,4 @@
-const CACHE = "panel-meteo-v13";
+const CACHE = "panel-meteo-v14";
 const SHELL = ["./dashboard.html", "./manifest.json", "./icons/icon.svg", "./vendor/leaflet.js", "./vendor/leaflet.css"];
 
 self.addEventListener("install", e => {

@@ -124,12 +124,15 @@ def parse_float(s):
 def fetch_openmeteo(lat, lon):
     return get_json("https://api.open-meteo.com/v1/forecast", {
         "latitude": lat, "longitude": lon,
-        "timezone": "America/Santiago", "forecast_days": 10, "hourly": "uv_index",
+        "timezone": "America/Santiago", "forecast_days": 10,
         "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code",
+        "hourly": "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,uv_index,cloud_cover,snowfall,snow_depth",
         "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,"
-                 "precipitation_probability_max,et0_fao_evapotranspiration,uv_index_max,sunrise,sunset,daylight_duration,sunshine_duration,"
+                 "precipitation_probability_max,et0_fao_evapotranspiration,uv_index_max,"
+                 "sunrise,sunset,daylight_duration,sunshine_duration,"
                  "wind_speed_10m_max,wind_gusts_10m_max",
     })
+
 
 def validar_openmeteo(om):
     cur, d = om.get("current"), om.get("daily")
@@ -328,7 +331,7 @@ def fetch_gael():
 
 def fetch_sismos():
     eventos, errores = [], []
-    for nombre, fn in (("usgs", fetch_usgs), ("emsc", fetch_emsc), ("csn", fetch_gael)):
+    for nombre, fn in (("usgs", fetch_usgs), ("emsc", fetch_emsc), ("csn", fetch_gael), ("csn_xor", fetch_csn_xor)):
         try:
             eventos.extend(fn())
         except Exception as e:
@@ -1055,6 +1058,256 @@ def fetch_enso():
     return out
 
 
+
+def fetch_ecmwf(lat, lon):
+    d = get_json("https://api.open-meteo.com/v1/forecast", {
+        "latitude": lat, "longitude": lon,
+        "timezone": "America/Santiago", "forecast_days": 3,
+        "models": "ecmwf_ifs04",
+        "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code",
+    })
+    cur = d.get("current") or {}
+    return {
+        "temperatura": cur.get("temperature_2m"),
+        "humedad": cur.get("relative_humidity_2m"),
+        "viento_kmh": cur.get("wind_speed_10m"),
+        "viento_dir": cur.get("wind_direction_10m"),
+        "hora_modelo": d.get("current_units", {}).get("time") or None,
+    }
+
+
+def fetch_mareas():
+    import json as _json
+    r = _get("https://raw.githubusercontent.com/dbarrientosbarria-cmyk/mareas-pwa/main/data.js", timeout=25)
+    txt = r.text.strip()
+    if txt.startswith("const TIDE_DB="):
+        txt = txt[len("const TIDE_DB="):]
+    txt = txt.rstrip(";").strip()
+    db = _json.loads(txt)
+    tides = db.get("tides") or {}
+    puertos = [
+        ("CONSTITUCION", "Constitución"),
+        ("TALCAHUANO", "Talcahuano"),
+        ("HANGA PIKO", "Rapa Nui / Hanga Piko"),
+    ]
+    hoy = datetime.now(ZoneInfo("America/Santiago"))
+    fechas = [(hoy + timedelta(days=i)).strftime("%m-%d") for i in range(3)]
+    salida = []
+    for pid, nombre in puertos:
+        bloque = tides.get(pid) or {}
+        mareas = []
+        for f in fechas:
+            lista = bloque.get(f) or []
+            for idx, par in enumerate(lista):
+                if not isinstance(par, (list, tuple)) or len(par) < 2:
+                    continue
+                minutos, altura = par[0], par[1]
+                hh = int(minutos) // 60
+                mm = int(minutos) % 60
+                # P/B: comparar con el siguiente punto (si baja => pleamar; si sube => bajamar)
+                if idx < len(lista) - 1:
+                    sig = lista[idx + 1][1]
+                    tipo = "P" if altura >= sig else "B"
+                else:
+                    ant = lista[idx - 1][1] if idx > 0 else altura
+                    tipo = "P" if altura >= ant else "B"
+                mareas.append({
+                    "fecha": f"2026-{f}",
+                    "hora": f"{hh:02d}:{mm:02d}",
+                    "altura": round(float(altura), 2),
+                    "tipo": tipo,
+                })
+        salida.append({"id": pid, "nombre": nombre, "mareas": mareas})
+    return salida
+
+
+def fetch_armada():
+    url = "https://meteoarmada.directemar.cl/meteo/site/edic/base/port/inicio_liviana.html"
+    r = _get(url, timeout=20)
+    txt = limpiar_html(r.text)
+    avisos = []
+    for m in re.finditer(r'(Aviso[^.]{0,120}marejadas[^.]{0,200})', txt, re.I):
+        avisos.append({"centro": "Armada de Chile", "texto": m.group(1).strip()[:300], "url": url})
+    if not avisos:
+        avisos.append({"centro": "Armada de Chile", "texto": "Sin aviso de marejadas destacado en la versión liviana.", "url": url})
+    return avisos[:6]
+
+
+def fetch_montana():
+    puntos = [
+        {"nombre": "Nevados de Chillán", "lat": -36.86, "lon": -71.38, "elev": 2500},
+        {"nombre": "Descabezado Grande", "lat": -35.58, "lon": -70.75, "elev": 3000},
+        {"nombre": "Cerro Azul", "lat": -35.65, "lon": -70.76, "elev": 3000},
+        {"nombre": "Copahue", "lat": -37.85, "lon": -71.17, "elev": 2500},
+        {"nombre": "Planchón-Peteroa", "lat": -35.24, "lon": -70.57, "elev": 3000},
+    ]
+    salida = []
+    for p in puntos:
+        try:
+            d = get_json("https://api.open-meteo.com/v1/forecast", {
+                "latitude": p["lat"], "longitude": p["lon"],
+                "elevation": p["elev"],
+                "timezone": "America/Santiago", "forecast_days": 3,
+                "hourly": "temperature_2m,snowfall,snow_depth,freezing_level_height,wind_speed_10m,wind_gusts_10m",
+            })
+            h = d.get("hourly") or {}
+            temps = h.get("temperature_2m") or []
+            snow = h.get("snowfall") or []
+            sd = h.get("snow_depth") or []
+            fz = h.get("freezing_level_height") or []
+            wg = h.get("wind_gusts_10m") or []
+            ws = h.get("wind_speed_10m") or []
+            # últimas 24 horas aprox
+            n = len(snow)
+            reciente = sum(x for x in snow[-24:] if x is not None)
+            vmax = max([x for x in wg[-24:] if x is not None] or [0])
+            tmean = sum(x for x in temps[-24:] if x is not None) / max(1, len([x for x in temps[-24:] if x is not None]))
+            sd_ult = next((x for x in reversed(sd) if x is not None), None)
+            fz_ult = next((x for x in reversed(fz) if x is not None), None)
+            if reciente >= 20 and vmax >= 50:
+                peligro = "Alto"
+            elif reciente >= 10 or vmax >= 40:
+                peligro = "Moderado"
+            else:
+                peligro = "Bajo"
+            salida.append({
+                "nombre": p["nombre"], "lat": p["lat"], "lon": p["lon"], "elev": p["elev"],
+                "nieve_24h": round(reciente, 1),
+                "viento_max": round(vmax, 1),
+                "temp_media": round(tmean, 1),
+                "snow_depth": sd_ult,
+                "isoterma": fz_ult,
+                "peligro": peligro,
+            })
+        except Exception as e:
+            salida.append({"nombre": p["nombre"], "error": describir_error(e)})
+    return salida
+
+
+def fetch_agro(lat, lon, nombre, archivo_slug):
+    hoy = datetime.now(ZoneInfo("America/Santiago")).date()
+    hoy_str = hoy.isoformat()
+    d_fc = get_json("https://api.open-meteo.com/v1/forecast", {
+        "latitude": lat, "longitude": lon,
+        "timezone": "America/Santiago", "forecast_days": 1,
+        "hourly": "temperature_2m,relative_humidity_2m,soil_temperature_0cm,soil_temperature_6cm,soil_moisture_3_to_9cm,soil_moisture_9_to_27cm",
+    })
+    h_fc = d_fc.get("hourly") or {}
+    times_fc = h_fc.get("time") or []
+    ahora_h = datetime.now(ZoneInfo("America/Santiago")).strftime("%Y-%m-%dT%H:00")
+    idx = times_fc.index(ahora_h) if ahora_h in times_fc else 0
+    def val_h(k):
+        arr = h_fc.get(k) or []
+        return arr[idx] if idx < len(arr) else None
+    temp_act = val_h("temperature_2m")
+    hr_act = val_h("relative_humidity_2m")
+    vpd = None
+    if temp_act is not None and hr_act is not None:
+        es = 0.6108 * math.exp(17.27 * temp_act / (temp_act + 237.3))
+        vpd = round(es * (1 - hr_act / 100), 2)
+    d_rec = get_json("https://api.open-meteo.com/v1/forecast", {
+        "latitude": lat, "longitude": lon,
+        "timezone": "America/Santiago", "past_days": 7, "forecast_days": 3,
+        "hourly": "temperature_2m",
+    })
+    temps = (d_rec.get("hourly") or {}).get("temperature_2m") or []
+    frio_7d = sum(1 for x in temps if x is not None and x < 7.0)
+    bajo_cero_7d = sum(1 for x in temps if x is not None and x < 0.0)
+    cache = leer_previo("agro_cache.json") or {}
+    if cache.get("fecha") != hoy_str:
+        cache = {"fecha": hoy_str, "por_comuna": {}}
+    por_comuna = cache.setdefault("por_comuna", {})
+    estacional = por_comuna.get(archivo_slug) or {}
+    if not estacional:
+        start_year = hoy.year if hoy.month >= 5 else hoy.year - 1
+        start_date = f"{start_year}-05-01"
+        end_date = (hoy - timedelta(days=1)).isoformat()
+        estacional = {"horas_frio_temporada": None, "horas_bajo_cero_temporada": None, "gdd_temporada": None, "gdd_7d": None}
+        if start_date <= end_date:
+            try:
+                d_ar = get_json("https://archive-api.open-meteo.com/v1/archive", {
+                    "latitude": lat, "longitude": lon, "timezone": "America/Santiago",
+                    "start_date": start_date, "end_date": end_date,
+                    "hourly": "temperature_2m",
+                    "daily": "temperature_2m_max,temperature_2m_min",
+                }, timeout=25)
+                t_ar = (d_ar.get("hourly") or {}).get("temperature_2m") or []
+                if t_ar:
+                    estacional["horas_frio_temporada"] = sum(1 for x in t_ar if x is not None and x < 7.0)
+                    estacional["horas_bajo_cero_temporada"] = sum(1 for x in t_ar if x is not None and x < 0.0)
+                dd = d_ar.get("daily") or {}
+                fechas = dd.get("time") or []
+                tmax = dd.get("temperature_2m_max") or []
+                tmin = dd.get("temperature_2m_min") or []
+                gdd_year = hoy.year if hoy.month >= 9 else hoy.year - 1
+                gdd_start = f"{gdd_year}-09-01"
+                gdd_total = 0.0
+                gdd_7 = 0.0
+                fecha_7 = (hoy - timedelta(days=7)).isoformat()
+                for f, tx, tn in zip(fechas, tmax, tmin):
+                    if tx is None or tn is None:
+                        continue
+                    gdd_dia = max(0.0, (tx + tn) / 2 - 10)
+                    if f >= gdd_start:
+                        gdd_total += gdd_dia
+                    if f >= fecha_7:
+                        gdd_7 += gdd_dia
+                estacional["gdd_temporada"] = round(gdd_total, 1)
+                estacional["gdd_7d"] = round(gdd_7, 1)
+            except Exception:
+                pass
+        por_comuna[archivo_slug] = estacional
+        guardar("agro_cache.json", cache)
+    return {
+        "temp_actual": temp_act, "hr_actual": hr_act, "vpd_kpa": vpd,
+        "suelo_temp_0cm": val_h("soil_temperature_0cm"),
+        "suelo_temp_6cm": val_h("soil_temperature_6cm"),
+        "suelo_humedad_3_9cm": val_h("soil_moisture_3_to_9cm"),
+        "suelo_humedad_9_27cm": val_h("soil_moisture_9_to_27cm"),
+        "horas_frio_7d": frio_7d, "horas_bajo_cero_7d": bajo_cero_7d,
+        "horas_frio_temporada": estacional.get("horas_frio_temporada"),
+        "horas_bajo_cero_temporada": estacional.get("horas_bajo_cero_temporada"),
+        "gdd_temporada": estacional.get("gdd_temporada"),
+        "gdd_7d": estacional.get("gdd_7d"),
+    }
+
+
+def fetch_dmc_rss():
+    import xml.etree.ElementTree as ET
+    r = _get("https://archivos.meteochile.gob.cl/portaldmc/rss/rss.php", timeout=20)
+    root = ET.fromstring(r.text)
+    avisos = []
+    for item in root.findall(".//item"):
+        titulo = (item.findtext("title") or "").strip()
+        desc = limpiar_html(item.findtext("description") or "")
+        fecha = (item.findtext("pubDate") or "").strip()
+        link = (item.findtext("link") or "").strip()
+        blob = (titulo + " " + desc).lower()
+        if any(k in blob for k in ("maule", "ñuble", "nuble", "biobío", "biobio", "valparaíso", "valparaiso", "rapa nui")):
+            avisos.append({"titulo": titulo[:180], "descripcion": desc[:300], "fecha": fecha, "link": link})
+    return avisos[:10]
+
+
+def fetch_csn_xor():
+    d = get_json("https://api.xor.cl/sismo/recent", timeout=20)
+    out = []
+    for ev in d.get("events", []):
+        mag = (ev.get("magnitude") or {}).get("value")
+        fecha = ev.get("local_date") or ev.get("utc_date")
+        ts = ts_desde_iso(fecha.replace(" ", "T")) if fecha else 0
+        out.append({
+            "mag": mag,
+            "place": ev.get("geo_reference") or "Chile",
+            "time": fecha,
+            "ts": ts,
+            "lat": ev.get("latitude"),
+            "lon": ev.get("longitude"),
+            "depth": ev.get("depth"),
+            "source": "CSN",
+        })
+    return out
+
+
 def main():
     ahora = datetime.now().astimezone().isoformat(timespec="seconds")
     estado = {"actualizado": ahora, "fuentes": {}}
@@ -1164,6 +1417,8 @@ def main():
             "openmeteo": om, "indicadores": indicadores(om),
             "actualizado": previo.get("actualizado", ahora) if "openmeteo" in avisos and previo else ahora,
         }
+        out["ecmwf"] = obtener("ecmwf", lambda: fetch_ecmwf(c["lat"], c["lon"]), previo, estado, f"ecmwf/{nombre}", avisos)
+        out["agro"] = obtener("agro", lambda: fetch_agro(c["lat"], c["lon"], nombre, slug(nombre)[:-5]), previo, estado, f"agro/{nombre}", avisos)
         out["met_no"] = obtener("met_no", lambda: fetch_met(c["lat"], c["lon"]),
                                 previo, estado, f"met_no/{nombre}", avisos)
         out["hourly"] = obtener("hourly", lambda: fetch_openmeteo_hourly(c["lat"], c["lon"]),
@@ -1196,6 +1451,28 @@ def main():
         estado["fuentes"]["conaf"] = "error: " + describir_error(e)
         if not (DATA / "conaf.json").exists():
             guardar("conaf.json", {"actualizado": None, "eventos": []})
+
+    # MAR, MAREAS, ARMADA, MONTAÑA, DMC RSS
+    try:
+        guardar("mareas.json", {"actualizado": ahora, "puertos": fetch_mareas()})
+        estado["fuentes"]["mareas"] = "ok"
+    except Exception as e:
+        estado["fuentes"]["mareas"] = "error: " + describir_error(e)
+    try:
+        guardar("armada.json", {"actualizado": ahora, "avisos": fetch_armada()})
+        estado["fuentes"]["armada"] = "ok"
+    except Exception as e:
+        estado["fuentes"]["armada"] = "error: " + describir_error(e)
+    try:
+        guardar("montana.json", {"actualizado": ahora, "puntos": fetch_montana()})
+        estado["fuentes"]["montana"] = "ok"
+    except Exception as e:
+        estado["fuentes"]["montana"] = "error: " + describir_error(e)
+    try:
+        guardar("dmc_rss.json", {"actualizado": ahora, "avisos": fetch_dmc_rss()})
+        estado["fuentes"]["dmc_rss"] = "ok"
+    except Exception as e:
+        estado["fuentes"]["dmc_rss"] = "error: " + describir_error(e)
 
     # MAR y ENSO
     try:
