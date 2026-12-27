@@ -12,7 +12,7 @@
   "openmeteo": {
     "latitude": -36.801407,
     "longitude": -73.08804,
-    "generationtime_ms": 0.7188320159912109,
+    "generationtime_ms": 0.3314018249511719,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -27,12 +27,12 @@
       "weather_code": "wmo code"
     },
     "current": {
-      "time": "2026-12-26T23:30",
+      "time": "2026-12-26T23:45",
       "interval": 900,
-      "temperature_2m": 17.2,
-      "relative_humidity_2m": 86,
-      "wind_speed_10m": 12.1,
-      "wind_direction_10m": 195,
+      "temperature_2m": 17.1,
+      "relative_humidity_2m": 87,
+      "wind_speed_10m": 11.7,
+      "wind_direction_10m": 194,
       "weather_code": 0
     },
     "daily_units": {
@@ -179,7 +179,7 @@
     "uv_maximo_hoy": 9.2,
     "riesgo_incendio_simple": false
   },
-  "actualizado": "2026-12-26T23:43:04-03:00",
+  "actualizado": "2026-12-27T02:49:29+00:00",
   "met_no": {
     "temperatura": 17.3,
     "viento_ms": 8.3,
@@ -189,7 +189,7 @@
   "calidad_aire": {
     "latitude": -36.8,
     "longitude": -73.1,
-    "generationtime_ms": 0.4737377166748047,
+    "generationtime_ms": 0.3380775451660156,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -228,7 +228,7 @@
   "oleaje": {
     "latitude": -36.791668,
     "longitude": -73.20833,
-    "generationtime_ms": 0.14197826385498047,
+    "generationtime_ms": 0.18656253814697266,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -243,13 +243,13 @@
       "sea_surface_temperature": "°C"
     },
     "current": {
-      "time": "2026-12-26T23:30",
+      "time": "2026-12-26T23:45",
       "interval": 900,
       "wave_height": 1.9,
-      "wave_period": 8.85,
+      "wave_period": 8.9,
       "wave_direction": 237,
-      "swell_wave_height": 1.0,
-      "sea_surface_temperature": 17.9
+      "swell_wave_height": 0.98,
+      "sea_surface_temperature": 17.8
     }
   }
 }
