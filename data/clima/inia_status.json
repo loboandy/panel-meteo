@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-07-16T22:01:44.224789",
+  "urls": {
+    "rio_claro": "https://www.agromet.cl/?region=Maule&comuna=Molina&estacion=Rio+Claro+-+La+Reserva",
+    "santa_rita": "https://www.agromet.cl/?region=Maule&comuna=Molina&estacion=Santa+Rita+-+Porvenir"
+  },
+  "nota": "INIA no posee API p\u00fablica. Datos disponibles en URLs arriba",
+  "estado": "OK"
+}

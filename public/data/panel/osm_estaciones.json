@@ -1,0 +1,40 @@
+{
+  "actualizado": "2026-12-26T22:00:00-03:00",
+  "estaciones": [
+    {
+      "id": 10062568727,
+      "lat": -36.8710553,
+      "lon": -71.6421247,
+      "nombre": "Estación Metereologica- Diguillin",
+      "operador": ""
+    },
+    {
+      "id": 10062574021,
+      "lat": -36.9251601,
+      "lon": -71.5759492,
+      "nombre": "Estación DGA-Diguillin",
+      "operador": ""
+    },
+    {
+      "id": 12539821302,
+      "lat": -37.130447,
+      "lon": -72.7287881,
+      "nombre": "Estación OSM",
+      "operador": "DGA"
+    },
+    {
+      "id": 12659734128,
+      "lat": -34.5279296,
+      "lon": -71.0163385,
+      "nombre": "Estación OSM",
+      "operador": "Conaf"
+    },
+    {
+      "id": 14320199651,
+      "lat": -36.4824065,
+      "lon": -70.502772,
+      "nombre": "Estación OSM",
+      "operador": ""
+    }
+  ]
+}

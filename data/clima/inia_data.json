@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-07-16T22:08:58.057432",
+  "rio_claro": {
+    "estacion": "R\u00edo Claro - La Reserva",
+    "timestamp": "2026-07-16T22:08:58.057419",
+    "error": "HTTPSConnectionPool(host='www.agromet.cl', port=443): Max retries exceeded with url: /estacion.html?codigo=RMCL0138 (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)')))",
+    "nota": "Scraping fallido - usar URL directo"
+  },
+  "urls": {
+    "rio_claro": "https://www.agromet.cl/?region=Maule&comuna=Molina&estacion=Rio+Claro+-+La+Reserva",
+    "santa_rita": "https://www.agromet.cl/?region=Maule&comuna=Molina&estacion=Santa+Rita+-+Porvenir"
+  },
+  "estado": "OK"
+}

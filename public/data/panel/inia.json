@@ -1,0 +1,19 @@
+{
+  "actualizado": "2026-12-26T22:00:00-03:00",
+  "estaciones": [
+    {
+      "nombre": "Río Claro — La Reserva",
+      "zona": "Maule (Río Claro)",
+      "url": "https://agromet.cl",
+      "ok": false,
+      "nota": "Sin API pública; revisar agromet.cl"
+    },
+    {
+      "nombre": "Santa Rita — Porvenir",
+      "zona": "Maule (Molina)",
+      "url": "https://agromet.cl",
+      "ok": false,
+      "nota": "Sin API pública; revisar agromet.cl"
+    }
+  ]
+}

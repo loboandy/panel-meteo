@@ -1,0 +1,80 @@
+{
+  "actualizado": "2026-12-26T22:00:00-03:00",
+  "estaciones": [
+    {
+      "icao": "SCTL",
+      "nombre": "Talca / Panguilemo",
+      "zona": "Maule",
+      "lat": -35.42,
+      "lon": -71.62,
+      "ok": false,
+      "temp": null,
+      "dewp": null,
+      "wdir": null,
+      "wspd": null,
+      "altim": null,
+      "raw": null,
+      "reportTime": null
+    },
+    {
+      "icao": "SCIC",
+      "nombre": "Curicó / General Freire",
+      "zona": "Maule",
+      "lat": -34.97,
+      "lon": -71.22,
+      "ok": true,
+      "temp": 25,
+      "dewp": 13,
+      "wdir": 220,
+      "wspd": 8,
+      "altim": 1011,
+      "raw": "METAR SCIC 270000Z AUTO 22008KT 170V260 //// R/////// // ///////// 25/13 Q1011",
+      "reportTime": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "icao": "SCIE",
+      "nombre": "Concepción / Carriel Sur",
+      "zona": "Biobío",
+      "lat": -36.77,
+      "lon": -73.06,
+      "ok": true,
+      "temp": 21,
+      "dewp": 15,
+      "wdir": 220,
+      "wspd": 12,
+      "altim": 1014,
+      "raw": "METAR SCIE 270000Z 22012KT CAVOK 21/15 Q1014",
+      "reportTime": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "icao": "SCCH",
+      "nombre": "Chillán",
+      "zona": "Ñuble",
+      "lat": -36.58,
+      "lon": -72.03,
+      "ok": true,
+      "temp": 23,
+      "dewp": 13,
+      "wdir": 200,
+      "wspd": 16,
+      "altim": 1013,
+      "raw": "METAR SCCH 262300Z 20016KT CAVOK 23/13 Q1013",
+      "reportTime": "2026-12-26T23:00:00.000Z"
+    },
+    {
+      "icao": "SCIP",
+      "nombre": "Rapa Nui / Mataveri",
+      "zona": "Valparaíso (insular)",
+      "lat": -27.16,
+      "lon": -109.42,
+      "ok": true,
+      "temp": 21,
+      "dewp": 19,
+      "wdir": 250,
+      "wspd": 7,
+      "altim": 1016,
+      "raw": "METAR SCIP 270000Z 25007KT 9999 BKN011 BKN086 21/19 Q1016 NOSIG",
+      "reportTime": "2026-12-27T00:00:00.000Z"
+    }
+  ]
+}

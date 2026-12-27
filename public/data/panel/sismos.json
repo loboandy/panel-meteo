@@ -1,0 +1,382 @@
+{
+  "actualizado": "2026-12-26T22:00:00-03:00",
+  "eventos": [
+    {
+      "mag": 4.0,
+      "place": "MAULE, CHILE",
+      "time": "2026-12-27T00:48:10.0Z",
+      "ts": 1798332490.0,
+      "lat": -35.7,
+      "lon": -71.3,
+      "depth": -102.2,
+      "source": "EMSC"
+    },
+    {
+      "mag": 5.0,
+      "place": "77 km WNW of Diego de Almagro, Chile",
+      "time": "2026-12-26T14:57:32.650000+00:00",
+      "ts": 1798297052.65,
+      "lat": -26.248,
+      "lon": -70.8028,
+      "depth": 34.676,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8nl"
+    },
+    {
+      "mag": 4.3,
+      "place": "ANTOFAGASTA, CHILE",
+      "time": "2026-12-26T08:25:44.0Z",
+      "ts": 1798273544.0,
+      "lat": -23.87,
+      "lon": -70.36,
+      "depth": -39.8,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.3,
+      "place": "85 km ENE of Diego de Almagro, Chile",
+      "time": "2026-12-25T21:35:44.207000+00:00",
+      "ts": 1798234544.207,
+      "lat": -25.9842,
+      "lon": -69.3131,
+      "depth": 101.161,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8jr"
+    },
+    {
+      "mag": 4.0,
+      "place": "ATACAMA, CHILE",
+      "time": "2026-12-25T21:35:44.0Z",
+      "ts": 1798234544.0,
+      "lat": -25.92,
+      "lon": -69.32,
+      "depth": -99.3,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.0,
+      "place": "SALTA, ARGENTINA",
+      "time": "2026-12-25T20:28:02.0Z",
+      "ts": 1798230482.0,
+      "lat": -24.12,
+      "lon": -66.87,
+      "depth": -215.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.1,
+      "place": "JUJUY, ARGENTINA",
+      "time": "2026-12-25T19:23:44.3Z",
+      "ts": 1798226624.3,
+      "lat": -23.2411,
+      "lon": -66.709,
+      "depth": -205.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.1,
+      "place": "95 km W of El Aguilar, Argentina",
+      "time": "2026-12-25T19:23:43.912000+00:00",
+      "ts": 1798226623.912,
+      "lat": -23.2388,
+      "lon": -66.614,
+      "depth": 205.525,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8j3"
+    },
+    {
+      "mag": 4.5,
+      "place": "POTOSI, BOLIVIA",
+      "time": "2026-12-25T03:29:13.19Z",
+      "ts": 1798169353.19,
+      "lat": -21.4813,
+      "lon": -66.664,
+      "depth": -222.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.5,
+      "place": "93 km SSW of Atocha, Bolivia",
+      "time": "2026-12-25T03:29:13.181000+00:00",
+      "ts": 1798169353.181,
+      "lat": -21.6658,
+      "lon": -66.6767,
+      "depth": 236.364,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ep"
+    },
+    {
+      "mag": 4.5,
+      "place": "17 km ENE of San Clemente, Chile",
+      "time": "2026-12-24T14:41:51.035000+00:00",
+      "ts": 1798123311.035,
+      "lat": -35.4832,
+      "lon": -71.3057,
+      "depth": 93.186,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8bl"
+    },
+    {
+      "mag": 4.1,
+      "place": "13 km S of Cuya, Chile",
+      "time": "2026-12-24T07:55:11.495000+00:00",
+      "ts": 1798098911.495,
+      "lat": -19.283,
+      "lon": -70.1776,
+      "depth": 56.611,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ad"
+    },
+    {
+      "mag": 4.9,
+      "place": "71 km SSE of Copiapó, Chile",
+      "time": "2026-12-23T15:57:04.809000+00:00",
+      "ts": 1798041424.809,
+      "lat": -27.9537,
+      "lon": -70.026,
+      "depth": 89.38,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u83i"
+    },
+    {
+      "mag": 4.9,
+      "place": "ATACAMA, CHILE",
+      "time": "2026-12-23T15:57:03.9Z",
+      "ts": 1798041423.9,
+      "lat": -27.9591,
+      "lon": -70.367,
+      "depth": -75.2,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.6,
+      "place": "99 km E of La Tirana, Chile",
+      "time": "2026-12-23T09:11:12.351000+00:00",
+      "ts": 1798017072.351,
+      "lat": -20.3034,
+      "lon": -68.7062,
+      "depth": 122.837,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u820"
+    },
+    {
+      "mag": 4.7,
+      "place": "62 km NW of Abra Pampa, Argentina",
+      "time": "2026-12-23T00:05:05.160000+00:00",
+      "ts": 1797984305.16,
+      "lat": -22.3661,
+      "lon": -66.1691,
+      "depth": 266.679,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7zv"
+    },
+    {
+      "mag": 4.7,
+      "place": "JUJUY, ARGENTINA",
+      "time": "2026-12-23T00:05:04.68Z",
+      "ts": 1797984304.68,
+      "lat": -22.4447,
+      "lon": -66.1027,
+      "depth": -252.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.4,
+      "place": "OFF COAST OF ANTOFAGASTA, CHILE",
+      "time": "2026-12-22T20:56:25.0Z",
+      "ts": 1797972985.0,
+      "lat": -21.76,
+      "lon": -71.33,
+      "depth": -30.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.0,
+      "place": "JUJUY, ARGENTINA",
+      "time": "2026-12-22T06:24:05.92Z",
+      "ts": 1797920645.92,
+      "lat": -23.8483,
+      "lon": -66.7461,
+      "depth": -192.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.9,
+      "place": "OFFSHORE ARAUCANIA, CHILE",
+      "time": "2026-12-22T05:42:50.34Z",
+      "ts": 1797918170.34,
+      "lat": -38.9387,
+      "lon": -73.4208,
+      "depth": -32.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.9,
+      "place": "41 km WSW of Carahue, Chile",
+      "time": "2026-12-22T05:42:50.246000+00:00",
+      "ts": 1797918170.246,
+      "lat": -38.9123,
+      "lon": -73.5616,
+      "depth": 34.867,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7uc"
+    },
+    {
+      "mag": 4.5,
+      "place": "OFFSHORE ARAUCANIA, CHILE",
+      "time": "2026-12-22T02:20:41.86Z",
+      "ts": 1797906041.86,
+      "lat": -38.9057,
+      "lon": -73.6628,
+      "depth": -35.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.0,
+      "place": "OFFSHORE BIO-BIO, CHILE",
+      "time": "2026-12-21T13:45:05.0Z",
+      "ts": 1797860705.0,
+      "lat": -37.43,
+      "lon": -74.22,
+      "depth": -24.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.1,
+      "place": "53 km WNW of Lebu, Chile",
+      "time": "2026-12-21T13:45:04.001000+00:00",
+      "ts": 1797860704.001,
+      "lat": -37.4066,
+      "lon": -74.1972,
+      "depth": 10,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7lw"
+    },
+    {
+      "mag": 4.2,
+      "place": "OFFSHORE BIO-BIO, CHILE",
+      "time": "2026-12-21T13:35:11.12Z",
+      "ts": 1797860111.12,
+      "lat": -37.4611,
+      "lon": -74.1565,
+      "depth": -18.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.2,
+      "place": "56 km WNW of Lebu, Chile",
+      "time": "2026-12-21T13:35:09.859000+00:00",
+      "ts": 1797860109.859,
+      "lat": -37.349,
+      "lon": -74.202,
+      "depth": 10,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7lu"
+    },
+    {
+      "mag": 4.0,
+      "place": "OFFSHORE ARAUCANIA, CHILE",
+      "time": "2026-12-21T12:34:59.0Z",
+      "ts": 1797856499.0,
+      "lat": -39.02,
+      "lon": -73.48,
+      "depth": -22.1,
+      "source": "EMSC"
+    },
+    {
+      "mag": 5.0,
+      "place": "TUCUMAN, ARGENTINA",
+      "time": "2026-12-21T07:23:13.24Z",
+      "ts": 1797837793.24,
+      "lat": -27.722,
+      "lon": -65.626,
+      "depth": -14.5,
+      "source": "EMSC"
+    },
+    {
+      "mag": 5.0,
+      "place": "8 km NE of La Cocha, Argentina",
+      "time": "2026-12-21T07:23:11.957000+00:00",
+      "ts": 1797837791.957,
+      "lat": -27.7143,
+      "lon": -65.5325,
+      "depth": 10,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7kb"
+    },
+    {
+      "mag": 4.0,
+      "place": "OFF COAST OF ANTOFAGASTA, CHILE",
+      "time": "2026-12-21T06:30:55.95Z",
+      "ts": 1797834655.95,
+      "lat": -21.8983,
+      "lon": -71.2844,
+      "depth": -10.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.3,
+      "place": "POTOSI, BOLIVIA",
+      "time": "2026-12-20T20:42:28.03Z",
+      "ts": 1797799348.03,
+      "lat": -21.2173,
+      "lon": -67.3606,
+      "depth": -190.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.3,
+      "place": "94 km E of Ollagüe, Chile",
+      "time": "2026-12-20T20:42:27.499000+00:00",
+      "ts": 1797799347.499,
+      "lat": -21.2464,
+      "lon": -67.3412,
+      "depth": 188.006,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7h9"
+    },
+    {
+      "mag": 4.5,
+      "place": "JUJUY, ARGENTINA",
+      "time": "2026-12-20T14:41:04.74Z",
+      "ts": 1797777664.74,
+      "lat": -23.2697,
+      "lon": -66.6718,
+      "depth": -223.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 5.0,
+      "place": "SOUTHEAST OF EASTER ISLAND",
+      "time": "2026-12-20T08:01:11.68Z",
+      "ts": 1797753671.68,
+      "lat": -36.212,
+      "lon": -100.6465,
+      "depth": -17.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.9,
+      "place": "southeast of Easter Island",
+      "time": "2026-12-20T08:01:10.839000+00:00",
+      "ts": 1797753670.839,
+      "lat": -36.1957,
+      "lon": -100.3591,
+      "depth": 10,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7e2"
+    },
+    {
+      "mag": 4.4,
+      "place": "108 km W of San Antonio de los Cobres, Argentina",
+      "time": "2026-12-20T03:19:28.705000+00:00",
+      "ts": 1797736768.705,
+      "lat": -24.3063,
+      "lon": -67.3824,
+      "depth": 207.296,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7d6"
+    }
+  ],
+  "errores": []
+}

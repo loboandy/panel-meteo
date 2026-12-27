@@ -1,0 +1,14 @@
+{
+  "name": "Panel Meteorológico y Geofísico — Maule / Biobío / Rapa Nui",
+  "short_name": "Panel Meteo CL",
+  "description": "Panel personal de clima, calidad del aire, oleaje, sismos, incendios y alertas.",
+  "start_url": "./dashboard.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f4fb",
+  "theme_color": "#4f6bed",
+  "lang": "es-CL",
+  "icons": [
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

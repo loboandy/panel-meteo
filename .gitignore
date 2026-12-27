@@ -1,0 +1,5 @@
+.env
+fetch.log
+cloudflared.log
+__pycache__/
+*.pyc

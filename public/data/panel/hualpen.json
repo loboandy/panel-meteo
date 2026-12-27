@@ -1,0 +1,255 @@
+{
+  "comuna": "Hualpén",
+  "lat": -36.8,
+  "lon": -73.15,
+  "unidades": {
+    "temperatura": "°C",
+    "humedad": "%",
+    "viento": "km/h",
+    "lluvia": "mm",
+    "pm": "µg/m³"
+  },
+  "openmeteo": {
+    "latitude": -36.801407,
+    "longitude": -73.08804,
+    "generationtime_ms": 0.4843473434448242,
+    "utc_offset_seconds": -10800,
+    "timezone": "America/Santiago",
+    "timezone_abbreviation": "GMT-3",
+    "elevation": 3.0,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "°C",
+      "relative_humidity_2m": "%",
+      "wind_speed_10m": "km/h",
+      "wind_direction_10m": "°",
+      "weather_code": "wmo code"
+    },
+    "current": {
+      "time": "2026-12-26T22:00",
+      "interval": 900,
+      "temperature_2m": 18.5,
+      "relative_humidity_2m": 82,
+      "wind_speed_10m": 15.1,
+      "wind_direction_10m": 195,
+      "weather_code": 0
+    },
+    "daily_units": {
+      "time": "iso8601",
+      "weather_code": "wmo code",
+      "temperature_2m_max": "°C",
+      "temperature_2m_min": "°C",
+      "precipitation_sum": "mm",
+      "precipitation_probability_max": "%",
+      "et0_fao_evapotranspiration": "mm",
+      "uv_index_max": "",
+      "wind_speed_10m_max": "km/h",
+      "wind_gusts_10m_max": "km/h"
+    },
+    "daily": {
+      "time": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04"
+      ],
+      "weather_code": [
+        0,
+        45,
+        45,
+        1,
+        0,
+        0,
+        1,
+        45,
+        3,
+        3
+      ],
+      "temperature_2m_max": [
+        22.4,
+        23.5,
+        22.6,
+        21.5,
+        22.4,
+        23.9,
+        23.8,
+        20.5,
+        20.8,
+        20.5
+      ],
+      "temperature_2m_min": [
+        12.6,
+        13.6,
+        14.9,
+        14.1,
+        13.6,
+        12.8,
+        15.1,
+        14.9,
+        15.2,
+        14.4
+      ],
+      "precipitation_sum": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "precipitation_probability_max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "et0_fao_evapotranspiration": [
+        5.4,
+        5.6,
+        5.38,
+        5.26,
+        5.94,
+        5.75,
+        5.51,
+        3.6,
+        4.1,
+        4.91
+      ],
+      "uv_index_max": [
+        9.2,
+        9.15,
+        9.2,
+        9.1,
+        9.15,
+        9.15,
+        9.15,
+        8.15,
+        7.1,
+        7.45
+      ],
+      "wind_speed_10m_max": [
+        23.2,
+        20.7,
+        22.1,
+        25.7,
+        23.6,
+        14.4,
+        12.3,
+        12.4,
+        12.5,
+        13.1
+      ],
+      "wind_gusts_10m_max": [
+        54.4,
+        48.6,
+        50.4,
+        60.8,
+        57.2,
+        37.8,
+        37.4,
+        38.2,
+        37.8,
+        38.9
+      ]
+    }
+  },
+  "indicadores": {
+    "noches_con_helada_3d": 0,
+    "evapotranspiracion_7d_mm": 38.8,
+    "lluvia_pronostico_7d_mm": 0.0,
+    "balance_hidrico_7d_mm": -38.8,
+    "dato_incompleto": false,
+    "uv_maximo_hoy": 9.2,
+    "riesgo_incendio_simple": false
+  },
+  "actualizado": "2026-12-26T22:00:00-03:00",
+  "met_no": {
+    "temperatura": 18.2,
+    "viento_ms": 10.2,
+    "humedad": 81.5,
+    "hora_modelo": "2026-12-27T01:00:00Z"
+  },
+  "calidad_aire": {
+    "latitude": -36.8,
+    "longitude": -73.1,
+    "generationtime_ms": 0.3968477249145508,
+    "utc_offset_seconds": -10800,
+    "timezone": "America/Santiago",
+    "timezone_abbreviation": "GMT-3",
+    "elevation": 3.0,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "pm10": "μg/m³",
+      "pm2_5": "μg/m³",
+      "carbon_monoxide": "μg/m³",
+      "nitrogen_dioxide": "μg/m³",
+      "sulphur_dioxide": "μg/m³",
+      "ozone": "μg/m³",
+      "aerosol_optical_depth": "",
+      "dust": "μg/m³",
+      "uv_index": "",
+      "us_aqi": "USAQI",
+      "european_aqi": "EAQI"
+    },
+    "current": {
+      "time": "2026-12-26T22:00",
+      "interval": 3600,
+      "pm10": 6.0,
+      "pm2_5": 4.1,
+      "carbon_monoxide": 109.0,
+      "nitrogen_dioxide": 1.6,
+      "sulphur_dioxide": 1.1,
+      "ozone": 29.0,
+      "aerosol_optical_depth": 0.04,
+      "dust": 0.0,
+      "uv_index": 0.0,
+      "us_aqi": 32,
+      "european_aqi": 16
+    }
+  },
+  "oleaje": {
+    "latitude": -36.791668,
+    "longitude": -73.20833,
+    "generationtime_ms": 0.09512901306152344,
+    "utc_offset_seconds": -10800,
+    "timezone": "America/Santiago",
+    "timezone_abbreviation": "GMT-3",
+    "elevation": 3.0,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "wave_height": "m",
+      "wave_period": "s",
+      "wave_direction": "°",
+      "swell_wave_height": "m",
+      "sea_surface_temperature": "°C"
+    },
+    "current": {
+      "time": "2026-12-26T22:00",
+      "interval": 900,
+      "wave_height": 1.98,
+      "wave_period": 8.6,
+      "wave_direction": 236,
+      "swell_wave_height": 1.04,
+      "sea_surface_temperature": 18.1
+    }
+  }
+}

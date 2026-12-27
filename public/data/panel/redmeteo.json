@@ -1,0 +1,61 @@
+{
+  "actualizado": "2026-12-26T22:00:00-03:00",
+  "estaciones": [
+    {
+      "nombre": "Hualpén — Faro Punta Hualpén",
+      "codigo": "RMCL0139",
+      "lat": -36.8,
+      "lon": -73.15,
+      "url": "https://redmeteo.cl/compartir.php?codigo=RMCL0139",
+      "temperatura": 2.0,
+      "humedad": null,
+      "viento": 2024.0,
+      "radiacion": 2024.0,
+      "hace_min": null,
+      "recibido": null,
+      "ok": true
+    },
+    {
+      "nombre": "Talcahuano — Capitanía de Puerto",
+      "codigo": "RMCL0137",
+      "lat": -36.72,
+      "lon": -73.12,
+      "url": "https://redmeteo.cl/compartir.php?codigo=RMCL0137",
+      "temperatura": 2.0,
+      "humedad": null,
+      "viento": 2024.0,
+      "radiacion": 2024.0,
+      "hace_min": null,
+      "recibido": null,
+      "ok": true
+    },
+    {
+      "nombre": "Lirquén — Capitanía de Puerto",
+      "codigo": "RMCL0136",
+      "lat": -36.73,
+      "lon": -72.98,
+      "url": "https://redmeteo.cl/compartir.php?codigo=RMCL0136",
+      "temperatura": 2.0,
+      "humedad": null,
+      "viento": 2024.0,
+      "radiacion": 2024.0,
+      "hace_min": null,
+      "recibido": null,
+      "ok": true
+    },
+    {
+      "nombre": "Talcahuano — Faro Isla Quiriquina",
+      "codigo": "RMCL0138",
+      "lat": -36.62,
+      "lon": -73.07,
+      "url": "https://redmeteo.cl/compartir.php?codigo=RMCL0138",
+      "temperatura": 2.0,
+      "humedad": null,
+      "viento": 2024.0,
+      "radiacion": 2024.0,
+      "hace_min": null,
+      "recibido": null,
+      "ok": true
+    }
+  ]
+}
