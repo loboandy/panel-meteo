@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T05:15:46+00:00",
+  "actualizado": "2026-12-27T07:49:28+00:00",
   "estaciones": [
     {
       "icao": "SCTL",
@@ -23,13 +23,13 @@
       "lat": -34.97,
       "lon": -71.22,
       "ok": true,
-      "temp": 18,
+      "temp": 16,
       "dewp": 12,
       "wdir": 170,
-      "wspd": 4,
+      "wspd": 6,
       "altim": 1011,
-      "raw": "METAR SCIC 270500Z AUTO 17004KT 150V220 //// R/////// // ///////// 18/12 Q1011",
-      "reportTime": "2026-12-27T05:00:00.000Z"
+      "raw": "METAR SCIC 270700Z AUTO 17006KT //// R/////// // ///////// 16/12 Q1011",
+      "reportTime": "2026-12-27T07:00:00.000Z"
     },
     {
       "icao": "SCIE",
@@ -38,13 +38,13 @@
       "lat": -36.77,
       "lon": -73.06,
       "ok": true,
-      "temp": 16,
-      "dewp": 14,
+      "temp": 15,
+      "dewp": 13,
       "wdir": 220,
-      "wspd": 6,
-      "altim": 1013,
-      "raw": "METAR SCIE 270500Z 22006KT CAVOK 16/14 Q1013",
-      "reportTime": "2026-12-27T05:00:00.000Z"
+      "wspd": 5,
+      "altim": 1012,
+      "raw": "METAR SCIE 270700Z 22005KT CAVOK 15/13 Q1012",
+      "reportTime": "2026-12-27T07:00:00.000Z"
     },
     {
       "icao": "SCCH",
@@ -69,12 +69,12 @@
       "lon": -109.42,
       "ok": true,
       "temp": 20,
-      "dewp": 18,
-      "wdir": 160,
-      "wspd": 8,
+      "dewp": 17,
+      "wdir": 150,
+      "wspd": 7,
       "altim": 1017,
-      "raw": "METAR SCIP 270500Z 16008KT 9999 BKN020 BKN050 20/18 Q1017 NOSIG",
-      "reportTime": "2026-12-27T05:00:00.000Z"
+      "raw": "METAR SCIP 270700Z 15007KT 9999 SCT017 BKN033 20/17 Q1017 NOSIG",
+      "reportTime": "2026-12-27T07:00:00.000Z"
     }
   ]
 }
