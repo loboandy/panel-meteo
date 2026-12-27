@@ -12,7 +12,7 @@
   "openmeteo": {
     "latitude": -36.801407,
     "longitude": -73.08804,
-    "generationtime_ms": 0.9778738021850586,
+    "generationtime_ms": 0.6403923034667969,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -27,12 +27,12 @@
       "weather_code": "wmo code"
     },
     "current": {
-      "time": "2026-12-26T22:00",
+      "time": "2026-12-26T22:30",
       "interval": 900,
-      "temperature_2m": 18.5,
-      "relative_humidity_2m": 82,
-      "wind_speed_10m": 15.1,
-      "wind_direction_10m": 195,
+      "temperature_2m": 18.0,
+      "relative_humidity_2m": 83,
+      "wind_speed_10m": 14.1,
+      "wind_direction_10m": 194,
       "weather_code": 0
     },
     "daily_units": {
@@ -179,17 +179,17 @@
     "uv_maximo_hoy": 9.2,
     "riesgo_incendio_simple": false
   },
-  "actualizado": "2026-12-26T22:10:00-03:00",
+  "actualizado": "2026-12-26T22:40:00-03:00",
   "met_no": {
-    "temperatura": 18.2,
-    "viento_ms": 10.2,
-    "humedad": 81.5,
+    "temperatura": 18.1,
+    "viento_ms": 9.3,
+    "humedad": 81.4,
     "hora_modelo": "2026-12-27T01:00:00Z"
   },
   "calidad_aire": {
     "latitude": -36.8,
     "longitude": -73.1,
-    "generationtime_ms": 0.6400346755981445,
+    "generationtime_ms": 0.3930330276489258,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -228,7 +228,7 @@
   "oleaje": {
     "latitude": -36.791668,
     "longitude": -73.20833,
-    "generationtime_ms": 0.09119510650634766,
+    "generationtime_ms": 0.09083747863769531,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -243,13 +243,13 @@
       "sea_surface_temperature": "°C"
     },
     "current": {
-      "time": "2026-12-26T22:00",
+      "time": "2026-12-26T22:30",
       "interval": 900,
-      "wave_height": 1.98,
-      "wave_period": 8.6,
-      "wave_direction": 236,
-      "swell_wave_height": 1.04,
-      "sea_surface_temperature": 18.1
+      "wave_height": 1.96,
+      "wave_period": 8.7,
+      "wave_direction": 237,
+      "swell_wave_height": 1.02,
+      "sea_surface_temperature": 18.0
     }
   }
 }

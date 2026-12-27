@@ -12,7 +12,7 @@
   "openmeteo": {
     "latitude": -27.170475,
     "longitude": -109.44321,
-    "generationtime_ms": 1.2173652648925781,
+    "generationtime_ms": 0.8215904235839844,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -27,13 +27,13 @@
       "weather_code": "wmo code"
     },
     "current": {
-      "time": "2026-12-26T22:00",
+      "time": "2026-12-26T22:30",
       "interval": 900,
-      "temperature_2m": 20.3,
+      "temperature_2m": 20.4,
       "relative_humidity_2m": 89,
-      "wind_speed_10m": 10.0,
-      "wind_direction_10m": 264,
-      "weather_code": 53
+      "wind_speed_10m": 9.4,
+      "wind_direction_10m": 252,
+      "weather_code": 51
     },
     "daily_units": {
       "time": "iso8601",
@@ -179,17 +179,17 @@
     "uv_maximo_hoy": 5.55,
     "riesgo_incendio_simple": false
   },
-  "actualizado": "2026-12-26T22:10:00-03:00",
+  "actualizado": "2026-12-26T22:40:00-03:00",
   "met_no": {
-    "temperatura": 20.7,
-    "viento_ms": 4.2,
-    "humedad": 89.5,
-    "hora_modelo": "2026-12-27T00:00:00Z"
+    "temperatura": 20.4,
+    "viento_ms": 2.8,
+    "humedad": 87.2,
+    "hora_modelo": "2026-12-27T01:00:00Z"
   },
   "calidad_aire": {
     "latitude": -27.099998,
     "longitude": -109.4,
-    "generationtime_ms": 0.2607107162475586,
+    "generationtime_ms": 0.45311450958251953,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -228,7 +228,7 @@
   "oleaje": {
     "latitude": -27.125,
     "longitude": -109.45833,
-    "generationtime_ms": 0.08594989776611328,
+    "generationtime_ms": 0.11682510375976562,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -243,7 +243,7 @@
       "sea_surface_temperature": "°C"
     },
     "current": {
-      "time": "2026-12-26T22:00",
+      "time": "2026-12-26T22:30",
       "interval": 900,
       "wave_height": 1.86,
       "wave_period": 11.0,

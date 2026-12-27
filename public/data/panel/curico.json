@@ -12,7 +12,7 @@
   "openmeteo": {
     "latitude": -34.973637,
     "longitude": -71.24524,
-    "generationtime_ms": 0.8466243743896484,
+    "generationtime_ms": 0.8478164672851562,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -27,11 +27,11 @@
       "weather_code": "wmo code"
     },
     "current": {
-      "time": "2026-12-26T22:00",
+      "time": "2026-12-26T22:30",
       "interval": 900,
-      "temperature_2m": 20.7,
-      "relative_humidity_2m": 61,
-      "wind_speed_10m": 15.8,
+      "temperature_2m": 20.1,
+      "relative_humidity_2m": 63,
+      "wind_speed_10m": 15.1,
       "wind_direction_10m": 206,
       "weather_code": 0
     },
@@ -179,17 +179,17 @@
     "uv_maximo_hoy": 9.4,
     "riesgo_incendio_simple": false
   },
-  "actualizado": "2026-12-26T22:10:00-03:00",
+  "actualizado": "2026-12-26T22:40:00-03:00",
   "met_no": {
     "temperatura": 20.1,
-    "viento_ms": 4.3,
-    "humedad": 64.1,
+    "viento_ms": 4.4,
+    "humedad": 64.2,
     "hora_modelo": "2026-12-27T01:00:00Z"
   },
   "calidad_aire": {
     "latitude": -35.0,
     "longitude": -71.2,
-    "generationtime_ms": 0.6214380264282227,
+    "generationtime_ms": 0.4413127899169922,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
