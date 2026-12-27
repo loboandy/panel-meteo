@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T03:37:53+00:00",
+  "actualizado": "2026-12-27T04:07:56+00:00",
   "fuentes": {
     "redmeteo": "ok",
     "firms": "ok",
@@ -17,13 +17,13 @@
     "met_no/Cumpeo": "ok",
     "hourly/Cumpeo": "ok",
     "aire/Cumpeo": "ok",
-    "openmeteo/Río Claro": "error: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)",
+    "openmeteo/Río Claro": "ok",
     "met_no/Río Claro": "ok",
-    "hourly/Río Claro": "error: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)",
+    "hourly/Río Claro": "ok",
     "aire/Río Claro": "ok",
-    "openmeteo/Molina": "ok",
+    "openmeteo/Molina": "error: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)",
     "met_no/Molina": "ok",
-    "hourly/Molina": "ok",
+    "hourly/Molina": "error: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)",
     "aire/Molina": "ok",
     "openmeteo/Curicó": "ok",
     "met_no/Curicó": "ok",
@@ -34,11 +34,11 @@
     "hourly/Constitución": "ok",
     "aire/Constitución": "ok",
     "oleaje/Constitución": "ok",
-    "openmeteo/Chillán": "error: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)",
+    "openmeteo/Chillán": "ok",
     "met_no/Chillán": "ok",
     "hourly/Chillán": "ok",
     "aire/Chillán": "ok",
-    "openmeteo/Talcahuano": "ok",
+    "openmeteo/Talcahuano": "error: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)",
     "met_no/Talcahuano": "ok",
     "hourly/Talcahuano": "ok",
     "aire/Talcahuano": "ok",
@@ -48,7 +48,7 @@
     "hourly/Hualpén": "ok",
     "aire/Hualpén": "ok",
     "oleaje/Hualpén": "ok",
-    "openmeteo/Concepción": "error: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)",
+    "openmeteo/Concepción": "ok",
     "met_no/Concepción": "ok",
     "hourly/Concepción": "ok",
     "aire/Concepción": "ok",
@@ -66,6 +66,8 @@
     "alerta/emsc": "ok",
     "alerta/sernageomin": "ok",
     "metar": "ok",
-    "conaf": "ok"
+    "conaf": "ok",
+    "mar": "ok",
+    "enso": "ok"
   }
 }

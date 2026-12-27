@@ -1,6 +1,17 @@
 {
-  "actualizado": "2026-12-27T03:37:53+00:00",
+  "actualizado": "2026-12-27T04:07:56+00:00",
   "eventos": [
+    {
+      "mag": 4.7,
+      "place": "30 km SE of Camiña, Chile",
+      "time": "2026-12-27T03:28:22.772000+00:00",
+      "ts": 1798342102.772,
+      "lat": -19.471,
+      "lon": -69.1896,
+      "depth": 112.964,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8rj"
+    },
     {
       "mag": 4.0,
       "place": "MAULE, CHILE",

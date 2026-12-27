@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T03:37:53+00:00",
+  "actualizado": "2026-12-27T04:07:56+00:00",
   "fuentes": {
     "meteochile": {
       "estado": "sin_alerta",
@@ -29,7 +29,7 @@
     "emsc": {
       "estado": "sin_alerta",
       "alertas": [],
-      "info": "Últimos EMSC: M4.0 MAULE, CHILE; M5.0 OFFSHORE ATACAMA, CHILE; M4.3 ANTOFAGASTA, CHILE"
+      "info": "Últimos EMSC: M4.7 TARAPACA, CHILE; M4.0 MAULE, CHILE; M5.0 OFFSHORE ATACAMA, CHILE"
     },
     "sernageomin": {
       "estado": "sin_alerta",
