@@ -1,107 +1,107 @@
 {
-  "actualizado": "2026-12-26T22:40:00-03:00",
+  "actualizado": "2026-12-27T01:48:57+00:00",
   "puntos": [
     {
       "lat": -38.0,
       "lon": -74.0,
-      "velocidad": 42.0,
-      "direccion": 174
+      "velocidad": 41.9,
+      "direccion": 176
     },
     {
       "lat": -38.0,
       "lon": -73.5,
-      "velocidad": 16.7,
+      "velocidad": 16.1,
       "direccion": 187
     },
     {
       "lat": -38.0,
       "lon": -73.0,
-      "velocidad": 4.1,
-      "direccion": 331
+      "velocidad": 4.4,
+      "direccion": 333
     },
     {
       "lat": -38.0,
       "lon": -72.5,
-      "velocidad": 19.1,
+      "velocidad": 19.2,
       "direccion": 199
     },
     {
       "lat": -38.0,
       "lon": -72.0,
-      "velocidad": 15.7,
+      "velocidad": 15.5,
       "direccion": 167
     },
     {
       "lat": -38.0,
       "lon": -71.5,
-      "velocidad": 5.6,
-      "direccion": 112
+      "velocidad": 5.5,
+      "direccion": 107
     },
     {
       "lat": -38.0,
       "lon": -71.0,
-      "velocidad": 2.0,
-      "direccion": 100
+      "velocidad": 3.2,
+      "direccion": 93
     },
     {
       "lat": -38.0,
       "lon": -70.5,
-      "velocidad": 7.4,
-      "direccion": 173
+      "velocidad": 5.6,
+      "direccion": 158
     },
     {
       "lat": -38.0,
       "lon": -70.0,
-      "velocidad": 11.8,
-      "direccion": 129
+      "velocidad": 13.4,
+      "direccion": 131
     },
     {
       "lat": -37.5,
       "lon": -74.0,
-      "velocidad": 48.4,
+      "velocidad": 47.9,
       "direccion": 181
     },
     {
       "lat": -37.5,
       "lon": -73.5,
-      "velocidad": 21.8,
+      "velocidad": 22.6,
       "direccion": 200
     },
     {
       "lat": -37.5,
       "lon": -73.0,
-      "velocidad": 10.2,
+      "velocidad": 11.0,
       "direccion": 208
     },
     {
       "lat": -37.5,
       "lon": -72.5,
-      "velocidad": 27.3,
+      "velocidad": 27.6,
       "direccion": 184
     },
     {
       "lat": -37.5,
       "lon": -72.0,
-      "velocidad": 16.7,
-      "direccion": 198
+      "velocidad": 16.3,
+      "direccion": 199
     },
     {
       "lat": -37.5,
       "lon": -71.5,
       "velocidad": 3.7,
-      "direccion": 101
+      "direccion": 104
     },
     {
       "lat": -37.5,
       "lon": -71.0,
-      "velocidad": 3.7,
-      "direccion": 125
+      "velocidad": 4.9,
+      "direccion": 118
     },
     {
       "lat": -37.5,
       "lon": -70.5,
-      "velocidad": 12.0,
-      "direccion": 122
+      "velocidad": 10.9,
+      "direccion": 124
     },
     {
       "lat": -37.5,
@@ -112,26 +112,26 @@
     {
       "lat": -37.0,
       "lon": -74.0,
-      "velocidad": 49.3,
-      "direccion": 188
+      "velocidad": 49.9,
+      "direccion": 190
     },
     {
       "lat": -37.0,
       "lon": -73.5,
-      "velocidad": 37.0,
+      "velocidad": 36.1,
       "direccion": 200
     },
     {
       "lat": -37.0,
       "lon": -73.0,
-      "velocidad": 4.9,
-      "direccion": 156
+      "velocidad": 4.5,
+      "direccion": 157
     },
     {
       "lat": -37.0,
       "lon": -72.5,
-      "velocidad": 22.7,
-      "direccion": 183
+      "velocidad": 22.9,
+      "direccion": 184
     },
     {
       "lat": -37.0,
@@ -142,56 +142,56 @@
     {
       "lat": -37.0,
       "lon": -71.5,
-      "velocidad": 7.0,
-      "direccion": 86
+      "velocidad": 6.9,
+      "direccion": 84
     },
     {
       "lat": -37.0,
       "lon": -71.0,
-      "velocidad": 3.7,
-      "direccion": 157
+      "velocidad": 3.9,
+      "direccion": 164
     },
     {
       "lat": -37.0,
       "lon": -70.5,
-      "velocidad": 4.7,
-      "direccion": 90
+      "velocidad": 4.9,
+      "direccion": 92
     },
     {
       "lat": -37.0,
       "lon": -70.0,
-      "velocidad": 12.1,
-      "direccion": 160
+      "velocidad": 10.6,
+      "direccion": 166
     },
     {
       "lat": -36.5,
       "lon": -74.0,
-      "velocidad": 51.5,
-      "direccion": 191
+      "velocidad": 51.7,
+      "direccion": 192
     },
     {
       "lat": -36.5,
       "lon": -73.5,
-      "velocidad": 47.4,
-      "direccion": 199
+      "velocidad": 47.3,
+      "direccion": 200
     },
     {
       "lat": -36.5,
       "lon": -73.0,
-      "velocidad": 20.4,
-      "direccion": 176
+      "velocidad": 20.2,
+      "direccion": 178
     },
     {
       "lat": -36.5,
       "lon": -72.5,
-      "velocidad": 18.8,
-      "direccion": 187
+      "velocidad": 18.2,
+      "direccion": 188
     },
     {
       "lat": -36.5,
       "lon": -72.0,
-      "velocidad": 22.6,
-      "direccion": 204
+      "velocidad": 22.0,
+      "direccion": 205
     },
     {
       "lat": -36.5,
@@ -202,356 +202,356 @@
     {
       "lat": -36.5,
       "lon": -71.0,
-      "velocidad": 6.6,
-      "direccion": 131
+      "velocidad": 6.9,
+      "direccion": 127
     },
     {
       "lat": -36.5,
       "lon": -70.5,
-      "velocidad": 4.0,
-      "direccion": 93
+      "velocidad": 4.5,
+      "direccion": 90
     },
     {
       "lat": -36.5,
       "lon": -70.0,
-      "velocidad": 10.3,
-      "direccion": 117
+      "velocidad": 10.4,
+      "direccion": 116
     },
     {
       "lat": -36.0,
       "lon": -74.0,
-      "velocidad": 52.7,
+      "velocidad": 52.5,
       "direccion": 194
     },
     {
       "lat": -36.0,
       "lon": -73.5,
-      "velocidad": 47.8,
+      "velocidad": 47.2,
       "direccion": 195
     },
     {
       "lat": -36.0,
       "lon": -73.0,
-      "velocidad": 42.2,
+      "velocidad": 41.0,
       "direccion": 194
     },
     {
       "lat": -36.0,
       "lon": -72.5,
-      "velocidad": 18.4,
+      "velocidad": 18.0,
       "direccion": 181
     },
     {
       "lat": -36.0,
       "lon": -72.0,
-      "velocidad": 25.5,
-      "direccion": 200
+      "velocidad": 25.1,
+      "direccion": 201
     },
     {
       "lat": -36.0,
       "lon": -71.5,
-      "velocidad": 5.1,
-      "direccion": 197
+      "velocidad": 4.2,
+      "direccion": 200
     },
     {
       "lat": -36.0,
       "lon": -71.0,
-      "velocidad": 2.7,
-      "direccion": 143
+      "velocidad": 2.8,
+      "direccion": 145
     },
     {
       "lat": -36.0,
       "lon": -70.5,
-      "velocidad": 4.3,
-      "direccion": 95
+      "velocidad": 5.4,
+      "direccion": 96
     },
     {
       "lat": -36.0,
       "lon": -70.0,
-      "velocidad": 9.2,
-      "direccion": 94
+      "velocidad": 10.4,
+      "direccion": 81
     },
     {
       "lat": -35.5,
       "lon": -74.0,
-      "velocidad": 47.4,
+      "velocidad": 47.1,
       "direccion": 195
     },
     {
       "lat": -35.5,
       "lon": -73.5,
-      "velocidad": 47.8,
+      "velocidad": 47.4,
       "direccion": 196
     },
     {
       "lat": -35.5,
       "lon": -73.0,
-      "velocidad": 40.5,
-      "direccion": 195
+      "velocidad": 38.8,
+      "direccion": 196
     },
     {
       "lat": -35.5,
       "lon": -72.5,
-      "velocidad": 19.5,
-      "direccion": 176
+      "velocidad": 19.1,
+      "direccion": 177
     },
     {
       "lat": -35.5,
       "lon": -72.0,
-      "velocidad": 14.5,
-      "direccion": 195
+      "velocidad": 14.6,
+      "direccion": 196
     },
     {
       "lat": -35.5,
       "lon": -71.5,
-      "velocidad": 18.9,
-      "direccion": 204
+      "velocidad": 18.4,
+      "direccion": 203
     },
     {
       "lat": -35.5,
       "lon": -71.0,
-      "velocidad": 3.2,
-      "direccion": 142
+      "velocidad": 3.6,
+      "direccion": 143
     },
     {
       "lat": -35.5,
       "lon": -70.5,
-      "velocidad": 6.0,
-      "direccion": 97
+      "velocidad": 6.1,
+      "direccion": 93
     },
     {
       "lat": -35.5,
       "lon": -70.0,
-      "velocidad": 13.5,
-      "direccion": 98
+      "velocidad": 15.3,
+      "direccion": 99
     },
     {
       "lat": -35.0,
       "lon": -74.0,
-      "velocidad": 47.4,
-      "direccion": 197
+      "velocidad": 47.2,
+      "direccion": 198
     },
     {
       "lat": -35.0,
       "lon": -73.5,
-      "velocidad": 44.8,
+      "velocidad": 44.4,
       "direccion": 200
     },
     {
       "lat": -35.0,
       "lon": -73.0,
-      "velocidad": 40.6,
-      "direccion": 198
+      "velocidad": 41.1,
+      "direccion": 196
     },
     {
       "lat": -35.0,
       "lon": -72.5,
-      "velocidad": 36.5,
-      "direccion": 201
+      "velocidad": 35.5,
+      "direccion": 202
     },
     {
       "lat": -35.0,
       "lon": -72.0,
-      "velocidad": 5.9,
-      "direccion": 211
+      "velocidad": 5.5,
+      "direccion": 218
     },
     {
       "lat": -35.0,
       "lon": -71.5,
-      "velocidad": 12.5,
-      "direccion": 191
+      "velocidad": 11.7,
+      "direccion": 190
     },
     {
       "lat": -35.0,
       "lon": -71.0,
       "velocidad": 0.9,
-      "direccion": 101
+      "direccion": 90
     },
     {
       "lat": -35.0,
       "lon": -70.5,
-      "velocidad": 7.6,
+      "velocidad": 7.4,
       "direccion": 86
     },
     {
       "lat": -35.0,
       "lon": -70.0,
-      "velocidad": 2.5,
-      "direccion": 111
+      "velocidad": 1.8,
+      "direccion": 114
     },
     {
       "lat": -34.5,
       "lon": -74.0,
-      "velocidad": 47.8,
+      "velocidad": 47.9,
       "direccion": 199
     },
     {
       "lat": -34.5,
       "lon": -73.5,
-      "velocidad": 44.7,
+      "velocidad": 44.9,
       "direccion": 201
     },
     {
       "lat": -34.5,
       "lon": -73.0,
-      "velocidad": 40.9,
-      "direccion": 205
+      "velocidad": 40.5,
+      "direccion": 206
     },
     {
       "lat": -34.5,
       "lon": -72.5,
-      "velocidad": 38.9,
-      "direccion": 205
+      "velocidad": 38.1,
+      "direccion": 206
     },
     {
       "lat": -34.5,
       "lon": -72.0,
-      "velocidad": 13.5,
-      "direccion": 183
+      "velocidad": 13.2,
+      "direccion": 182
     },
     {
       "lat": -34.5,
       "lon": -71.5,
-      "velocidad": 8.5,
-      "direccion": 187
+      "velocidad": 8.0,
+      "direccion": 189
     },
     {
       "lat": -34.5,
       "lon": -71.0,
-      "velocidad": 9.7,
+      "velocidad": 9.0,
       "direccion": 190
     },
     {
       "lat": -34.5,
       "lon": -70.5,
-      "velocidad": 7.5,
+      "velocidad": 7.3,
       "direccion": 107
     },
     {
       "lat": -34.5,
       "lon": -70.0,
-      "velocidad": 5.4,
-      "direccion": 256
+      "velocidad": 5.1,
+      "direccion": 252
     },
     {
       "lat": -28.0,
       "lon": -110.0,
-      "velocidad": 33.2,
-      "direccion": 155
-    },
-    {
-      "lat": -28.0,
-      "lon": -109.5,
-      "velocidad": 21.2,
+      "velocidad": 32.4,
       "direccion": 154
     },
     {
       "lat": -28.0,
+      "lon": -109.5,
+      "velocidad": 26.2,
+      "direccion": 153
+    },
+    {
+      "lat": -28.0,
       "lon": -109.0,
-      "velocidad": 11.2,
-      "direccion": 174
+      "velocidad": 14.3,
+      "direccion": 169
     },
     {
       "lat": -28.0,
       "lon": -108.5,
-      "velocidad": 8.3,
-      "direccion": 162
+      "velocidad": 10.9,
+      "direccion": 160
     },
     {
       "lat": -27.5,
       "lon": -110.0,
-      "velocidad": 26.6,
-      "direccion": 180
+      "velocidad": 28.9,
+      "direccion": 176
     },
     {
       "lat": -27.5,
       "lon": -109.5,
-      "velocidad": 7.7,
-      "direccion": 242
+      "velocidad": 7.4,
+      "direccion": 238
     },
     {
       "lat": -27.5,
       "lon": -109.0,
-      "velocidad": 10.9,
-      "direccion": 237
+      "velocidad": 10.8,
+      "direccion": 226
     },
     {
       "lat": -27.5,
       "lon": -108.5,
-      "velocidad": 13.5,
+      "velocidad": 13.6,
       "direccion": 222
     },
     {
       "lat": -27.0,
       "lon": -110.0,
       "velocidad": 16.9,
-      "direccion": 207
+      "direccion": 208
     },
     {
       "lat": -27.0,
       "lon": -109.5,
-      "velocidad": 10.6,
-      "direccion": 247
+      "velocidad": 12.3,
+      "direccion": 238
     },
     {
       "lat": -27.0,
       "lon": -109.0,
-      "velocidad": 13.8,
-      "direccion": 249
+      "velocidad": 13.1,
+      "direccion": 261
     },
     {
       "lat": -27.0,
       "lon": -108.5,
-      "velocidad": 11.5,
+      "velocidad": 10.2,
       "direccion": 212
     },
     {
       "lat": -26.5,
       "lon": -110.0,
-      "velocidad": 16.2,
-      "direccion": 192
+      "velocidad": 16.7,
+      "direccion": 191
     },
     {
       "lat": -26.5,
       "lon": -109.5,
-      "velocidad": 12.2,
-      "direccion": 189
+      "velocidad": 12.1,
+      "direccion": 186
     },
     {
       "lat": -26.5,
       "lon": -109.0,
-      "velocidad": 14.5,
-      "direccion": 194
+      "velocidad": 13.7,
+      "direccion": 193
     },
     {
       "lat": -26.5,
       "lon": -108.5,
-      "velocidad": 14.0,
-      "direccion": 206
+      "velocidad": 13.8,
+      "direccion": 202
     },
     {
       "lat": -26.0,
       "lon": -110.0,
-      "velocidad": 12.6,
-      "direccion": 180
+      "velocidad": 13.7,
+      "direccion": 183
     },
     {
       "lat": -26.0,
       "lon": -109.5,
-      "velocidad": 12.5,
-      "direccion": 187
+      "velocidad": 12.4,
+      "direccion": 177
     },
     {
       "lat": -26.0,
       "lon": -109.0,
-      "velocidad": 9.2,
-      "direccion": 222
+      "velocidad": 10.4,
+      "direccion": 216
     },
     {
       "lat": -26.0,
       "lon": -108.5,
-      "velocidad": 6.9,
-      "direccion": 223
+      "velocidad": 6.6,
+      "direccion": 217
     }
   ]
 }

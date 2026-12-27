@@ -1,6 +1,7 @@
 {
-  "actualizado": "2026-12-26T22:40:00-03:00",
+  "actualizado": null,
   "detecciones_24h": 0,
   "confiables": 0,
-  "focos": []
+  "focos": [],
+  "error": "HTTPError: 400 Client Error: Bad Request for url: https://firms.modaps.eosdis.nasa.gov/api/area/csv/Tu%20clave%20de%20NASA%20FIRMS%20(la%20misma%20que%20tienes%20en%20~/Proyectos/sismos/.env)/VIIRS_SNPP_NRT/-74.0,-38.0,-70.5,-34.5/1"
 }
