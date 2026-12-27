@@ -1,0 +1,57 @@
+{
+  "actualizado": "2026-12-27T16:18:41+00:00",
+  "puntos": [
+    {
+      "nombre": "Nevados de Chillán",
+      "error": "ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)"
+    },
+    {
+      "nombre": "Descabezado Grande",
+      "lat": -35.58,
+      "lon": -70.75,
+      "elev": 3000,
+      "nieve_24h": 0.0,
+      "viento_max": 38.5,
+      "temp_media": 5.1,
+      "snow_depth": 0.0,
+      "isoterma": 3920.0,
+      "peligro": "Bajo"
+    },
+    {
+      "nombre": "Cerro Azul",
+      "lat": -35.65,
+      "lon": -70.76,
+      "elev": 3000,
+      "nieve_24h": 0.0,
+      "viento_max": 40.0,
+      "temp_media": 6.3,
+      "snow_depth": 0.0,
+      "isoterma": 3950.0,
+      "peligro": "Moderado"
+    },
+    {
+      "nombre": "Copahue",
+      "lat": -37.85,
+      "lon": -71.17,
+      "elev": 2500,
+      "nieve_24h": 0.0,
+      "viento_max": 51.1,
+      "temp_media": 5.2,
+      "snow_depth": 0.0,
+      "isoterma": 4250.0,
+      "peligro": "Moderado"
+    },
+    {
+      "nombre": "Planchón-Peteroa",
+      "lat": -35.24,
+      "lon": -70.57,
+      "elev": 3000,
+      "nieve_24h": 0.0,
+      "viento_max": 46.8,
+      "temp_media": 3.1,
+      "snow_depth": 0.47,
+      "isoterma": 3970.0,
+      "peligro": "Moderado"
+    }
+  ]
+}

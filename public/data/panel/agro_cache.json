@@ -1,0 +1,65 @@
+{
+  "fecha": "2026-12-27",
+  "por_comuna": {
+    "talca": {
+      "horas_frio_temporada": 822,
+      "horas_bajo_cero_temporada": 30,
+      "gdd_temporada": 806.3,
+      "gdd_7d": 68.4
+    },
+    "cumpeo": {
+      "horas_frio_temporada": 1161,
+      "horas_bajo_cero_temporada": 74,
+      "gdd_temporada": 650.4,
+      "gdd_7d": 56.5
+    },
+    "rio-claro": {
+      "horas_frio_temporada": 1122,
+      "horas_bajo_cero_temporada": 70,
+      "gdd_temporada": 639.7,
+      "gdd_7d": 55.1
+    },
+    "molina": {
+      "horas_frio_temporada": 1166,
+      "horas_bajo_cero_temporada": 65,
+      "gdd_temporada": 732.7,
+      "gdd_7d": 62.4
+    },
+    "constitucion": {
+      "horas_frio_temporada": 409,
+      "horas_bajo_cero_temporada": 0,
+      "gdd_temporada": 613.3,
+      "gdd_7d": 51.4
+    },
+    "chillan": {
+      "horas_frio_temporada": 972,
+      "horas_bajo_cero_temporada": 42,
+      "gdd_temporada": 687.3,
+      "gdd_7d": 55.6
+    },
+    "talcahuano": {
+      "horas_frio_temporada": 299,
+      "horas_bajo_cero_temporada": 0,
+      "gdd_temporada": 598.0,
+      "gdd_7d": 52.9
+    },
+    "hualpen": {
+      "horas_frio_temporada": 394,
+      "horas_bajo_cero_temporada": 0,
+      "gdd_temporada": 617.8,
+      "gdd_7d": 52.5
+    },
+    "concepcion": {
+      "horas_frio_temporada": 515,
+      "horas_bajo_cero_temporada": 0,
+      "gdd_temporada": 600.4,
+      "gdd_7d": 51.0
+    },
+    "rapa-nui": {
+      "horas_frio_temporada": 0,
+      "horas_bajo_cero_temporada": 0,
+      "gdd_temporada": 1140.7,
+      "gdd_7d": 73.9
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T15:07:35+00:00",
+  "actualizado": "2026-12-27T16:18:41+00:00",
   "focos": [
     {
       "id": "maule",
@@ -11,7 +11,7 @@
       "openmeteo": {
         "latitude": -35.291668,
         "longitude": -72.45833,
-        "generationtime_ms": 0.5204677581787109,
+        "generationtime_ms": 0.4291534423828125,
         "utc_offset_seconds": -10800,
         "timezone": "America/Santiago",
         "timezone_abbreviation": "GMT-3",
@@ -34,21 +34,21 @@
           "sea_level_height_msl": "m"
         },
         "current": {
-          "time": "2026-12-27T12:00",
+          "time": "2026-12-27T13:30",
           "interval": 900,
-          "wave_height": 2.0,
-          "wave_direction": 234,
+          "wave_height": 1.94,
+          "wave_direction": 235,
           "wave_period": 9.75,
-          "swell_wave_height": 1.92,
-          "swell_wave_direction": 230,
-          "swell_wave_period": 7.9,
-          "wind_wave_height": 0.26,
-          "wind_wave_direction": 238,
-          "wind_wave_period": 2.7,
-          "sea_surface_temperature": 17.0,
+          "swell_wave_height": 1.84,
+          "swell_wave_direction": 231,
+          "swell_wave_period": 7.95,
+          "wind_wave_height": 0.34,
+          "wind_wave_direction": 235,
+          "wind_wave_period": 2.9,
+          "sea_surface_temperature": 17.2,
           "ocean_current_velocity": 0.4,
-          "ocean_current_direction": 90,
-          "sea_level_height_msl": 0.17
+          "ocean_current_direction": 63,
+          "sea_level_height_msl": 0.38
         },
         "hourly_units": {
           "time": "iso8601",
@@ -1108,7 +1108,7 @@
       "openmeteo_ok": true,
       "ww3": {
         "ok": false,
-        "error": "HTTPError: 500 Server Error:  for url: https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.json?Thgt,Tper,Tdir,shgt,sper,sdir,whgt,wper,wdir%5B(2026-12-27T09:14:42Z):1:(2026-12-29T15:14:42Z)%5D%5B(-35.0)%5D%5B(287.5)%5D"
+        "error": "ConnectTimeout: HTTPSConnectionPool(host='pae-paha.pacioos.hawaii.edu', port=443): Max retries exceeded with url: /erddap/griddap/ww3_global.json?Thgt,Tper,Tdir,shgt,sper,sdir,whgt,wper,wdir%5B(2026-12-27T10:32:39Z):1:(2026-12-29T16:32:39Z)%5D%5B(-35.0)%5D%5B(287.5)%5D (Caused by ConnectTimeoutError(<HTTPSConnection(host='pae-paha.pacioos.hawaii.edu', port=443) at 0x7ff02c5f6b40>, 'Connection to pae-paha.pacioos.hawaii.edu timed out. (connect timeout=30)'))"
       }
     },
     {
@@ -1121,7 +1121,7 @@
       "openmeteo": {
         "latitude": -36.708336,
         "longitude": -73.12499,
-        "generationtime_ms": 0.34940242767333984,
+        "generationtime_ms": 0.27680397033691406,
         "utc_offset_seconds": -10800,
         "timezone": "America/Santiago",
         "timezone_abbreviation": "GMT-3",
@@ -1144,21 +1144,21 @@
           "sea_level_height_msl": "m"
         },
         "current": {
-          "time": "2026-12-27T12:15",
+          "time": "2026-12-27T13:30",
           "interval": 900,
-          "wave_height": 1.64,
+          "wave_height": 1.7,
           "wave_direction": 242,
-          "wave_period": 9.45,
-          "swell_wave_height": 1.32,
-          "swell_wave_direction": 234,
-          "swell_wave_period": 7.0,
-          "wind_wave_height": 0.2,
-          "wind_wave_direction": 238,
-          "wind_wave_period": 1.9,
-          "sea_surface_temperature": 16.7,
-          "ocean_current_velocity": 0.4,
-          "ocean_current_direction": 333,
-          "sea_level_height_msl": 0.14
+          "wave_period": 9.2,
+          "swell_wave_height": 1.28,
+          "swell_wave_direction": 235,
+          "swell_wave_period": 7.15,
+          "wind_wave_height": 0.48,
+          "wind_wave_direction": 236,
+          "wind_wave_period": 2.65,
+          "sea_surface_temperature": 17.1,
+          "ocean_current_velocity": 0.2,
+          "ocean_current_direction": 0,
+          "sea_level_height_msl": 0.33
         },
         "hourly_units": {
           "time": "iso8601",
@@ -2218,7 +2218,7 @@
       "openmeteo_ok": true,
       "ww3": {
         "ok": false,
-        "error": "HTTPError: 500 Server Error:  for url: https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.json?Thgt,Tper,Tdir,shgt,sper,sdir,whgt,wper,wdir%5B(2026-12-27T09:15:10Z):1:(2026-12-29T15:15:10Z)%5D%5B(-36.5)%5D%5B(286.5)%5D"
+        "error": "ConnectTimeout: HTTPSConnectionPool(host='pae-paha.pacioos.hawaii.edu', port=443): Max retries exceeded with url: /erddap/griddap/ww3_global.json?Thgt,Tper,Tdir,shgt,sper,sdir,whgt,wper,wdir%5B(2026-12-27T10:35:52Z):1:(2026-12-29T16:35:52Z)%5D%5B(-36.5)%5D%5B(286.5)%5D (Caused by ConnectTimeoutError(<HTTPSConnection(host='pae-paha.pacioos.hawaii.edu', port=443) at 0x7ff02c5f5a60>, 'Connection to pae-paha.pacioos.hawaii.edu timed out. (connect timeout=30)'))"
       }
     },
     {
@@ -2231,7 +2231,7 @@
       "openmeteo": {
         "latitude": -27.125,
         "longitude": -109.45833,
-        "generationtime_ms": 0.37920475006103516,
+        "generationtime_ms": 0.7379055023193359,
         "utc_offset_seconds": -10800,
         "timezone": "America/Santiago",
         "timezone_abbreviation": "GMT-3",
@@ -2254,21 +2254,21 @@
           "sea_level_height_msl": "m"
         },
         "current": {
-          "time": "2026-12-27T12:15",
+          "time": "2026-12-27T13:30",
           "interval": 900,
-          "wave_height": 1.94,
-          "wave_direction": 178,
-          "wave_period": 9.45,
-          "swell_wave_height": 1.24,
-          "swell_wave_direction": 182,
-          "swell_wave_period": 8.45,
-          "wind_wave_height": 0.82,
-          "wind_wave_direction": 168,
-          "wind_wave_period": 3.65,
-          "sea_surface_temperature": 22.7,
+          "wave_height": 1.96,
+          "wave_direction": 177,
+          "wave_period": 9.35,
+          "swell_wave_height": 1.32,
+          "swell_wave_direction": 179,
+          "swell_wave_period": 7.9,
+          "wind_wave_height": 0.74,
+          "wind_wave_direction": 170,
+          "wind_wave_period": 3.4,
+          "sea_surface_temperature": 22.8,
           "ocean_current_velocity": 0.3,
           "ocean_current_direction": 225,
-          "sea_level_height_msl": 0.52
+          "sea_level_height_msl": 0.49
         },
         "hourly_units": {
           "time": "iso8601",
@@ -3328,7 +3328,7 @@
       "openmeteo_ok": true,
       "ww3": {
         "ok": false,
-        "error": "HTTPError: 500 Server Error:  for url: https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.json?Thgt,Tper,Tdir,shgt,sper,sdir,whgt,wper,wdir%5B(2026-12-27T09:16:04Z):1:(2026-12-29T15:16:04Z)%5D%5B(-27.0)%5D%5B(250.5)%5D"
+        "error": "ConnectTimeout: HTTPSConnectionPool(host='pae-paha.pacioos.hawaii.edu', port=443): Max retries exceeded with url: /erddap/griddap/ww3_global.json?Thgt,Tper,Tdir,shgt,sper,sdir,whgt,wper,wdir%5B(2026-12-27T10:39:06Z):1:(2026-12-29T16:39:06Z)%5D%5B(-27.0)%5D%5B(250.5)%5D (Caused by ConnectTimeoutError(<HTTPSConnection(host='pae-paha.pacioos.hawaii.edu', port=443) at 0x7ff02c5f7650>, 'Connection to pae-paha.pacioos.hawaii.edu timed out. (connect timeout=30)'))"
       }
     }
   ]

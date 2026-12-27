@@ -713,7 +713,7 @@
     }
   },
   "indicadores": {
-    "uv_actual": 7.3,
+    "uv_actual": 8.6,
     "uv_hora_max": "14:00",
     "noches_con_helada_3d": 0,
     "evapotranspiracion_7d_mm": 45.5,
@@ -724,16 +724,38 @@
     "riesgo_incendio_simple": false
   },
   "actualizado": "2026-12-27T15:07:35+00:00",
+  "ecmwf": {
+    "temperatura": null,
+    "humedad": null,
+    "viento_kmh": null,
+    "viento_dir": null,
+    "hora_modelo": "iso8601"
+  },
+  "agro": {
+    "temp_actual": 25.8,
+    "hr_actual": 55,
+    "vpd_kpa": 1.49,
+    "suelo_temp_0cm": 32.7,
+    "suelo_temp_6cm": 25.1,
+    "suelo_humedad_3_9cm": 0.309,
+    "suelo_humedad_9_27cm": 0.318,
+    "horas_frio_7d": 0,
+    "horas_bajo_cero_7d": 0,
+    "horas_frio_temporada": 1166,
+    "horas_bajo_cero_temporada": 65,
+    "gdd_temporada": 732.7,
+    "gdd_7d": 62.4
+  },
   "met_no": {
-    "temperatura": 23.7,
-    "viento_ms": 1.4,
-    "humedad": 61.2,
-    "hora_modelo": "2026-12-27T15:00:00Z"
+    "temperatura": 25.9,
+    "viento_ms": 1.9,
+    "humedad": 54.4,
+    "hora_modelo": "2026-12-27T16:00:00Z"
   },
   "hourly": {
     "latitude": -35.114235,
     "longitude": -71.3121,
-    "generationtime_ms": 0.42557716369628906,
+    "generationtime_ms": 0.12350082397460938,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -1496,7 +1518,7 @@
   "calidad_aire": {
     "latitude": -35.1,
     "longitude": -71.299995,
-    "generationtime_ms": 0.5557537078857422,
+    "generationtime_ms": 15.290498733520508,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -1517,19 +1539,22 @@
       "european_aqi": "EAQI"
     },
     "current": {
-      "time": "2026-12-27T12:00",
+      "time": "2026-12-27T13:00",
       "interval": 3600,
-      "pm10": 8.1,
-      "pm2_5": 7.6,
-      "carbon_monoxide": 92.0,
-      "nitrogen_dioxide": 0.7,
+      "pm10": 7.7,
+      "pm2_5": 7.2,
+      "carbon_monoxide": 90.0,
+      "nitrogen_dioxide": 0.6,
       "sulphur_dioxide": 1.2,
-      "ozone": 69.0,
+      "ozone": 73.0,
       "aerosol_optical_depth": 0.06,
       "dust": 0.0,
-      "uv_index": 10.55,
-      "us_aqi": 27,
-      "european_aqi": 25
+      "uv_index": 12.35,
+      "us_aqi": 29,
+      "european_aqi": 27
     }
-  }
+  },
+  "avisos": [
+    "openmeteo: se usó último dato válido"
+  ]
 }

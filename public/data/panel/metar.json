@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T15:07:35+00:00",
+  "actualizado": "2026-12-27T16:18:41+00:00",
   "estaciones": [
     {
       "icao": "SCTL",
@@ -23,13 +23,13 @@
       "lat": -34.97,
       "lon": -71.22,
       "ok": true,
-      "temp": 23,
-      "dewp": 14,
+      "temp": 27,
+      "dewp": 15,
       "wdir": "VRB",
-      "wspd": 3,
+      "wspd": 4,
       "altim": 1012,
-      "raw": "METAR SCIC 271500Z VRB03KT CAVOK 23/14 Q1012",
-      "reportTime": "2026-12-27T15:00:00.000Z"
+      "raw": "METAR SCIC 271600Z VRB04KT CAVOK 27/15 Q1012",
+      "reportTime": "2026-12-27T16:00:00.000Z"
     },
     {
       "icao": "SCIE",
@@ -39,12 +39,12 @@
       "lon": -73.06,
       "ok": true,
       "temp": 24,
-      "dewp": 12,
-      "wdir": "VRB",
-      "wspd": 3,
+      "dewp": 14,
+      "wdir": 250,
+      "wspd": 8,
       "altim": 1012,
-      "raw": "METAR SCIE 271500Z VRB03KT CAVOK 24/12 Q1012",
-      "reportTime": "2026-12-27T15:00:00.000Z"
+      "raw": "METAR SCIE 271600Z 25008KT 200V320 CAVOK 24/14 Q1012",
+      "reportTime": "2026-12-27T16:00:00.000Z"
     },
     {
       "icao": "SCCH",
@@ -53,13 +53,13 @@
       "lat": -36.58,
       "lon": -72.03,
       "ok": true,
-      "temp": 23,
-      "dewp": 14,
+      "temp": 24,
+      "dewp": 15,
       "wdir": "VRB",
-      "wspd": 5,
+      "wspd": 4,
       "altim": 1012,
-      "raw": "METAR SCCH 271500Z VRB05KT CAVOK 23/14 Q1012 RMK EMISION VA VOLCAN 357070 DIR SE",
-      "reportTime": "2026-12-27T15:00:00.000Z"
+      "raw": "METAR SCCH 271600Z VRB04KT CAVOK 24/15 Q1012 RMK EMISION VA VOLCAN 357070 DIR S",
+      "reportTime": "2026-12-27T16:00:00.000Z"
     },
     {
       "icao": "SCIP",
@@ -68,13 +68,13 @@
       "lat": -27.16,
       "lon": -109.42,
       "ok": true,
-      "temp": 21,
+      "temp": 22,
       "dewp": 16,
-      "wdir": 150,
+      "wdir": 140,
       "wspd": 15,
       "altim": 1017,
-      "raw": "METAR SCIP 271500Z 15015KT 9999 BKN022 21/16 Q1017 NOSIG",
-      "reportTime": "2026-12-27T15:00:00.000Z"
+      "raw": "METAR SCIP 271600Z 14015KT 9999 BKN023 22/16 Q1017 NOSIG",
+      "reportTime": "2026-12-27T16:00:00.000Z"
     }
   ]
 }

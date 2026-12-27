@@ -713,7 +713,7 @@
     }
   },
   "indicadores": {
-    "uv_actual": 1.25,
+    "uv_actual": 2.4,
     "uv_hora_max": "17:00",
     "noches_con_helada_3d": 0,
     "evapotranspiracion_7d_mm": 30.6,
@@ -724,16 +724,38 @@
     "riesgo_incendio_simple": false
   },
   "actualizado": "2026-12-27T15:07:35+00:00",
+  "ecmwf": {
+    "temperatura": null,
+    "humedad": null,
+    "viento_kmh": null,
+    "viento_dir": null,
+    "hora_modelo": "iso8601"
+  },
+  "agro": {
+    "temp_actual": 20.1,
+    "hr_actual": 80,
+    "vpd_kpa": 0.47,
+    "suelo_temp_0cm": 22.2,
+    "suelo_temp_6cm": 22.4,
+    "suelo_humedad_3_9cm": 0.0,
+    "suelo_humedad_9_27cm": 0.0,
+    "horas_frio_7d": 0,
+    "horas_bajo_cero_7d": 0,
+    "horas_frio_temporada": 0,
+    "horas_bajo_cero_temporada": 0,
+    "gdd_temporada": 1140.7,
+    "gdd_7d": 73.9
+  },
   "met_no": {
-    "temperatura": 20.2,
-    "viento_ms": 7.6,
-    "humedad": 79.9,
-    "hora_modelo": "2026-12-27T15:00:00Z"
+    "temperatura": 20.4,
+    "viento_ms": 7.5,
+    "humedad": 78.0,
+    "hora_modelo": "2026-12-27T16:00:00Z"
   },
   "hourly": {
     "latitude": -27.170475,
     "longitude": -109.44321,
-    "generationtime_ms": 0.141143798828125,
+    "generationtime_ms": 0.16558170318603516,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -1496,7 +1518,7 @@
   "calidad_aire": {
     "latitude": -27.099998,
     "longitude": -109.4,
-    "generationtime_ms": 0.49293041229248047,
+    "generationtime_ms": 0.3635883331298828,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -1517,17 +1539,17 @@
       "european_aqi": "EAQI"
     },
     "current": {
-      "time": "2026-12-27T12:00",
+      "time": "2026-12-27T13:00",
       "interval": 3600,
-      "pm10": 10.7,
-      "pm2_5": 6.0,
+      "pm10": 11.0,
+      "pm2_5": 6.2,
       "carbon_monoxide": 61.0,
       "nitrogen_dioxide": 0.0,
       "sulphur_dioxide": 0.0,
       "ozone": 53.0,
       "aerosol_optical_depth": 0.07,
       "dust": 0.0,
-      "uv_index": 2.65,
+      "uv_index": 5.35,
       "us_aqi": 29,
       "european_aqi": 22
     }
@@ -1535,7 +1557,7 @@
   "oleaje": {
     "latitude": -27.125,
     "longitude": -109.45833,
-    "generationtime_ms": 0.2275705337524414,
+    "generationtime_ms": 0.1842975616455078,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -1550,13 +1572,16 @@
       "sea_surface_temperature": "°C"
     },
     "current": {
-      "time": "2026-12-27T12:00",
+      "time": "2026-12-27T13:30",
       "interval": 900,
-      "wave_height": 1.94,
-      "wave_period": 9.45,
-      "wave_direction": 178,
-      "swell_wave_height": 1.22,
-      "sea_surface_temperature": 22.7
+      "wave_height": 1.96,
+      "wave_period": 9.35,
+      "wave_direction": 177,
+      "swell_wave_height": 1.32,
+      "sea_surface_temperature": 22.8
     }
-  }
+  },
+  "avisos": [
+    "openmeteo: se usó último dato válido"
+  ]
 }
