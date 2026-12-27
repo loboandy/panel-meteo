@@ -124,7 +124,7 @@ def parse_float(s):
 def fetch_openmeteo(lat, lon):
     return get_json("https://api.open-meteo.com/v1/forecast", {
         "latitude": lat, "longitude": lon,
-        "timezone": "America/Santiago", "forecast_days": 10,
+        "timezone": "America/Santiago", "forecast_days": 10, "hourly": "uv_index",
         "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code",
         "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,"
                  "precipitation_probability_max,et0_fao_evapotranspiration,uv_index_max,"
@@ -757,7 +757,28 @@ def indicadores(om):
     balance = None if incompleto else round(lluvia_t - et0_t, 1)
     riesgo = (cur["temperature_2m"] >= 28 and cur["relative_humidity_2m"] <= 25
               and cur["wind_speed_10m"] >= 20)
+    uv_actual = None
+    uv_hora_max = None
+    hourly = om.get("hourly") or {}
+    htimes = hourly.get("time") or []
+    huv = hourly.get("uv_index") or []
+    if htimes and huv:
+        ahora_local = datetime.now(ZoneInfo("America/Santiago")).strftime("%Y-%m-%dT%H:00")
+        try:
+            idx = htimes.index(ahora_local)
+        except ValueError:
+            idx = next((i for i, tm in enumerate(htimes) if tm >= ahora_local), 0)
+        if idx < len(huv):
+            uv_actual = huv[idx]
+        hoy = ahora_local[:10]
+        today_pairs = [(tm, v) for tm, v in zip(htimes, huv) if tm.startswith(hoy) and v is not None]
+        if today_pairs:
+            tmax, _ = max(today_pairs, key=lambda x: x[1])
+            uv_hora_max = tmax[11:16]
+
     return {
+        "uv_actual": uv_actual,
+        "uv_hora_max": uv_hora_max,
         "noches_con_helada_3d": heladas,
         "evapotranspiracion_7d_mm": et0_t,
         "lluvia_pronostico_7d_mm": lluvia_t,
