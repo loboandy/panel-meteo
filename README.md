@@ -7,7 +7,7 @@
 
 **Español** | [English](#-english)
 
-Panel meteorológico, atmosférico y geofísico de código abierto orientado a tres zonas específicas de Chile:
+Panel meteorológico, atmosférico de código abierto orientado a tres zonas específicas de Chile:
 
 - **Región del Maule:** Talca, Río Claro, Cumpeo, Molina, Curicó y Constitución.
 - **Región del Biobío:** Provincia de Concepción (Concepción, Talcahuano, Hualpén, Lirquén) y Chillán.
