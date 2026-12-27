@@ -12,7 +12,7 @@
   "openmeteo": {
     "latitude": -34.973637,
     "longitude": -71.24524,
-    "generationtime_ms": 0.5642175674438477,
+    "generationtime_ms": 0.44858455657958984,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -27,12 +27,12 @@
       "weather_code": "wmo code"
     },
     "current": {
-      "time": "2026-12-27T16:15",
+      "time": "2026-12-27T16:45",
       "interval": 900,
-      "temperature_2m": 31.6,
-      "relative_humidity_2m": 39,
-      "wind_speed_10m": 3.9,
-      "wind_direction_10m": 227,
+      "temperature_2m": 31.8,
+      "relative_humidity_2m": 37,
+      "wind_speed_10m": 5.9,
+      "wind_direction_10m": 235,
       "weather_code": 0
     },
     "hourly_units": {
@@ -6059,31 +6059,31 @@
     "uv_hora_max": "15:00",
     "riesgo_incendio_simple": false
   },
-  "actualizado": "2026-12-27T19:09:32+00:00",
+  "actualizado": "2026-12-27T19:48:02+00:00",
   "ecmwf": {
     "modelo": "ecmwf_ifs025",
     "temperatura": 31.1,
-    "humedad": 41,
-    "viento_kmh": 6.8,
-    "viento_dir": 245
+    "humedad": 40,
+    "viento_kmh": 9.2,
+    "viento_dir": 249
   },
   "gfs": {
     "modelo": "gfs_seamless",
-    "temperatura": 35.9,
-    "humedad": 13,
-    "viento_kmh": 10.0,
-    "viento_dir": 210
+    "temperatura": 36.1,
+    "humedad": 12,
+    "viento_kmh": 15.2,
+    "viento_dir": 234
   },
   "met_no": {
-    "temperatura": 30.4,
-    "viento_ms": 1.9,
-    "humedad": 42.2,
+    "temperatura": 30.8,
+    "viento_ms": 1.8,
+    "humedad": 39.8,
     "hora_modelo": "2026-12-27T19:00:00Z"
   },
   "calidad_aire": {
     "latitude": -35.0,
     "longitude": -71.2,
-    "generationtime_ms": 0.8065700531005859,
+    "generationtime_ms": 0.2448558807373047,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -6120,13 +6120,13 @@
     }
   },
   "agro": {
-    "temp_actual": 31.5,
-    "hr_actual": 40,
-    "vpd_kpa": 2.77,
-    "suelo_temp_0cm": 38.2,
-    "suelo_temp_6cm": 31.9,
-    "suelo_humedad_3_9cm": 0.153,
-    "suelo_humedad_9_27cm": 0.356,
+    "temp_actual": 31.8,
+    "hr_actual": 37,
+    "vpd_kpa": 2.96,
+    "suelo_temp_0cm": 36.8,
+    "suelo_temp_6cm": 32.6,
+    "suelo_humedad_3_9cm": 0.15,
+    "suelo_humedad_9_27cm": 0.355,
     "horas_frio_7d": 0,
     "horas_bajo_cero_7d": 0,
     "horas_frio_temporada": 1040,

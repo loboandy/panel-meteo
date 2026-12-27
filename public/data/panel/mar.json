@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T19:09:32+00:00",
+  "actualizado": "2026-12-27T19:48:02+00:00",
   "focos": [
     {
       "id": "maule",
@@ -11,7 +11,7 @@
       "openmeteo": {
         "latitude": -35.333332,
         "longitude": -72.5,
-        "generationtime_ms": 0.3581047058105469,
+        "generationtime_ms": 0.2257823944091797,
         "utc_offset_seconds": -10800,
         "timezone": "America/Santiago",
         "timezone_abbreviation": "GMT-3",
@@ -32,19 +32,19 @@
           "sea_level_height_msl": "m"
         },
         "current": {
-          "time": "2026-12-27T16:00",
+          "time": "2026-12-27T16:45",
           "interval": 900,
           "wave_height": 1.86,
           "wave_direction": 236,
-          "wave_period": 9.6,
-          "swell_wave_height": 1.72,
-          "swell_wave_direction": 231,
-          "swell_wave_period": 7.95,
-          "wind_wave_height": 0.5,
+          "wave_period": 9.45,
+          "swell_wave_height": 1.68,
+          "swell_wave_direction": 232,
+          "swell_wave_period": 7.9,
+          "wind_wave_height": 0.56,
           "sea_surface_temperature": 17.2,
           "ocean_current_velocity": 0.4,
           "ocean_current_direction": 27,
-          "sea_level_height_msl": 0.19
+          "sea_level_height_msl": 0.02
         },
         "hourly_units": {
           "time": "iso8601",
@@ -954,16 +954,16 @@
       "openmeteo_ok": true,
       "ww3": {
         "ok": true,
-        "h_sig": 2.2,
+        "h_sig": 2.18,
         "periodo_pico": 17.543858,
         "direccion_pico": 306,
-        "swell_h": 1.93,
-        "swell_periodo": 10.87,
+        "swell_h": 1.91,
+        "swell_periodo": 10.849999,
         "swell_direccion": 233,
         "wind_h": null,
         "wind_periodo": null,
         "wind_direccion": null,
-        "tiempo": "2026-12-27T19:00:00Z",
+        "tiempo": "2026-12-27T20:00:00Z",
         "punto": {
           "lat": -35.0,
           "lon": -72.5
@@ -980,7 +980,7 @@
       "openmeteo": {
         "latitude": -36.75,
         "longitude": -73.166664,
-        "generationtime_ms": 0.49364566802978516,
+        "generationtime_ms": 0.32973289489746094,
         "utc_offset_seconds": -10800,
         "timezone": "America/Santiago",
         "timezone_abbreviation": "GMT-3",
@@ -1001,19 +1001,19 @@
           "sea_level_height_msl": "m"
         },
         "current": {
-          "time": "2026-12-27T16:00",
+          "time": "2026-12-27T16:45",
           "interval": 900,
-          "wave_height": 1.82,
-          "wave_direction": 241,
-          "wave_period": 8.5,
-          "swell_wave_height": 1.14,
-          "swell_wave_direction": 235,
-          "swell_wave_period": 7.85,
-          "wind_wave_height": 1.04,
+          "wave_height": 1.88,
+          "wave_direction": 240,
+          "wave_period": 8.25,
+          "swell_wave_height": 1.1,
+          "swell_wave_direction": 234,
+          "swell_wave_period": 8.2,
+          "wind_wave_height": 1.18,
           "sea_surface_temperature": 17.6,
           "ocean_current_velocity": 0.3,
           "ocean_current_direction": 45,
-          "sea_level_height_msl": 0.21
+          "sea_level_height_msl": 0.06
         },
         "hourly_units": {
           "time": "iso8601",
@@ -1923,16 +1923,16 @@
       "openmeteo_ok": true,
       "ww3": {
         "ok": true,
-        "h_sig": 2.9099998,
-        "periodo_pico": 17.543858,
-        "direccion_pico": 306,
-        "swell_h": 0.97999996,
-        "swell_periodo": 17.67,
-        "swell_direccion": 307,
-        "wind_h": 2.73,
-        "wind_periodo": 11.07,
-        "wind_direccion": 224,
-        "tiempo": "2026-12-27T19:00:00Z",
+        "h_sig": 2.99,
+        "periodo_pico": 10.98901,
+        "direccion_pico": 221,
+        "swell_h": 1.79,
+        "swell_periodo": 10.99,
+        "swell_direccion": 221,
+        "wind_h": 2.19,
+        "wind_periodo": 8.79,
+        "wind_direccion": 225,
+        "tiempo": "2026-12-27T20:00:00Z",
         "punto": {
           "lat": -36.5,
           "lon": -73.5
@@ -1949,7 +1949,7 @@
       "openmeteo": {
         "latitude": -27.166664,
         "longitude": -109.416664,
-        "generationtime_ms": 0.4470348358154297,
+        "generationtime_ms": 0.517725944519043,
         "utc_offset_seconds": -10800,
         "timezone": "America/Santiago",
         "timezone_abbreviation": "GMT-3",
@@ -1970,19 +1970,19 @@
           "sea_level_height_msl": "m"
         },
         "current": {
-          "time": "2026-12-27T16:00",
+          "time": "2026-12-27T16:45",
           "interval": 900,
-          "wave_height": 1.9,
+          "wave_height": 1.92,
           "wave_direction": 172,
           "wave_period": 8.85,
           "swell_wave_height": 1.34,
           "swell_wave_direction": 175,
           "swell_wave_period": 7.25,
-          "wind_wave_height": 0.64,
+          "wind_wave_height": 0.68,
           "sea_surface_temperature": 22.8,
           "ocean_current_velocity": 0.6,
           "ocean_current_direction": 326,
-          "sea_level_height_msl": 0.33
+          "sea_level_height_msl": 0.27
         },
         "hourly_units": {
           "time": "iso8601",
@@ -2892,16 +2892,16 @@
       "openmeteo_ok": true,
       "ww3": {
         "ok": true,
-        "h_sig": 1.9399999,
-        "periodo_pico": 16.393442,
-        "direccion_pico": 336,
+        "h_sig": 1.9799999,
+        "periodo_pico": 13.513514,
+        "direccion_pico": 281,
         "swell_h": 1.12,
-        "swell_periodo": 7.8999996,
-        "swell_direccion": 63,
-        "wind_h": 1.1,
-        "wind_periodo": 10.03,
-        "wind_direccion": 169,
-        "tiempo": "2026-12-27T19:00:00Z",
+        "swell_periodo": 7.94,
+        "swell_direccion": 62,
+        "wind_h": 1.16,
+        "wind_periodo": 9.82,
+        "wind_direccion": 165,
+        "tiempo": "2026-12-27T20:00:00Z",
         "punto": {
           "lat": -27.0,
           "lon": -109.5
