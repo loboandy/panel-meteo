@@ -6055,7 +6055,7 @@
     "balance_hidrico_7d_mm": -46.2,
     "dato_incompleto": false,
     "uv_maximo_hoy": 9.2,
-    "uv_actual": 8.35,
+    "uv_actual": 1.35,
     "uv_hora_max": "15:00",
     "riesgo_incendio_simple": false
   },
@@ -6069,21 +6069,21 @@
   },
   "gfs": {
     "modelo": "gfs_seamless",
-    "temperatura": 35.1,
-    "humedad": 14,
-    "viento_kmh": 11.3,
-    "viento_dir": 211
+    "temperatura": 26.1,
+    "humedad": 32,
+    "viento_kmh": 10.0,
+    "viento_dir": 283
   },
   "met_no": {
-    "temperatura": 30.5,
-    "viento_ms": 2.7,
-    "humedad": 39.9,
-    "hora_modelo": "2026-12-27T19:00:00Z"
+    "temperatura": 25.6,
+    "viento_ms": 3.6,
+    "humedad": 51.1,
+    "hora_modelo": "2026-12-27T23:00:00Z"
   },
   "calidad_aire": {
     "latitude": -35.1,
     "longitude": -71.299995,
-    "generationtime_ms": 0.370025634765625,
+    "generationtime_ms": 0.5217790603637695,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -6104,28 +6104,28 @@
       "european_aqi": "EAQI"
     },
     "current": {
-      "time": "2026-12-27T16:00",
+      "time": "2026-12-27T20:00",
       "interval": 3600,
-      "pm10": 5.9,
-      "pm2_5": 5.5,
-      "carbon_monoxide": 80.0,
-      "nitrogen_dioxide": 0.5,
-      "sulphur_dioxide": 1.2,
-      "ozone": 79.0,
-      "aerosol_optical_depth": 0.05,
+      "pm10": 7.9,
+      "pm2_5": 6.6,
+      "carbon_monoxide": 85.0,
+      "nitrogen_dioxide": 1.7,
+      "sulphur_dioxide": 2.0,
+      "ozone": 68.0,
+      "aerosol_optical_depth": 0.09,
       "dust": 0.0,
-      "uv_index": 8.4,
-      "us_aqi": 33,
-      "european_aqi": 30
+      "uv_index": 0.2,
+      "us_aqi": 41,
+      "european_aqi": 24
     }
   },
   "agro": {
-    "temp_actual": 30.8,
-    "hr_actual": 37,
-    "vpd_kpa": 2.8,
-    "suelo_temp_0cm": 34.6,
-    "suelo_temp_6cm": 30.1,
-    "suelo_humedad_3_9cm": 0.278,
+    "temp_actual": 22.8,
+    "hr_actual": 62,
+    "vpd_kpa": 1.05,
+    "suelo_temp_0cm": 21.1,
+    "suelo_temp_6cm": 26.4,
+    "suelo_humedad_3_9cm": 0.275,
     "suelo_humedad_9_27cm": 0.303,
     "horas_frio_7d": 0,
     "horas_bajo_cero_7d": 0,

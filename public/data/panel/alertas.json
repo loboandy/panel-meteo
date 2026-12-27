@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T19:48:02+00:00",
+  "actualizado": "2026-12-27T23:31:14+00:00",
   "fuentes": {
     "meteochile": {
       "estado": "con_alerta",
@@ -31,7 +31,7 @@
     "emsc": {
       "estado": "sin_alerta",
       "alertas": [],
-      "info": "Últimos EMSC: M4.1 SOUTHERN PERU; M4.7 TARAPACA, CHILE; M4.4 MAULE, CHILE"
+      "info": "Últimos EMSC: M4.0 ANTOFAGASTA, CHILE; M4.4 TARAPACA, CHILE; M4.7 TARAPACA, CHILE"
     },
     "sernageomin": {
       "estado": "sin_alerta",

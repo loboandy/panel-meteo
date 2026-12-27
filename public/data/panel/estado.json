@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T19:48:02+00:00",
+  "actualizado": "2026-12-27T23:31:14+00:00",
   "fuentes": {
     "mareas": "ok",
     "armada": "ok",
@@ -59,8 +59,8 @@
     "agro/Constitución": "ok",
     "oleaje/Constitución": "ok",
     "openmeteo/Chillán": "ok",
-    "ecmwf/Chillán": "ok",
-    "gfs/Chillán": "ok",
+    "ecmwf/Chillán": "error: Timeout de conexión",
+    "gfs/Chillán": "error: Timeout de conexión",
     "met_no/Chillán": "ok",
     "calidad_aire/Chillán": "ok",
     "agro/Chillán": "ok",
@@ -69,7 +69,7 @@
     "gfs/Talcahuano": "ok",
     "met_no/Talcahuano": "ok",
     "calidad_aire/Talcahuano": "ok",
-    "agro/Talcahuano": "error: Timeout de conexión",
+    "agro/Talcahuano": "ok",
     "oleaje/Talcahuano": "ok",
     "openmeteo/Hualpén": "ok",
     "ecmwf/Hualpén": "ok",

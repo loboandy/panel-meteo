@@ -1,6 +1,12 @@
 {
-  "actualizado": "2026-12-27T19:48:02+00:00",
+  "actualizado": "2026-12-27T23:31:14+00:00",
   "avisos": [
+    {
+      "titulo": "Aviso A723/2026: Probables Tormentas Eléctricas en la región de Magallanes",
+      "descripcion": "Probables Tormentas Eléctricas en la región de Magallanes Probabilidad de precipitaciones fuertes en un corto período de tiempo desde la mañana del lunes 28 de diciembre del 2026 hasta la noche del lunes 28 de diciembre del 2026. Afecta a: Magallanes",
+      "fecha": "Sun, 27 Dec 2026 17:58:16 -0300",
+      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A723_2026_cap.xml"
+    },
     {
       "titulo": "Aviso A715-5/2026 [Actualización]: Altas Temperaturas en zonas desde la región de Coquimbo a la región de Ñuble",
       "descripcion": "Altas Temperaturas en zonas desde la región de Coquimbo a la región de Ñuble desde la tarde del domingo 27 de diciembre del 2026 hasta la tarde del jueves 31 de diciembre del 2026. Afecta a: Coquimbo (Litoral, Cordillera Costa, Precordillera y valles precordilleranos), Valparaíso (Litoral, Cordiller",
@@ -57,6 +63,12 @@
     }
   ],
   "dmc_rss": [
+    {
+      "titulo": "Aviso A723/2026: Probables Tormentas Eléctricas en la región de Magallanes",
+      "descripcion": "Probables Tormentas Eléctricas en la región de Magallanes Probabilidad de precipitaciones fuertes en un corto período de tiempo desde la mañana del lunes 28 de diciembre del 2026 hasta la noche del lunes 28 de diciembre del 2026. Afecta a: Magallanes",
+      "fecha": "Sun, 27 Dec 2026 17:58:16 -0300",
+      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A723_2026_cap.xml"
+    },
     {
       "titulo": "Aviso A715-5/2026 [Actualización]: Altas Temperaturas en zonas desde la región de Coquimbo a la región de Ñuble",
       "descripcion": "Altas Temperaturas en zonas desde la región de Coquimbo a la región de Ñuble desde la tarde del domingo 27 de diciembre del 2026 hasta la tarde del jueves 31 de diciembre del 2026. Afecta a: Coquimbo (Litoral, Cordillera Costa, Precordillera y valles precordilleranos), Valparaíso (Litoral, Cordiller",

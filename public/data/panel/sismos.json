@@ -1,6 +1,56 @@
 {
-  "actualizado": "2026-12-27T19:48:02+00:00",
+  "actualizado": "2026-12-27T23:31:14+00:00",
   "eventos": [
+    {
+      "mag": 2.7,
+      "place": "52 km al SO de Mina Collahuasi",
+      "time": "2026-12-27T19:49:06-03:00",
+      "ts": 1798411746.0,
+      "lat": -21.256,
+      "lon": -68.853,
+      "depth": 126,
+      "source": "CSN"
+    },
+    {
+      "mag": 4.0,
+      "place": "66 km al SE de Sierra Gorda",
+      "time": "2026-12-27T18:59:38-03:00",
+      "ts": 1798408778.0,
+      "lat": -23.239,
+      "lon": -68.792,
+      "depth": 96,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.6,
+      "place": "3 km al SE de Parque Fray Jorge",
+      "time": "2026-12-27T17:53:20-03:00",
+      "ts": 1798404800.0,
+      "lat": -30.676,
+      "lon": -71.651,
+      "depth": 27,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.6,
+      "place": "54 km al SO de Ollagüe",
+      "time": "2026-12-27T17:14:41-03:00",
+      "ts": 1798402481.0,
+      "lat": -21.662,
+      "lon": -68.49,
+      "depth": 137,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "23 km al SO de Mina Collahuasi",
+      "time": "2026-12-27T16:45:59-03:00",
+      "ts": 1798400759.0,
+      "lat": -20.936,
+      "lon": -68.848,
+      "depth": 103,
+      "source": "CSN"
+    },
     {
       "mag": 3.5,
       "place": "31 km al SO de Canela Baja",
