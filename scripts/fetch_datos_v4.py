@@ -477,21 +477,39 @@ def ventanas_region(txt, regiones):
     return list(dict.fromkeys(out))[:5]
 
 def leer_meteochile():
-    urls = ["https://www.meteochile.gob.cl/PortalDMC-web/avisos.xhtml",
-            "https://www.meteochile.gob.cl/PortalDMC-web/index.xhtml",
-            "https://www.meteochile.gob.cl"]
-    err = None
+    import subprocess
+    urls = [
+        "https://www.meteochile.gob.cl/PortalDMC-web/index.xhtml",
+        "https://www.meteochile.gob.cl/PortalDMC-web/avisos.xhtml",
+        "https://www.meteochile.gob.cl",
+    ]
+    headers_nav = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "es-CL,es;q=0.9,en;q=0.8",
+    }
     for url in urls:
         try:
-            r = _get(url, timeout=15)
-            txt = limpiar_html(r.text)
+            r = requests.get(url, headers=headers_nav, timeout=10)
+            if r.status_code in (403, 405, 429):
+                out = subprocess.run(
+                    ["curl", "-sL", "--max-time", "12", "-A", headers_nav["User-Agent"], url],
+                    capture_output=True, text=True
+                )
+                if out.returncode != 0 or not out.stdout.strip():
+                    continue
+                txt = limpiar_html(out.stdout)
+            else:
+                r.raise_for_status()
+                txt = limpiar_html(r.text)
             al = ventanas_region(txt, ["Maule", "Biobío", "Biobio", "Valparaíso", "Valparaiso", "Rapa Nui"])
             if al:
                 return {"estado": "con_alerta", "alertas": al, "info": "Lectura del sitio público de MeteoChile"}
-            return {"estado": "sin_alerta", "alertas": [], "info": "MeteoChile consultado; sin avisos explícitos para las zonas del panel"}
-        except Exception as e:
-            err = e
-    raise RuntimeError(describir_error(err))
+            return {"estado": "sin_alerta", "alertas": [], "info": "MeteoChile consultado; sin avisos explícitos para las zonas"}
+        except Exception:
+            continue
+    return {"estado": "sin_datos", "alertas": [], "info": "MeteoChile no respondió desde este entorno (timeout/bloqueo). Revisar enlace oficial."}
+
 
 def leer_senapred():
     regiones = ["Maule", "Biobío", "Biobio", "Valparaíso", "Valparaiso", "Rapa Nui"]
@@ -525,8 +543,8 @@ def leer_senapred():
 def leer_shoa():
     import subprocess
     urls = [
-        "https://www.shoa.cl/php/tsunami.php",
         "https://snamchile.cl/",
+        "https://www.shoa.cl/php/tsunami.php",
         "https://www.shoa.cl/alerta-de-tsunami",
         "https://www.shoa.cl/",
     ]
@@ -534,32 +552,24 @@ def leer_shoa():
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "es-CL,es;q=0.9,en;q=0.8",
-        "Referer": "https://www.google.com/",
     }
-    err = None
     for url in urls:
         try:
-            r = requests.get(url, headers=headers_nav, timeout=15)
-            if r.status_code in (403, 429):
-                out = subprocess.run(
-                    ["curl", "-sL", "--max-time", "15", "-A", headers_nav["User-Agent"], url],
-                    capture_output=True, text=True
-                )
-                if out.returncode != 0 or not out.stdout.strip():
-                    raise RuntimeError(f"HTTP {r.status_code} y curl vacío")
+            out = subprocess.run(
+                ["curl", "-sL", "--max-time", "12", "-A", headers_nav["User-Agent"], url],
+                capture_output=True, text=True
+            )
+            if out.returncode == 0 and out.stdout.strip():
                 txt = limpiar_html(out.stdout)
-            else:
-                r.raise_for_status()
-                txt = limpiar_html(r.text)
-            low = txt.lower()
-            if "no hay alerta" in low or "sin alerta" in low or "normalidad" in low:
-                return {"estado": "sin_alerta", "alertas": [], "info": "SHOA/SNAM: sin alerta de tsunami detectada"}
-            if "alerta de tsunami" in low or "amenaza de tsunami" in low or "evacuación" in low or "evacuacion" in low:
-                return {"estado": "con_alerta", "alertas": ["Posible alerta de tsunami: revisar boletín SHOA/SNAM"], "info": "SHOA/SNAM consultado"}
-            return {"estado": "sin_alerta", "alertas": [], "info": "SHOA/SNAM consultado; sin alerta vigente detectada"}
-        except Exception as e:
-            err = e
-    raise RuntimeError(describir_error(err))
+                low = txt.lower()
+                if "no hay alerta" in low or "sin alerta" in low or "normalidad" in low:
+                    return {"estado": "sin_alerta", "alertas": [], "info": "SHOA/SNAM: sin alerta de tsunami detectada"}
+                if "alerta de tsunami" in low or "amenaza de tsunami" in low or "evacuación" in low or "evacuacion" in low:
+                    return {"estado": "con_alerta", "alertas": ["Posible alerta de tsunami: revisar boletín SHOA/SNAM"], "info": "SHOA/SNAM consultado"}
+                return {"estado": "sin_alerta", "alertas": [], "info": "SHOA/SNAM consultado; sin alerta vigente detectada"}
+        except Exception:
+            continue
+    return {"estado": "sin_datos", "alertas": [], "info": "SHOA/SNAM bloqueó la lectura automática desde la nube (405/WAF). Revisar enlace oficial."}
 
 
 def leer_noaa_tsunami():
@@ -807,10 +817,11 @@ def construir_alertas(ahora, estado):
 def fetch_conaf():
     base = "https://esri.ciren.cl/server/rest/services/IDEMINAGRI/INCENDIOS/MapServer"
     eventos = []
-    for layer in ("0", "1", "2", "3"):
+    vistos = set()
+    for layer in ("0", "1"):
         try:
             url = f"{base}/{layer}/query"
-            r = _get(url, params={"where": "1=1", "outFields": "*", "returnGeometry": "true", "outSR": "4326", "f": "json"}, timeout=20)
+            r = _get(url, params={"where": "1=1", "outFields": "*", "returnGeometry": "false", "f": "json"}, timeout=15)
             d = r.json()
             for ft in d.get("features", []):
                 a = ft.get("attributes") or {}
@@ -820,17 +831,10 @@ def fetch_conaf():
                 sup = a.get("SUPERFICIE") or a.get("superficie") or a.get("SUP_HA") or a.get("sup_ha")
                 lat = a.get("LATITUD") or a.get("latitud") or a.get("LAT") or a.get("lat")
                 lon = a.get("LONGITUD") or a.get("longitud") or a.get("LON") or a.get("lon")
-                geom = ft.get("geometry") or {}
-                if lat is None and geom.get("y") is not None:
-                    lat = geom.get("y")
-                if lon is None and geom.get("x") is not None:
-                    lon = geom.get("x")
-                if lat is None and geom.get("rings"):
-                    try:
-                        ring = geom["rings"][0][0]
-                        lon, lat = ring[0], ring[1]
-                    except Exception:
-                        pass
+                clave = (str(nombre), str(comuna), str(region), str(sup))
+                if clave in vistos:
+                    continue
+                vistos.add(clave)
                 eventos.append({
                     "nombre": str(nombre),
                     "comuna": str(comuna),
@@ -842,7 +846,7 @@ def fetch_conaf():
                 })
         except Exception:
             continue
-    return eventos
+    return eventos[:200]
 
 
 def main():
