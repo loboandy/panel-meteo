@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T16:42:19+00:00",
+  "actualizado": "2026-12-27T19:13:50+00:00",
   "oni_actual": 2.73,
   "oni_trimestre": "SON 2026",
   "oni_categoria": "El Niño muy fuerte",
@@ -186,11 +186,10 @@
     }
   ],
   "cpc_fecha": "10 de diciembre de 2026",
-  "cpc_status": "El Niño Advisory (Advertencia de El Niño)",
-  "nino3": 3.6,
-  "nino12": 5.0,
+  "cpc_status": "El Niño Advisory",
   "nino34": 2.3,
+  "nino12": 3.6,
   "probabilidad_el_nino": 81,
   "synopsis": "El Niño fuerte a muy fuerte es probable hasta enero-marzo 2027 (manteniéndose con una probabilidad mayor al 81 %), antes de debilitarse durante la primavera del hemisferio norte.",
-  "dmc_link": "https://climatologia.meteochile.gob.cl/publicaciones/boletinTendenciasClimaticas/boletinTendenciasClimaticas-202611.pdf"
+  "dmc_link": "https://climatologia.meteochile.gob.cl/"
 }

@@ -1,10 +1,17 @@
 {
-  "actualizado": "2026-12-27T16:18:41+00:00",
+  "actualizado": "2026-12-27T19:09:32+00:00",
   "avisos": [
     {
       "centro": "Armada de Chile",
-      "texto": "Avisos (Especiales, de Mal tiempo, Temporal y Marejadas) Cartas sinópticas y fotografías satelitales Frecuencias de emisión por radiofaxímil de cartas y fotos satelitales Pronósticos meteorológicos de tiempo marítimo (",
-      "url": "https://meteoarmada.directemar.cl/meteo/site/edic/base/port/inicio_liviana.html"
+      "texto": "Sin aviso de marejadas destacado en portada; revisar meteoarmada.directemar.cl.",
+      "url": "https://meteoarmada.directemar.cl"
+    }
+  ],
+  "armada": [
+    {
+      "centro": "Armada de Chile",
+      "texto": "Sin aviso de marejadas destacado en portada; revisar meteoarmada.directemar.cl.",
+      "url": "https://meteoarmada.directemar.cl"
     }
   ]
 }

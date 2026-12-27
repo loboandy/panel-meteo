@@ -60,6 +60,13 @@
       "horas_bajo_cero_temporada": 0,
       "gdd_temporada": 1140.7,
       "gdd_7d": 73.9
+    },
+    "curico": {
+      "horas_frio_temporada": 1040,
+      "horas_bajo_cero_temporada": 58,
+      "gdd_temporada": 769.4,
+      "gdd_7d": 63.5,
+      "inicio_frio": "2026-05-01"
     }
   }
 }

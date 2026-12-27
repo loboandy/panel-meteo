@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T16:18:41+00:00",
+  "actualizado": "2026-12-27T19:09:32+00:00",
   "estaciones": [
     {
       "nombre": "Hualpén — Faro Punta Hualpén",
@@ -8,9 +8,8 @@
       "lon": -73.15,
       "url": "https://redmeteo.cl/compartir.php?codigo=RMCL0139",
       "temperatura": 2.0,
-      "humedad": null,
-      "viento": 2024.0,
-      "radiacion": 2024.0,
+      "viento": null,
+      "radiacion": null,
       "hace_min": null,
       "recibido": null,
       "ok": true
@@ -22,9 +21,8 @@
       "lon": -73.12,
       "url": "https://redmeteo.cl/compartir.php?codigo=RMCL0137",
       "temperatura": 2.0,
-      "humedad": null,
-      "viento": 2024.0,
-      "radiacion": 2024.0,
+      "viento": null,
+      "radiacion": null,
       "hace_min": null,
       "recibido": null,
       "ok": true
@@ -36,9 +34,8 @@
       "lon": -72.98,
       "url": "https://redmeteo.cl/compartir.php?codigo=RMCL0136",
       "temperatura": 2.0,
-      "humedad": null,
-      "viento": 2024.0,
-      "radiacion": 2024.0,
+      "viento": null,
+      "radiacion": null,
       "hace_min": null,
       "recibido": null,
       "ok": true
@@ -50,9 +47,8 @@
       "lon": -73.07,
       "url": "https://redmeteo.cl/compartir.php?codigo=RMCL0138",
       "temperatura": 2.0,
-      "humedad": null,
-      "viento": 2024.0,
-      "radiacion": 2024.0,
+      "viento": null,
+      "radiacion": null,
       "hace_min": null,
       "recibido": null,
       "ok": true

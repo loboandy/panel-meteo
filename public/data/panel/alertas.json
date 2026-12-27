@@ -1,15 +1,17 @@
 {
-  "actualizado": "2026-12-27T16:18:41+00:00",
+  "actualizado": "2026-12-27T19:09:32+00:00",
   "fuentes": {
     "meteochile": {
-      "estado": "sin_alerta",
-      "alertas": [],
-      "info": "MeteoChile consultado; sin avisos explícitos para las zonas"
+      "estado": "con_alerta",
+      "alertas": [
+        "Aviso A715-5/2026 [Actualización]: Altas Temperaturas en zonas desde la región de Coquimbo a la región de Ñuble"
+      ],
+      "info": "Avisos DMC para tus zonas"
     },
     "onemi": {
       "estado": "sin_alerta",
       "alertas": [],
-      "info": "SENAPRED consultado; sin alertas detectadas para las zonas"
+      "info": "SENAPRED consultado; sin alertas detectadas para tus zonas"
     },
     "redmeteo": {
       "estado": "sin_alerta",
@@ -17,14 +19,14 @@
       "info": "4/4 estaciones con datos; Hualpén — Faro Punta Hualpén: 2.0°C"
     },
     "shoa": {
-      "estado": "sin_alerta",
+      "estado": "sin_datos",
       "alertas": [],
-      "info": "SHOA/SNAM consultado; sin alerta vigente detectada"
+      "info": "SHOA/SNAM bloqueó lectura automática; revisar snamchile.cl"
     },
     "noaa_tsunami": {
       "estado": "sin_alerta",
       "alertas": [],
-      "info": "Sin alerta para Chile en PTWC/NTWC; último: 20 miles E of Yakutat, Alaska"
+      "info": "Sin mención a Chile en PTWC/NTWC; ver SNAM"
     },
     "emsc": {
       "estado": "sin_alerta",
@@ -34,7 +36,7 @@
     "sernageomin": {
       "estado": "sin_alerta",
       "alertas": [],
-      "info": "SERNAGEOMIN consultado; Nevados de Chillán sin alerta técnica vigente (nivel base)"
+      "info": "RNVV consultada; sin alertas distintas de verde en la zona"
     }
   }
 }

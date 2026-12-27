@@ -1,4 +1,5 @@
 {
   "actualizado": "2026-12-27T16:18:41+00:00",
-  "eventos": []
+  "eventos": [],
+  "error_ultimo": "RuntimeError: ninguna capa de incendios respondió"
 }

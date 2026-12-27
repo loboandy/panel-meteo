@@ -1,6 +1,7 @@
 {
-  "actualizado": "2026-12-27T16:18:41+00:00",
+  "actualizado": "2026-12-27T19:09:32+00:00",
   "detecciones_24h": 0,
   "confiables": 0,
-  "focos": []
+  "focos": [],
+  "sectores_fallidos": []
 }
