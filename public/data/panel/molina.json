@@ -171,6 +171,8 @@
     }
   },
   "indicadores": {
+    "uv_actual": null,
+    "uv_hora_max": null,
     "noches_con_helada_3d": 0,
     "evapotranspiracion_7d_mm": 46.9,
     "lluvia_pronostico_7d_mm": 0.0,
@@ -189,7 +191,7 @@
   "calidad_aire": {
     "latitude": -35.1,
     "longitude": -71.299995,
-    "generationtime_ms": 0.453948974609375,
+    "generationtime_ms": 0.30434131622314453,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -199,12 +201,6 @@
       "interval": "seconds",
       "pm10": "μg/m³",
       "pm2_5": "μg/m³",
-      "carbon_monoxide": "μg/m³",
-      "nitrogen_dioxide": "μg/m³",
-      "sulphur_dioxide": "μg/m³",
-      "ozone": "μg/m³",
-      "aerosol_optical_depth": "",
-      "dust": "μg/m³",
       "uv_index": "",
       "us_aqi": "USAQI",
       "european_aqi": "EAQI"
@@ -214,12 +210,6 @@
       "interval": 3600,
       "pm10": 4.4,
       "pm2_5": 3.8,
-      "carbon_monoxide": 93.0,
-      "nitrogen_dioxide": 5.7,
-      "sulphur_dioxide": 0.5,
-      "ozone": 21.0,
-      "aerosol_optical_depth": 0.03,
-      "dust": 0.0,
       "uv_index": 0.0,
       "us_aqi": 22,
       "european_aqi": 15
