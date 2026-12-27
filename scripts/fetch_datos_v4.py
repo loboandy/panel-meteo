@@ -804,6 +804,47 @@ def construir_alertas(ahora, estado):
             estado["fuentes"][f"alerta/{fid}"] = "error: " + err
     return {"actualizado": ahora, "fuentes": fuentes}
 
+def fetch_conaf():
+    base = "https://esri.ciren.cl/server/rest/services/IDEMINAGRI/INCENDIOS/MapServer"
+    eventos = []
+    for layer in ("0", "1", "2", "3"):
+        try:
+            url = f"{base}/{layer}/query"
+            r = _get(url, params={"where": "1=1", "outFields": "*", "returnGeometry": "true", "outSR": "4326", "f": "json"}, timeout=20)
+            d = r.json()
+            for ft in d.get("features", []):
+                a = ft.get("attributes") or {}
+                nombre = a.get("NOMBRE") or a.get("nombre") or a.get("NOM_INC") or "Incendio"
+                comuna = a.get("COMUNA") or a.get("comuna") or ""
+                region = a.get("REGION") or a.get("region") or ""
+                sup = a.get("SUPERFICIE") or a.get("superficie") or a.get("SUP_HA") or a.get("sup_ha")
+                lat = a.get("LATITUD") or a.get("latitud") or a.get("LAT") or a.get("lat")
+                lon = a.get("LONGITUD") or a.get("longitud") or a.get("LON") or a.get("lon")
+                geom = ft.get("geometry") or {}
+                if lat is None and geom.get("y") is not None:
+                    lat = geom.get("y")
+                if lon is None and geom.get("x") is not None:
+                    lon = geom.get("x")
+                if lat is None and geom.get("rings"):
+                    try:
+                        ring = geom["rings"][0][0]
+                        lon, lat = ring[0], ring[1]
+                    except Exception:
+                        pass
+                eventos.append({
+                    "nombre": str(nombre),
+                    "comuna": str(comuna),
+                    "region": str(region),
+                    "superficie_ha": parse_float(sup),
+                    "lat": parse_float(lat),
+                    "lon": parse_float(lon),
+                    "capa": layer,
+                })
+        except Exception:
+            continue
+    return eventos
+
+
 def main():
     ahora = datetime.now().astimezone().isoformat(timespec="seconds")
     estado = {"actualizado": ahora, "fuentes": {}}
@@ -934,6 +975,15 @@ def main():
     except Exception as e:
         estado["fuentes"]["metar"] = "error: " + describir_error(e)
         guardar("metar.json", {"actualizado": None, "estaciones": [], "error": describir_error(e)})
+
+    # CONAF incendios
+    try:
+        guardar("conaf.json", {"actualizado": ahora, "eventos": fetch_conaf()})
+        estado["fuentes"]["conaf"] = "ok"
+    except Exception as e:
+        estado["fuentes"]["conaf"] = "error: " + describir_error(e)
+        if not (DATA / "conaf.json").exists():
+            guardar("conaf.json", {"actualizado": None, "eventos": []})
 
     guardar("estado.json", estado)
     errores = sum(1 for v in estado["fuentes"].values() if not str(v).startswith("ok") and not str(v).startswith("parcial"))

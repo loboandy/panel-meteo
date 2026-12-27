@@ -12,7 +12,7 @@
   "openmeteo": {
     "latitude": -35.114235,
     "longitude": -71.3121,
-    "generationtime_ms": 0.4216432571411133,
+    "generationtime_ms": 1.046895980834961,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -27,11 +27,11 @@
       "weather_code": "wmo code"
     },
     "current": {
-      "time": "2026-12-26T22:45",
+      "time": "2026-12-26T23:30",
       "interval": 900,
-      "temperature_2m": 19.1,
-      "relative_humidity_2m": 65,
-      "wind_speed_10m": 14.7,
+      "temperature_2m": 18.2,
+      "relative_humidity_2m": 68,
+      "wind_speed_10m": 13.6,
       "wind_direction_10m": 202,
       "weather_code": 0
     },
@@ -179,7 +179,7 @@
     "uv_maximo_hoy": 9.35,
     "riesgo_incendio_simple": false
   },
-  "actualizado": "2026-12-27T01:48:57+00:00",
+  "actualizado": "2026-12-26T23:43:04-03:00",
   "met_no": {
     "temperatura": 18.8,
     "viento_ms": 4.2,
@@ -189,7 +189,7 @@
   "calidad_aire": {
     "latitude": -35.1,
     "longitude": -71.299995,
-    "generationtime_ms": 0.48601627349853516,
+    "generationtime_ms": 0.32126903533935547,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -199,6 +199,12 @@
       "interval": "seconds",
       "pm10": "μg/m³",
       "pm2_5": "μg/m³",
+      "carbon_monoxide": "μg/m³",
+      "nitrogen_dioxide": "μg/m³",
+      "sulphur_dioxide": "μg/m³",
+      "ozone": "μg/m³",
+      "aerosol_optical_depth": "",
+      "dust": "μg/m³",
       "uv_index": "",
       "us_aqi": "USAQI",
       "european_aqi": "EAQI"
@@ -208,12 +214,15 @@
       "interval": 3600,
       "pm10": 4.6,
       "pm2_5": 3.8,
+      "carbon_monoxide": 93.0,
+      "nitrogen_dioxide": 4.9,
+      "sulphur_dioxide": 0.6,
+      "ozone": 27.0,
+      "aerosol_optical_depth": 0.03,
+      "dust": 0.0,
       "uv_index": 0.0,
       "us_aqi": 24,
       "european_aqi": 15
     }
-  },
-  "avisos": [
-    "openmeteo: se usó último dato válido"
-  ]
+  }
 }

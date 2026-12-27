@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T02:20:30+00:00",
+  "actualizado": "2026-12-26T23:43:04-03:00",
   "fuentes": {
     "meteochile": {
       "estado": "sin_alerta",
@@ -17,9 +17,9 @@
       "info": "4/4 estaciones con datos; Hualpén — Faro Punta Hualpén: 2.0°C"
     },
     "shoa": {
-      "estado": "sin_datos",
+      "estado": "sin_alerta",
       "alertas": [],
-      "info": "Lectura automática falló: RuntimeError: HTTPError: 405 Client Error: Not Allowed for url: https://www.shoa.cl/"
+      "info": "SHOA/SNAM consultado; sin alerta vigente detectada"
     },
     "noaa_tsunami": {
       "estado": "sin_alerta",

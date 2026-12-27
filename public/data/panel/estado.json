@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-27T02:20:30+00:00",
+  "actualizado": "2026-12-26T23:43:04-03:00",
   "fuentes": {
     "redmeteo": "ok",
     "firms": "ok",
-    "sismos": "parcial: csn: HTTPError: 403 Client Error: Forbidden for url: https://api.gael.cloud/general/public/sismos",
+    "sismos": "ok",
     "osm": "ok",
     "inia": "ok",
-    "gdacs": "error: HTTPError: 403 Client Error: Forbidden for url: https://www.gdacs.org/xml/rss.xml",
+    "gdacs": "ok",
     "ems": "ok",
     "viento_grid": "ok",
     "openmeteo/Talca": "ok",
@@ -18,7 +18,7 @@
     "openmeteo/Río Claro": "ok",
     "met_no/Río Claro": "ok",
     "aire/Río Claro": "ok",
-    "openmeteo/Molina": "error: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)",
+    "openmeteo/Molina": "ok",
     "met_no/Molina": "ok",
     "aire/Molina": "ok",
     "openmeteo/Curicó": "ok",
@@ -31,7 +31,7 @@
     "openmeteo/Chillán": "ok",
     "met_no/Chillán": "ok",
     "aire/Chillán": "ok",
-    "openmeteo/Talcahuano": "error: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)",
+    "openmeteo/Talcahuano": "ok",
     "met_no/Talcahuano": "ok",
     "aire/Talcahuano": "ok",
     "oleaje/Talcahuano": "ok",
@@ -50,10 +50,11 @@
     "alerta/meteochile": "ok",
     "alerta/onemi": "ok",
     "alerta/redmeteo": "ok",
-    "alerta/shoa": "error: RuntimeError: HTTPError: 405 Client Error: Not Allowed for url: https://www.shoa.cl/",
+    "alerta/shoa": "ok",
     "alerta/noaa_tsunami": "ok",
     "alerta/emsc": "ok",
     "alerta/sernageomin": "ok",
-    "metar": "ok"
+    "metar": "ok",
+    "conaf": "ok"
   }
 }

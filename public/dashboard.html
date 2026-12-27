@@ -187,7 +187,15 @@
     </div>
     <div id="firmsList" class="muted">Cargando…</div>
   </div>
-  <div class="card">
+    <div class="card">
+    <div class="row">
+      <h2 style="margin:0;">🌲 CONAF — Incendios forestales (temporada actual)</h2>
+      <span class="chip neutral" id="conafChip">Cargando…</span>
+    </div>
+    <div id="conafList" class="muted">Cargando…</div>
+    <p class="note">Lectura pública oficial CONAF / IDE Minagri (CIREN).</p>
+  </div>
+<div class="card">
     <div class="row" style="margin-bottom:10px;">
       <h2 style="margin:0;">⚠️ Alertas meteorológicas</h2>
       <span class="chip neutral" id="alertasChip">Cargando…</span>
@@ -300,8 +308,9 @@ function initMap(){
   (darkMode ? cartoOscuro : osm).addTo(map);
   const d = new Date(Date.now()-86400000).toISOString().slice(0,10);
   const gibs = L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${d}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,{maxNativeZoom:9,maxZoom:19,attribution:"NASA GIBS",opacity:0.85});
-  grupos = { sismos:L.layerGroup().addTo(map), firms:L.layerGroup().addTo(map), metar:L.layerGroup().addTo(map), redmeteo:L.layerGroup().addTo(map), osm:L.layerGroup(), viento:L.layerGroup().addTo(map), volcanes:L.layerGroup().addTo(map), zonas:L.layerGroup().addTo(map) };
-  L.control.layers({"OpenStreetMap":osm,"Satélite Esri":sat,"CARTO claro":cartoClaro,"CARTO oscuro":cartoOscuro}, {"Satélite NASA GIBS":gibs,"Sismos":grupos.sismos,"Focos FIRMS":grupos.firms,"Estaciones METAR":grupos.metar,"RedMeteo":grupos.redmeteo,"OSM":grupos.osm,"Viento":grupos.viento,"Volcanes":grupos.volcanes,"Zonas":grupos.zonas}, {collapsed:false}).addTo(map);
+  const conafWms = L.tileLayer.wms("https://esri.ciren.cl/server/services/IDEMINAGRI/INCENDIOS/MapServer/WMSServer", { layers: "0,1,2,3", format: "image/png", transparent: true, version: "1.3.0", attribution: "CONAF / IDE Minagri" });
+  grupos = { sismos:L.layerGroup().addTo(map), firms:L.layerGroup().addTo(map), metar:L.layerGroup().addTo(map), redmeteo:L.layerGroup().addTo(map), osm:L.layerGroup(), viento:L.layerGroup().addTo(map), volcanes:L.layerGroup().addTo(map), zonas:L.layerGroup(), conaf:L.layerGroup().addTo(map) };
+  L.control.layers({"OpenStreetMap":osm,"Satélite Esri":sat,"CARTO claro":cartoClaro,"CARTO oscuro":cartoOscuro}, {"Satélite NASA GIBS":gibs,"Sismos":grupos.sismos,"Focos FIRMS":grupos.firms,"Estaciones METAR":grupos.metar,"RedMeteo":grupos.redmeteo,"OSM":grupos.osm,"Viento":grupos.viento,"Volcanes":grupos.volcanes,"Zonas":grupos.zonas,"🔥 Incendios CONAF (WMS)":conafWms}, {collapsed:false}).addTo(map);
   fetch("https://api.rainviewer.com/public/weather-maps.json").then(r=>r.json()).then(d=>{
     const frames = d.radar && d.radar.past;
     if (frames && frames.length) {
@@ -338,7 +347,41 @@ function renderMetarCards(m,comuna){ const ests=(m&&m.estaciones)?[...m.estacion
 function renderRedMeteoCards(rm,comuna){ const ests=(rm&&rm.estaciones&&rm.estaciones.length?rm.estaciones:REDMETEO_FALLBACK); const ord=ests.map(e=>({...e,km:distanciaKm(comuna,e)})).sort((a,b)=>a.km-b.km); const cerca=ord.filter(e=>e.km<=500); if(!cerca.length){ $("stationsBox").innerHTML=`<div class="muted">No hay estaciones RedMeteo cerca.</div>`; return; } $("stationsBox").innerHTML=cerca.map(e=>`<div class="station"><div class="head"><span>${esc(e.nombre)}</span><small>${Math.round(e.km)} km · ${esc(e.codigo)}</small></div><div class="vals">${e.ok?`🌡️ ${fmt(e.temperatura,1)} °C · 💧 ${fmt(e.humedad)}% · 💨 ${fmt(e.viento)}`:`<span class="err">${esc(e.error||"Sin datos")}</span>`}</div><details><summary>Widget RedMeteo</summary><iframe src="${esc(e.url)}" loading="lazy"></iframe></details></div>`).join(""); }
 function renderOSMCard(os){ const ests=os?.estaciones||[]; if(!ests.length){ $("osmBox").innerHTML=`<span class="muted">Sin estaciones OSM.</span>`; return; } $("osmBox").innerHTML=ests.slice(0,10).map(e=>`<div class="quake"><span><b>${esc(e.nombre)}</b> ${esc(e.operador||"")}</span><span class="muted">${fmt(e.lat,2)}, ${fmt(e.lon,2)}</span></div>`).join(""); }
 function renderINIACards(inia,comuna){ if(comuna&&comuna.lat>-30){ $("iniaBox").innerHTML=`<div class="muted">INIA es continental; no tiene estaciones en Rapa Nui.</div>`; return; } const ests=inia?.estaciones||[]; if(!ests.length){ $("iniaBox").innerHTML=`<div class="muted">Sin datos INIA.</div>`; return; } $("iniaBox").innerHTML=ests.map(s=>`<div class="inia-item"><div><b>${esc(s.nombre)}</b><br><span class="muted">${esc(s.zona)}</span></div><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Abrir INIA</a></div>`).join(""); }
-async function cargarTodoGlobal(){ const resultados=await Promise.allSettled([leerJSON("sismos.json"),leerJSON("firms.json"),leerJSON("redmeteo.json"),leerJSON("osm_estaciones.json"),leerJSON("viento_grid.json"),leerJSON("alertas.json"),leerJSON("copernicus.json"),leerJSON("inia.json"),leerJSON("metar.json")]); const val=r=>r.status==="fulfilled"?r.value:null; const [s,f,rm,os,v,al,co,inia,me]=resultados.map(val); cacheGlobal={sismos:s,firms:f,redmeteo:rm,osm:os,viento:v,alertas:al,copernicus:co,inia,metar:me}; renderSismosList(s); renderFirmsCard(f); renderAlertasData(al); renderCopernicusCard(co); renderOSMCard(os); const c=COMUNAS[$("comuna").value]; renderMetarCards(me,c); renderRedMeteoCards(rm,c); renderINIACards(inia,c); renderMapaSismos(s); renderMapaFirms(f); renderMapaMetar(me); renderMapaRedMeteo(rm); renderMapaOSM(os); renderMapaViento(v); renderMapaZonas(); }
+function renderConafCard(c){
+  const eventos = c?.eventos || [];
+  const box = $("conafList");
+  const chipEl = $("conafChip");
+  if(!chipEl || !box) return;
+  if(!c || !c.actualizado){
+    chip(chipEl,"neutral","Sin datos");
+    box.innerHTML = `<span class="muted">Sin lectura reciente de CONAF.</span>`;
+    return;
+  }
+  const horas = horasDesde(c.actualizado);
+  if(eventos.length > 0) chip(chipEl,"alert",`${eventos.length} incendio(s)`);
+  else if(horas > UMBRAL_HORAS) chip(chipEl,"warn","Desactualizado");
+  else chip(chipEl,"ok","Sin incendios activos");
+  if(!eventos.length){
+    box.innerHTML = `<span class="muted">CONAF no reporta incendios activos en este momento.</span>`;
+    return;
+  }
+  box.innerHTML = eventos.slice(0,12).map(e=>{
+    const lugar = [e.comuna, e.region].filter(Boolean).join(" · ");
+    const sup = e.superficie_ha != null ? `${fmt(e.superficie_ha,1)} ha` : "";
+    return `<div class="quake"><span><b>🔥 ${esc(e.nombre||"Incendio")}</b> ${esc(lugar)}</span><span class="muted">${esc(sup)}</span></div>`;
+  }).join("");
+}
+function renderMapaConaf(c){
+  if(!map || !grupos.conaf) return;
+  grupos.conaf.clearLayers();
+  (c?.eventos||[]).forEach(e=>{
+    if(e.lat==null || e.lon==null) return;
+    L.circleMarker([e.lat,e.lon],{radius:6,color:"#d64545",fillColor:"#ff6b35",fillOpacity:.9})
+      .bindPopup(`<b>🔥 ${esc(e.nombre||"Incendio CONAF")}</b><br>${esc(e.comuna||"")} ${esc(e.region||"")}<br>${e.superficie_ha!=null?fmt(e.superficie_ha,1)+" ha":""}`)
+      .addTo(grupos.conaf);
+  });
+}
+async function cargarTodoGlobal(){ const resultados=await Promise.allSettled([leerJSON("sismos.json"),leerJSON("firms.json"),leerJSON("redmeteo.json"),leerJSON("osm_estaciones.json"),leerJSON("viento_grid.json"),leerJSON("alertas.json"),leerJSON("copernicus.json"),leerJSON("inia.json"),leerJSON("metar.json"),leerJSON("conaf.json")]); const val=r=>r.status==="fulfilled"?r.value:null; const [s,f,rm,os,v,al,co,inia,me,cf]=resultados.map(val); cacheGlobal={sismos:s,firms:f,redmeteo:rm,osm:os,viento:v,alertas:al,copernicus:co,inia,metar:me}; renderSismosList(s); renderFirmsCard(f); renderAlertasData(al); renderCopernicusCard(co); renderOSMCard(os); const c=COMUNAS[$("comuna").value]; renderMetarCards(me,c); renderConafCard(cf); renderMapaConaf(cf); renderRedMeteoCards(rm,c); renderINIACards(inia,c); renderMapaSismos(s); renderMapaFirms(f); renderMapaMetar(me); renderMapaRedMeteo(rm); renderMapaOSM(os); renderMapaViento(v); renderMapaZonas(); }
 async function cargarComuna(){ const nombre=$("comuna").value; const c=COMUNAS[nombre]; comunaActual=nombre; if(map) map.setView([c.lat,c.lon], c.lat<-20?10:8); let om,ind,met=null,aire=null,oleaje=null,actualizado=null; const zona=c.costera?"Costa":"Interior"; try{ const p=await leerJSON(c.slug+".json"); om=p.openmeteo; ind=p.indicadores; met=p.met_no||null; aire=p.calidad_aire||null; oleaje=p.oleaje||null; actualizado=p.actualizado; const viejo=horasDesde(actualizado)>UMBRAL_HORAS; chip($("fuenteChip"),viejo?"warn":"ok",viejo?"Datos antiguos":"Datos del recolector"); }catch{ try{ om=await fetchOpenMeteoDirecto(c); ind=indicadoresDesde(om); }catch(e){ $("nowBox").innerHTML=`<div class="err">Error clima: ${esc(e.message)}</div>`; return; } chip($("fuenteChip"),"neutral","Consulta directa"); } renderClima(om,actualizado); renderIndicadores(ind,zona); renderAire(c,aire,oleaje); renderModelos(met); $("footer").textContent=`Última actualización: ${new Date().toLocaleString("es-CL")} · Open-Meteo · MET Norway · METAR/NOAA · CAMS · NASA FIRMS/GIBS · RedMeteo · OSM · INIA · USGS · EMSC · CSN · SHOA · NOAA · SERNAGEOMIN`; }
 const sel=$("comuna"); Object.keys(COMUNAS).forEach(n=>{ const o=document.createElement("option"); o.value=n; o.textContent=n; sel.appendChild(o); }); sel.value="Talca"; sel.addEventListener("change",()=>{ cargarComuna(); cargarTodoGlobal(); });
 function refrescarTodo(){ cargarComuna(); cargarTodoGlobal(); }
