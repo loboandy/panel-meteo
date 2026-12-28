@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-28T12:09:36+00:00",
+  "actualizado": "2026-12-28T22:29:10+00:00",
   "puntos": [
     {
       "nombre": "Descabezado Grande",
@@ -7,10 +7,10 @@
       "lon": -70.75,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 36.4,
-      "temp_media": 7.2,
+      "viento_max": 36.0,
+      "temp_media": 6.4,
       "snow_depth": 0.0,
-      "isoterma": 3960.0,
+      "isoterma": 4170.0,
       "peligro": "Bajo"
     },
     {
@@ -19,10 +19,10 @@
       "lon": -70.76,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 41.0,
-      "temp_media": 7.8,
+      "viento_max": 40.0,
+      "temp_media": 7.0,
       "snow_depth": 0.0,
-      "isoterma": 4030.0,
+      "isoterma": 4190.0,
       "peligro": "Moderado"
     },
     {
@@ -31,11 +31,11 @@
       "lon": -71.38,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 37.1,
-      "temp_media": 8.8,
+      "viento_max": 44.6,
+      "temp_media": 7.5,
       "snow_depth": 0.0,
-      "isoterma": 4070.0,
-      "peligro": "Bajo"
+      "isoterma": 4000.0,
+      "peligro": "Moderado"
     },
     {
       "nombre": "Copahue",
@@ -43,10 +43,10 @@
       "lon": -71.17,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 47.9,
-      "temp_media": 8.5,
+      "viento_max": 51.8,
+      "temp_media": 7.0,
       "snow_depth": 0.0,
-      "isoterma": 3980.0,
+      "isoterma": 3900.0,
       "peligro": "Moderado"
     },
     {
@@ -55,10 +55,10 @@
       "lon": -70.57,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 45.4,
-      "temp_media": 4.2,
-      "snow_depth": 0.58,
-      "isoterma": 4020.0,
+      "viento_max": 49.0,
+      "temp_media": 3.6,
+      "snow_depth": 0.53,
+      "isoterma": 4200.0,
       "peligro": "Moderado"
     }
   ],
@@ -69,10 +69,10 @@
       "lon": -70.75,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 36.4,
-      "temp_media": 7.2,
+      "viento_max": 36.0,
+      "temp_media": 6.4,
       "snow_depth": 0.0,
-      "isoterma": 3960.0,
+      "isoterma": 4170.0,
       "peligro": "Bajo"
     },
     {
@@ -81,10 +81,10 @@
       "lon": -70.76,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 41.0,
-      "temp_media": 7.8,
+      "viento_max": 40.0,
+      "temp_media": 7.0,
       "snow_depth": 0.0,
-      "isoterma": 4030.0,
+      "isoterma": 4190.0,
       "peligro": "Moderado"
     },
     {
@@ -93,11 +93,11 @@
       "lon": -71.38,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 37.1,
-      "temp_media": 8.8,
+      "viento_max": 44.6,
+      "temp_media": 7.5,
       "snow_depth": 0.0,
-      "isoterma": 4070.0,
-      "peligro": "Bajo"
+      "isoterma": 4000.0,
+      "peligro": "Moderado"
     },
     {
       "nombre": "Copahue",
@@ -105,10 +105,10 @@
       "lon": -71.17,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 47.9,
-      "temp_media": 8.5,
+      "viento_max": 51.8,
+      "temp_media": 7.0,
       "snow_depth": 0.0,
-      "isoterma": 3980.0,
+      "isoterma": 3900.0,
       "peligro": "Moderado"
     },
     {
@@ -117,10 +117,10 @@
       "lon": -70.57,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 45.4,
-      "temp_media": 4.2,
-      "snow_depth": 0.58,
-      "isoterma": 4020.0,
+      "viento_max": 49.0,
+      "temp_media": 3.6,
+      "snow_depth": 0.53,
+      "isoterma": 4200.0,
       "peligro": "Moderado"
     }
   ]

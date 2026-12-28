@@ -1,10 +1,11 @@
 {
-  "actualizado": "2026-12-28T12:09:36+00:00",
+  "actualizado": "2026-12-28T22:29:10+00:00",
   "fuentes": {
     "meteochile": {
       "estado": "con_alerta",
       "alertas": [
-        "Aviso A715-5/2026 [Actualización]: Altas Temperaturas en zonas desde la región de Coquimbo a la región de Ñuble"
+        "Aviso A715-6/2026 [Actualización]: Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío",
+        "Alerta AA217/2026: Evento de Altas Temperaturas Extremas en zonas desde la región de Coquimbo a la región de Ñuble"
       ],
       "info": "Avisos DMC para tus zonas"
     },
