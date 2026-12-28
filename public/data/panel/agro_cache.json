@@ -56,6 +56,27 @@
       "gdd_temporada": 1151.2,
       "gdd_7d": 74.5,
       "inicio_frio": "2026-05-01"
+    },
+    "molina": {
+      "horas_frio_temporada": 1166,
+      "horas_bajo_cero_temporada": 65,
+      "gdd_temporada": 744.1,
+      "gdd_7d": 65.2,
+      "inicio_frio": "2026-05-01"
+    },
+    "curico": {
+      "horas_frio_temporada": 1040,
+      "horas_bajo_cero_temporada": 58,
+      "gdd_temporada": 781.6,
+      "gdd_7d": 67.0,
+      "inicio_frio": "2026-05-01"
+    },
+    "chillan": {
+      "horas_frio_temporada": 972,
+      "horas_bajo_cero_temporada": 42,
+      "gdd_temporada": 698.7,
+      "gdd_7d": 57.8,
+      "inicio_frio": "2026-05-01"
     }
   }
 }

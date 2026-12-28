@@ -1,6 +1,116 @@
 {
-  "actualizado": "2026-12-28T03:21:25+00:00",
+  "actualizado": "2026-12-28T12:09:36+00:00",
   "eventos": [
+    {
+      "mag": 3.2,
+      "place": "22 km al O de Combarbalá",
+      "time": "2026-12-28T08:56:33-03:00",
+      "ts": 1798458993.0,
+      "lat": -31.192,
+      "lon": -71.235,
+      "depth": 245,
+      "source": "CSN"
+    },
+    {
+      "mag": 4.1,
+      "place": "70 km al E de Socaire",
+      "time": "2026-12-28T07:31:09-03:00",
+      "ts": 1798453869.0,
+      "lat": -23.639,
+      "lon": -67.205,
+      "depth": 233,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.2,
+      "place": "23 km al E de Sierra Gorda",
+      "time": "2026-12-28T07:05:16-03:00",
+      "ts": 1798452316.0,
+      "lat": -22.928,
+      "lon": -69.096,
+      "depth": 96,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.5,
+      "place": "81 km al SE de Socaire",
+      "time": "2026-12-28T06:10:07-03:00",
+      "ts": 1798449007.0,
+      "lat": -24.108,
+      "lon": -67.334,
+      "depth": 207,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.0,
+      "place": "70 km al SE de Socaire",
+      "time": "2026-12-28T06:00:36-03:00",
+      "ts": 1798448436.0,
+      "lat": -24.037,
+      "lon": -67.4,
+      "depth": 210,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.8,
+      "place": "62 km al E de Paposo",
+      "time": "2026-12-28T04:47:51-03:00",
+      "ts": 1798444071.0,
+      "lat": -24.995,
+      "lon": -69.853,
+      "depth": 81,
+      "source": "CSN"
+    },
+    {
+      "mag": 4.7,
+      "place": "26 km al NO de La Serena",
+      "time": "2026-12-28T04:21:04-03:00",
+      "ts": 1798442464.0,
+      "lat": -29.757,
+      "lon": -71.469,
+      "depth": 52,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "33 km al SO de Patache",
+      "time": "2026-12-28T01:54:18-03:00",
+      "ts": 1798433658.0,
+      "lat": -21.006,
+      "lon": -70.435,
+      "depth": 55,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "25 km al SE de San Pedro de Atacama",
+      "time": "2026-12-28T01:32:31-03:00",
+      "ts": 1798432351.0,
+      "lat": -23.104,
+      "lon": -68.062,
+      "depth": 144,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.9,
+      "place": "59 km al NO de Patache",
+      "time": "2026-12-28T00:59:05-03:00",
+      "ts": 1798430345.0,
+      "lat": -20.504,
+      "lon": -70.67,
+      "depth": 19,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.3,
+      "place": "85 km al O de San Antonio de los Cobres",
+      "time": "2026-12-28T00:41:28-03:00",
+      "ts": 1798429288.0,
+      "lat": -24.21,
+      "lon": -67.157,
+      "depth": 173,
+      "source": "CSN"
+    },
     {
       "mag": 4.0,
       "place": "88 km al O de San Antonio de los Cobres",
@@ -602,16 +712,6 @@
       "lat": -39.02,
       "lon": -73.48,
       "depth": 22.1,
-      "source": "EMSC"
-    },
-    {
-      "mag": 4.0,
-      "place": "OFF COAST OF ANTOFAGASTA, CHILE",
-      "time": "2026-12-21T06:30:55.95Z",
-      "ts": 1797834655.95,
-      "lat": -21.8983,
-      "lon": -71.2844,
-      "depth": 10.0,
       "source": "EMSC"
     }
   ],
