@@ -1,6 +1,96 @@
 {
-  "actualizado": "2026-12-29T12:56:27+00:00",
+  "actualizado": "2026-12-29T20:40:18+00:00",
   "eventos": [
+    {
+      "mag": 3.1,
+      "place": "63 km al NO de Patache",
+      "time": "2026-12-29T16:36:37-03:00",
+      "ts": 1798572997.0,
+      "lat": -20.504,
+      "lon": -70.709,
+      "depth": 15,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.6,
+      "place": "63 km al NO de Patache",
+      "time": "2026-12-29T15:43:07-03:00",
+      "ts": 1798569787.0,
+      "lat": -20.528,
+      "lon": -70.731,
+      "depth": 16,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "89 km al SE de Socaire",
+      "time": "2026-12-29T15:19:13-03:00",
+      "ts": 1798568353.0,
+      "lat": -24.067,
+      "lon": -67.193,
+      "depth": 200,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.6,
+      "place": "57 km al NO de Quillagua",
+      "time": "2026-12-29T15:06:09-03:00",
+      "ts": 1798567569.0,
+      "lat": -21.366,
+      "lon": -69.984,
+      "depth": 47,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.2,
+      "place": "60 km al SE de Socaire",
+      "time": "2026-12-29T15:02:48-03:00",
+      "ts": 1798567368.0,
+      "lat": -24.075,
+      "lon": -67.637,
+      "depth": 165,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "26 km al N de Putre",
+      "time": "2026-12-29T14:51:11-03:00",
+      "ts": 1798566671.0,
+      "lat": -17.964,
+      "lon": -69.516,
+      "depth": 151,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.3,
+      "place": "50 km al NO de Toltén",
+      "time": "2026-12-29T13:45:10-03:00",
+      "ts": 1798562710.0,
+      "lat": -38.96,
+      "lon": -73.67,
+      "depth": 19,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "36 km al S de Calama",
+      "time": "2026-12-29T12:42:17-03:00",
+      "ts": 1798558937.0,
+      "lat": -22.787,
+      "lon": -68.868,
+      "depth": 76,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.9,
+      "place": "78 km al SO de Ollagüe",
+      "time": "2026-12-29T12:09:37-03:00",
+      "ts": 1798556977.0,
+      "lat": -21.785,
+      "lon": -68.704,
+      "depth": 128,
+      "source": "CSN"
+    },
     {
       "mag": 3.0,
       "place": "78 km al NE de Socaire",

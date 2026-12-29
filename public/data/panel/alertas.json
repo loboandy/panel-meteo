@@ -1,11 +1,12 @@
 {
-  "actualizado": "2026-12-29T12:56:27+00:00",
+  "actualizado": "2026-12-29T20:40:18+00:00",
   "fuentes": {
     "meteochile": {
       "estado": "con_alerta",
       "alertas": [
-        "Aviso A715-6/2026 [Actualización]: Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío",
-        "Alerta AA217/2026: Evento de Altas Temperaturas Extremas en zonas desde la región de Coquimbo a la región de Ñuble"
+        "Aviso A725/2026: Viento Normal a Moderado en zonas de las regiones de Ñuble y Biobío",
+        "Aviso A715-7/2026 [Actualización]: Altas Temperaturas en zonas de las regiones de Coquimbo, Valparaíso, Metropolitana, O'Higgins, Maule y Biobío",
+        "Alerta AA217-1/2026 [Actualización]: Evento de Altas Temperaturas Extremas en zonas desde la región de Coquimbo a la región de Ñuble"
       ],
       "info": "Avisos DMC para tus zonas"
     },
