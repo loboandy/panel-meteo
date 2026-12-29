@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-29T04:23:14+00:00",
+  "actualizado": "2026-12-29T12:56:27+00:00",
   "puntos": [
     {
       "nombre": "Descabezado Grande",
@@ -8,9 +8,9 @@
       "elev": 3000,
       "nieve_24h": 0.0,
       "viento_max": 36.0,
-      "temp_media": 6.3,
+      "temp_media": 5.9,
       "snow_depth": 0.0,
-      "isoterma": 4170.0,
+      "isoterma": 3970.0,
       "peligro": "Bajo"
     },
     {
@@ -20,9 +20,9 @@
       "elev": 3000,
       "nieve_24h": 0.0,
       "viento_max": 40.0,
-      "temp_media": 6.9,
+      "temp_media": 6.7,
       "snow_depth": 0.0,
-      "isoterma": 4170.0,
+      "isoterma": 3990.0,
       "peligro": "Moderado"
     },
     {
@@ -32,9 +32,9 @@
       "elev": 2500,
       "nieve_24h": 0.0,
       "viento_max": 45.0,
-      "temp_media": 7.3,
+      "temp_media": 8.2,
       "snow_depth": 0.0,
-      "isoterma": 4040.0,
+      "isoterma": 3760.0,
       "peligro": "Moderado"
     },
     {
@@ -44,9 +44,9 @@
       "elev": 2500,
       "nieve_24h": 0.0,
       "viento_max": 53.3,
-      "temp_media": 6.1,
+      "temp_media": 5.3,
       "snow_depth": 0.0,
-      "isoterma": 4010.0,
+      "isoterma": 3820.0,
       "peligro": "Moderado"
     },
     {
@@ -56,9 +56,9 @@
       "elev": 3000,
       "nieve_24h": 0.0,
       "viento_max": 51.1,
-      "temp_media": 3.5,
-      "snow_depth": 0.53,
-      "isoterma": 4180.0,
+      "temp_media": 3.3,
+      "snow_depth": 0.52,
+      "isoterma": 4010.0,
       "peligro": "Moderado"
     }
   ],
@@ -70,9 +70,9 @@
       "elev": 3000,
       "nieve_24h": 0.0,
       "viento_max": 36.0,
-      "temp_media": 6.3,
+      "temp_media": 5.9,
       "snow_depth": 0.0,
-      "isoterma": 4170.0,
+      "isoterma": 3970.0,
       "peligro": "Bajo"
     },
     {
@@ -82,9 +82,9 @@
       "elev": 3000,
       "nieve_24h": 0.0,
       "viento_max": 40.0,
-      "temp_media": 6.9,
+      "temp_media": 6.7,
       "snow_depth": 0.0,
-      "isoterma": 4170.0,
+      "isoterma": 3990.0,
       "peligro": "Moderado"
     },
     {
@@ -94,9 +94,9 @@
       "elev": 2500,
       "nieve_24h": 0.0,
       "viento_max": 45.0,
-      "temp_media": 7.3,
+      "temp_media": 8.2,
       "snow_depth": 0.0,
-      "isoterma": 4040.0,
+      "isoterma": 3760.0,
       "peligro": "Moderado"
     },
     {
@@ -106,9 +106,9 @@
       "elev": 2500,
       "nieve_24h": 0.0,
       "viento_max": 53.3,
-      "temp_media": 6.1,
+      "temp_media": 5.3,
       "snow_depth": 0.0,
-      "isoterma": 4010.0,
+      "isoterma": 3820.0,
       "peligro": "Moderado"
     },
     {
@@ -118,9 +118,9 @@
       "elev": 3000,
       "nieve_24h": 0.0,
       "viento_max": 51.1,
-      "temp_media": 3.5,
-      "snow_depth": 0.53,
-      "isoterma": 4180.0,
+      "temp_media": 3.3,
+      "snow_depth": 0.52,
+      "isoterma": 4010.0,
       "peligro": "Moderado"
     }
   ]

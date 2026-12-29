@@ -1,6 +1,176 @@
 {
-  "actualizado": "2026-12-29T04:23:14+00:00",
+  "actualizado": "2026-12-29T12:56:27+00:00",
   "eventos": [
+    {
+      "mag": 3.0,
+      "place": "78 km al NE de Socaire",
+      "time": "2026-12-29T09:42:26-03:00",
+      "ts": 1798548146.0,
+      "lat": -23.235,
+      "lon": -67.232,
+      "depth": 250,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.3,
+      "place": "62 km al SO de Ollagüe",
+      "time": "2026-12-29T09:08:35-03:00",
+      "ts": 1798546115.0,
+      "lat": -21.68,
+      "lon": -68.594,
+      "depth": 133,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.0,
+      "place": "29 km al E de Ollagüe",
+      "time": "2026-12-29T09:04:58-03:00",
+      "ts": 1798545898.0,
+      "lat": -21.145,
+      "lon": -67.989,
+      "depth": 172,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "40 km al NE de Calama",
+      "time": "2026-12-29T08:54:12-03:00",
+      "ts": 1798545252.0,
+      "lat": -22.201,
+      "lon": -68.675,
+      "depth": 116,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.0,
+      "place": "68 km al SE de Socaire",
+      "time": "2026-12-29T07:47:13-03:00",
+      "ts": 1798541233.0,
+      "lat": -23.986,
+      "lon": -67.385,
+      "depth": 208,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "71 km al SO de Ollagüe",
+      "time": "2026-12-29T06:44:24-03:00",
+      "ts": 1798537464.0,
+      "lat": -21.745,
+      "lon": -68.649,
+      "depth": 126,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.5,
+      "place": "19 km al NE de Pica",
+      "time": "2026-12-29T05:49:50-03:00",
+      "ts": 1798534190.0,
+      "lat": -20.393,
+      "lon": -69.181,
+      "depth": 89,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "46 km al SO de Mina Collahuasi",
+      "time": "2026-12-29T05:27:34-03:00",
+      "ts": 1798532854.0,
+      "lat": -21.17,
+      "lon": -68.906,
+      "depth": 110,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.9,
+      "place": "16 km al SE de La Higuera",
+      "time": "2026-12-29T05:06:35-03:00",
+      "ts": 1798531595.0,
+      "lat": -29.623,
+      "lon": -71.093,
+      "depth": 48,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "57 km al SE de Socaire",
+      "time": "2026-12-29T05:04:56-03:00",
+      "ts": 1798531496.0,
+      "lat": -24.008,
+      "lon": -67.56,
+      "depth": 221,
+      "source": "CSN"
+    },
+    {
+      "mag": 4.0,
+      "place": "3 km al N de Parque Fray Jorge",
+      "time": "2026-12-29T04:49:02-03:00",
+      "ts": 1798530542.0,
+      "lat": -30.635,
+      "lon": -71.686,
+      "depth": 31,
+      "source": "CSN"
+    },
+    {
+      "mag": 4.3,
+      "place": "9 km al O de San José de Maipo",
+      "time": "2026-12-29T04:33:25-03:00",
+      "ts": 1798529605.0,
+      "lat": -33.669,
+      "lon": -70.447,
+      "depth": 100,
+      "source": "CSN"
+    },
+    {
+      "mag": 4.3,
+      "place": "36 km al SE de Panguipulli",
+      "time": "2026-12-29T04:21:00-03:00",
+      "ts": 1798528860.0,
+      "lat": -39.818,
+      "lon": -71.968,
+      "depth": 12,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "52 km al O de San Pedro de Atacama",
+      "time": "2026-12-29T04:03:03-03:00",
+      "ts": 1798527783.0,
+      "lat": -22.944,
+      "lon": -68.706,
+      "depth": 90,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.8,
+      "place": "84 km al E de Ollagüe",
+      "time": "2026-12-29T03:27:48-03:00",
+      "ts": 1798525668.0,
+      "lat": -21.439,
+      "lon": -67.471,
+      "depth": 284,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.9,
+      "place": "31 km al N de Putre",
+      "time": "2026-12-29T02:48:48-03:00",
+      "ts": 1798523328.0,
+      "lat": -17.913,
+      "lon": -69.565,
+      "depth": 151,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.8,
+      "place": "53 km al SO de Mina Collahuasi",
+      "time": "2026-12-29T02:07:24-03:00",
+      "ts": 1798520844.0,
+      "lat": -21.2,
+      "lon": -68.977,
+      "depth": 111,
+      "source": "CSN"
+    },
     {
       "mag": 2.9,
       "place": "49 km al SO de Mina Collahuasi",
@@ -662,16 +832,6 @@
       "lat": -21.76,
       "lon": -71.33,
       "depth": 30.0,
-      "source": "EMSC"
-    },
-    {
-      "mag": 4.0,
-      "place": "JUJUY, ARGENTINA",
-      "time": "2026-12-22T06:24:05.92Z",
-      "ts": 1797920645.92,
-      "lat": -23.8483,
-      "lon": -66.7461,
-      "depth": 192.0,
       "source": "EMSC"
     },
     {

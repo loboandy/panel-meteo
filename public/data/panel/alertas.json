@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-29T04:23:14+00:00",
+  "actualizado": "2026-12-29T12:56:27+00:00",
   "fuentes": {
     "meteochile": {
       "estado": "con_alerta",
@@ -32,7 +32,7 @@
     "emsc": {
       "estado": "sin_alerta",
       "alertas": [],
-      "info": "Últimos EMSC: M4.5 OFFSHORE COQUIMBO, CHILE; M4.0 ANTOFAGASTA, CHILE; M4.4 TARAPACA, CHILE"
+      "info": "Últimos EMSC: M4.0 COQUIMBO, CHILE; M4.4 REGION METROPOLITANA, CHILE; M4.3 LOS LAGOS, CHILE"
     },
     "sernageomin": {
       "estado": "sin_alerta",
