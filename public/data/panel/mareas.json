@@ -1,34 +1,10 @@
 {
-  "actualizado": "2026-12-28T22:29:10+00:00",
+  "actualizado": "2026-12-29T04:23:14+00:00",
   "puertos": [
     {
       "id": "CONSTITUCION",
       "nombre": "Constitución",
       "mareas": [
-        {
-          "fecha": "2026-12-28",
-          "hora": "01:28",
-          "altura": 1.9,
-          "tipo": "P"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "08:19",
-          "altura": 0.28,
-          "tipo": "B"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "14:15",
-          "altura": 1.29,
-          "tipo": "P"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "19:48",
-          "altura": 0.48,
-          "tipo": "B"
-        },
         {
           "fecha": "2026-12-29",
           "hora": "02:19",
@@ -76,6 +52,30 @@
           "hora": "22:01",
           "altura": 0.66,
           "tipo": "B"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "04:10",
+          "altura": 1.42,
+          "tipo": "P"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "10:52",
+          "altura": 0.49,
+          "tipo": "B"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "17:24",
+          "altura": 1.36,
+          "tipo": "P"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "23:25",
+          "altura": 0.72,
+          "tipo": "B"
         }
       ]
     },
@@ -83,30 +83,6 @@
       "id": "TALCAHUANO",
       "nombre": "Talcahuano",
       "mareas": [
-        {
-          "fecha": "2026-12-28",
-          "hora": "01:34",
-          "altura": 1.95,
-          "tipo": "P"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "08:25",
-          "altura": 0.33,
-          "tipo": "B"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "14:24",
-          "altura": 1.36,
-          "tipo": "P"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "19:59",
-          "altura": 0.54,
-          "tipo": "B"
-        },
         {
           "fecha": "2026-12-29",
           "hora": "02:25",
@@ -154,6 +130,30 @@
           "hora": "22:15",
           "altura": 0.73,
           "tipo": "B"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "04:19",
+          "altura": 1.46,
+          "tipo": "P"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "10:58",
+          "altura": 0.57,
+          "tipo": "B"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "17:30",
+          "altura": 1.42,
+          "tipo": "P"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "23:41",
+          "altura": 0.77,
+          "tipo": "B"
         }
       ]
     },
@@ -161,30 +161,6 @@
       "id": "HANGA PIKO",
       "nombre": "Rapa Nui / Hanga Piko",
       "mareas": [
-        {
-          "fecha": "2026-12-28",
-          "hora": "04:49",
-          "altura": 0.2,
-          "tipo": "B"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "11:03",
-          "altura": 0.69,
-          "tipo": "P"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "16:48",
-          "altura": 0.31,
-          "tipo": "B"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "23:03",
-          "altura": 0.85,
-          "tipo": "P"
-        },
         {
           "fecha": "2026-12-29",
           "hora": "05:41",
@@ -226,6 +202,30 @@
           "hora": "18:58",
           "altura": 0.32,
           "tipo": "B"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "00:52",
+          "altura": 0.76,
+          "tipo": "P"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "07:10",
+          "altura": 0.19,
+          "tipo": "B"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "13:43",
+          "altura": 0.81,
+          "tipo": "P"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "19:59",
+          "altura": 0.32,
+          "tipo": "B"
         }
       ]
     }
@@ -235,30 +235,6 @@
       "id": "CONSTITUCION",
       "nombre": "Constitución",
       "mareas": [
-        {
-          "fecha": "2026-12-28",
-          "hora": "01:28",
-          "altura": 1.9,
-          "tipo": "P"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "08:19",
-          "altura": 0.28,
-          "tipo": "B"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "14:15",
-          "altura": 1.29,
-          "tipo": "P"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "19:48",
-          "altura": 0.48,
-          "tipo": "B"
-        },
         {
           "fecha": "2026-12-29",
           "hora": "02:19",
@@ -306,6 +282,30 @@
           "hora": "22:01",
           "altura": 0.66,
           "tipo": "B"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "04:10",
+          "altura": 1.42,
+          "tipo": "P"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "10:52",
+          "altura": 0.49,
+          "tipo": "B"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "17:24",
+          "altura": 1.36,
+          "tipo": "P"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "23:25",
+          "altura": 0.72,
+          "tipo": "B"
         }
       ]
     },
@@ -313,30 +313,6 @@
       "id": "TALCAHUANO",
       "nombre": "Talcahuano",
       "mareas": [
-        {
-          "fecha": "2026-12-28",
-          "hora": "01:34",
-          "altura": 1.95,
-          "tipo": "P"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "08:25",
-          "altura": 0.33,
-          "tipo": "B"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "14:24",
-          "altura": 1.36,
-          "tipo": "P"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "19:59",
-          "altura": 0.54,
-          "tipo": "B"
-        },
         {
           "fecha": "2026-12-29",
           "hora": "02:25",
@@ -384,6 +360,30 @@
           "hora": "22:15",
           "altura": 0.73,
           "tipo": "B"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "04:19",
+          "altura": 1.46,
+          "tipo": "P"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "10:58",
+          "altura": 0.57,
+          "tipo": "B"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "17:30",
+          "altura": 1.42,
+          "tipo": "P"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "23:41",
+          "altura": 0.77,
+          "tipo": "B"
         }
       ]
     },
@@ -391,30 +391,6 @@
       "id": "HANGA PIKO",
       "nombre": "Rapa Nui / Hanga Piko",
       "mareas": [
-        {
-          "fecha": "2026-12-28",
-          "hora": "04:49",
-          "altura": 0.2,
-          "tipo": "B"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "11:03",
-          "altura": 0.69,
-          "tipo": "P"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "16:48",
-          "altura": 0.31,
-          "tipo": "B"
-        },
-        {
-          "fecha": "2026-12-28",
-          "hora": "23:03",
-          "altura": 0.85,
-          "tipo": "P"
-        },
         {
           "fecha": "2026-12-29",
           "hora": "05:41",
@@ -454,6 +430,30 @@
         {
           "fecha": "2026-12-30",
           "hora": "18:58",
+          "altura": 0.32,
+          "tipo": "B"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "00:52",
+          "altura": 0.76,
+          "tipo": "P"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "07:10",
+          "altura": 0.19,
+          "tipo": "B"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "13:43",
+          "altura": 0.81,
+          "tipo": "P"
+        },
+        {
+          "fecha": "2026-12-31",
+          "hora": "19:59",
           "altura": 0.32,
           "tipo": "B"
         }
