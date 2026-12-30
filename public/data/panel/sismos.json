@@ -1,6 +1,76 @@
 {
-  "actualizado": "2026-12-30T16:35:46+00:00",
+  "actualizado": "2026-12-30T22:30:25+00:00",
   "eventos": [
+    {
+      "mag": 3.7,
+      "place": "59 km al NE de San Pedro de Atacama",
+      "time": "2026-12-30T19:08:22-03:00",
+      "ts": 1798668502.0,
+      "lat": -22.452,
+      "lon": -67.931,
+      "depth": 178,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.6,
+      "place": "53 km al E de Socaire",
+      "time": "2026-12-30T18:39:26-03:00",
+      "ts": 1798666766.0,
+      "lat": -23.723,
+      "lon": -67.395,
+      "depth": 263,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.4,
+      "place": "74 km al SE de Socaire",
+      "time": "2026-12-30T18:23:38-03:00",
+      "ts": 1798665818.0,
+      "lat": -23.939,
+      "lon": -67.27,
+      "depth": 249,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.3,
+      "place": "117 km al NO de Carrizal Bajo",
+      "time": "2026-12-30T17:33:06-03:00",
+      "ts": 1798662786.0,
+      "lat": -27.402,
+      "lon": -72.053,
+      "depth": 20,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.6,
+      "place": "45 km al S de Tocopilla",
+      "time": "2026-12-30T17:16:04-03:00",
+      "ts": 1798661764.0,
+      "lat": -22.473,
+      "lon": -70.342,
+      "depth": 43,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.4,
+      "place": "86 km al SE de Socaire",
+      "time": "2026-12-30T15:14:30-03:00",
+      "ts": 1798654470.0,
+      "lat": -24.005,
+      "lon": -67.173,
+      "depth": 224,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.9,
+      "place": "56 km al NE de San Pedro de Atacama",
+      "time": "2026-12-30T14:17:57-03:00",
+      "ts": 1798651077.0,
+      "lat": -22.52,
+      "lon": -67.864,
+      "depth": 197,
+      "source": "CSN"
+    },
     {
       "mag": 2.8,
       "place": "67 km al E de Mina Los Pelambres",
@@ -42,23 +112,23 @@
       "source": "CSN"
     },
     {
-      "mag": 3.6,
-      "place": "44 km al E de Socaire",
-      "time": "2026-12-30T11:12:45-03:00",
-      "ts": 1798639965.0,
-      "lat": -23.695,
-      "lon": -67.475,
-      "depth": 231,
+      "mag": 3.5,
+      "place": "63 km al SE de Socaire",
+      "time": "2026-12-30T11:12:46-03:00",
+      "ts": 1798639966.0,
+      "lat": -23.829,
+      "lon": -67.334,
+      "depth": 216,
       "source": "CSN"
     },
     {
-      "mag": 3.2,
-      "place": "86 km al SE de Socaire",
+      "mag": 3.1,
+      "place": "62 km al E de Socaire",
       "time": "2026-12-30T10:19:46-03:00",
       "ts": 1798636786.0,
-      "lat": -23.925,
-      "lon": -67.124,
-      "depth": 228,
+      "lat": -23.808,
+      "lon": -67.332,
+      "depth": 240,
       "source": "CSN"
     },
     {
@@ -73,12 +143,12 @@
     },
     {
       "mag": 3.7,
-      "place": "45 km al S de Mina Collahuasi",
-      "time": "2026-12-30T09:47:45-03:00",
-      "ts": 1798634865.0,
-      "lat": -21.21,
-      "lon": -68.802,
-      "depth": 126,
+      "place": "48 km al SO de Mina Collahuasi",
+      "time": "2026-12-30T09:47:46-03:00",
+      "ts": 1798634866.0,
+      "lat": -21.222,
+      "lon": -68.831,
+      "depth": 124,
       "source": "CSN"
     },
     {

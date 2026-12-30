@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-30T16:35:46+00:00",
+  "actualizado": "2026-12-30T22:30:25+00:00",
   "puntos": [
     {
       "nombre": "Descabezado Grande",
@@ -7,10 +7,10 @@
       "lon": -70.75,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 38.5,
-      "temp_media": 5.7,
+      "viento_max": 28.8,
+      "temp_media": 6.4,
       "snow_depth": 0.0,
-      "isoterma": 4320.0,
+      "isoterma": 4420.0,
       "peligro": "Bajo"
     },
     {
@@ -19,11 +19,11 @@
       "lon": -70.76,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 40.7,
-      "temp_media": 6.3,
+      "viento_max": 34.2,
+      "temp_media": 7.1,
       "snow_depth": 0.0,
-      "isoterma": 4320.0,
-      "peligro": "Moderado"
+      "isoterma": 4420.0,
+      "peligro": "Bajo"
     },
     {
       "nombre": "Nevados de Chillán",
@@ -31,11 +31,11 @@
       "lon": -71.38,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 46.8,
-      "temp_media": 6.7,
+      "viento_max": 29.9,
+      "temp_media": 7.6,
       "snow_depth": 0.0,
-      "isoterma": 4320.0,
-      "peligro": "Moderado"
+      "isoterma": 4370.0,
+      "peligro": "Bajo"
     },
     {
       "nombre": "Copahue",
@@ -43,10 +43,10 @@
       "lon": -71.17,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 59.8,
-      "temp_media": 2.8,
+      "viento_max": 51.8,
+      "temp_media": 3.8,
       "snow_depth": 0.0,
-      "isoterma": 4220.0,
+      "isoterma": 4250.0,
       "peligro": "Moderado"
     },
     {
@@ -55,11 +55,11 @@
       "lon": -70.57,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 52.9,
-      "temp_media": 2.5,
-      "snow_depth": 0.45,
-      "isoterma": 4290.0,
-      "peligro": "Moderado"
+      "viento_max": 36.0,
+      "temp_media": 3.1,
+      "snow_depth": 0.42,
+      "isoterma": 4430.0,
+      "peligro": "Bajo"
     }
   ],
   "montana": [
@@ -69,10 +69,10 @@
       "lon": -70.75,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 38.5,
-      "temp_media": 5.7,
+      "viento_max": 28.8,
+      "temp_media": 6.4,
       "snow_depth": 0.0,
-      "isoterma": 4320.0,
+      "isoterma": 4420.0,
       "peligro": "Bajo"
     },
     {
@@ -81,11 +81,11 @@
       "lon": -70.76,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 40.7,
-      "temp_media": 6.3,
+      "viento_max": 34.2,
+      "temp_media": 7.1,
       "snow_depth": 0.0,
-      "isoterma": 4320.0,
-      "peligro": "Moderado"
+      "isoterma": 4420.0,
+      "peligro": "Bajo"
     },
     {
       "nombre": "Nevados de Chillán",
@@ -93,11 +93,11 @@
       "lon": -71.38,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 46.8,
-      "temp_media": 6.7,
+      "viento_max": 29.9,
+      "temp_media": 7.6,
       "snow_depth": 0.0,
-      "isoterma": 4320.0,
-      "peligro": "Moderado"
+      "isoterma": 4370.0,
+      "peligro": "Bajo"
     },
     {
       "nombre": "Copahue",
@@ -105,10 +105,10 @@
       "lon": -71.17,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 59.8,
-      "temp_media": 2.8,
+      "viento_max": 51.8,
+      "temp_media": 3.8,
       "snow_depth": 0.0,
-      "isoterma": 4220.0,
+      "isoterma": 4250.0,
       "peligro": "Moderado"
     },
     {
@@ -117,11 +117,11 @@
       "lon": -70.57,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 52.9,
-      "temp_media": 2.5,
-      "snow_depth": 0.45,
-      "isoterma": 4290.0,
-      "peligro": "Moderado"
+      "viento_max": 36.0,
+      "temp_media": 3.1,
+      "snow_depth": 0.42,
+      "isoterma": 4430.0,
+      "peligro": "Bajo"
     }
   ]
 }
