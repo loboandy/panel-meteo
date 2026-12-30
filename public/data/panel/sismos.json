@@ -1,6 +1,106 @@
 {
-  "actualizado": "2026-12-30T01:39:27+00:00",
+  "actualizado": "2026-12-30T08:41:01+00:00",
   "eventos": [
+    {
+      "mag": 3.0,
+      "place": "44 km al E de Calama",
+      "time": "2026-12-30T05:10:32-03:00",
+      "ts": 1798618232.0,
+      "lat": -22.506,
+      "lon": -68.506,
+      "depth": 99,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.2,
+      "place": "47 km al N de Pica",
+      "time": "2026-12-30T04:42:41-03:00",
+      "ts": 1798616561.0,
+      "lat": -20.073,
+      "lon": -69.266,
+      "depth": 110,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.1,
+      "place": "72 km al E de Socaire",
+      "time": "2026-12-30T04:27:06-03:00",
+      "ts": 1798615626.0,
+      "lat": -23.478,
+      "lon": -67.195,
+      "depth": 238,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.3,
+      "place": "103 km al E de Ollagüe",
+      "time": "2026-12-30T04:20:28-03:00",
+      "ts": 1798615228.0,
+      "lat": -21.306,
+      "lon": -67.265,
+      "depth": 280,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.1,
+      "place": "73 km al SE de Socaire",
+      "time": "2026-12-30T04:10:55-03:00",
+      "ts": 1798614655.0,
+      "lat": -23.941,
+      "lon": -67.283,
+      "depth": 228,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.1,
+      "place": "53 km al O de Visviri",
+      "time": "2026-12-30T04:01:47-03:00",
+      "ts": 1798614107.0,
+      "lat": -17.488,
+      "lon": -69.97,
+      "depth": 152,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.8,
+      "place": "10 km al S de San Pedro de Atacama",
+      "time": "2026-12-30T03:35:02-03:00",
+      "ts": 1798612502.0,
+      "lat": -23.006,
+      "lon": -68.183,
+      "depth": 121,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.1,
+      "place": "37 km al N de Calama",
+      "time": "2026-12-30T02:10:13-03:00",
+      "ts": 1798607413.0,
+      "lat": -22.135,
+      "lon": -68.946,
+      "depth": 104,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "54 km al SO de Mina Collahuasi",
+      "time": "2026-12-30T01:50:36-03:00",
+      "ts": 1798606236.0,
+      "lat": -21.218,
+      "lon": -68.959,
+      "depth": 123,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "82 km al S de Ilo",
+      "time": "2026-12-30T01:45:10-03:00",
+      "ts": 1798605910.0,
+      "lat": -18.374,
+      "lon": -71.212,
+      "depth": 25,
+      "source": "CSN"
+    },
     {
       "mag": 3.5,
       "place": "64 km al O de Tocopilla",

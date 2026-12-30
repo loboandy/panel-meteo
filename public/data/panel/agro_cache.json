@@ -1,81 +1,67 @@
 {
-  "fecha": "2026-12-29",
+  "fecha": "2026-12-30",
   "por_comuna": {
     "talca": {
       "horas_frio_temporada": 822,
       "horas_bajo_cero_temporada": 30,
-      "gdd_temporada": 832.5,
-      "gdd_7d": 72.0,
+      "gdd_temporada": 845.0,
+      "gdd_7d": 74.2,
       "inicio_frio": "2026-05-01"
     },
     "cumpeo": {
       "horas_frio_temporada": 1161,
       "horas_bajo_cero_temporada": 74,
-      "gdd_temporada": 672.6,
-      "gdd_7d": 60.6,
+      "gdd_temporada": 682.6,
+      "gdd_7d": 61.4,
       "inicio_frio": "2026-05-01"
     },
     "rio-claro": {
       "horas_frio_temporada": 1122,
       "horas_bajo_cero_temporada": 70,
-      "gdd_temporada": 662.0,
-      "gdd_7d": 59.5,
+      "gdd_temporada": 672.1,
+      "gdd_7d": 60.5,
       "inicio_frio": "2026-05-01"
     },
     "molina": {
       "horas_frio_temporada": 1166,
       "horas_bajo_cero_temporada": 65,
-      "gdd_temporada": 756.6,
-      "gdd_7d": 66.5,
-      "inicio_frio": "2026-05-01"
-    },
-    "curico": {
-      "horas_frio_temporada": 1040,
-      "horas_bajo_cero_temporada": 58,
-      "gdd_temporada": 794.5,
-      "gdd_7d": 68.6,
+      "gdd_temporada": 767.7,
+      "gdd_7d": 67.6,
       "inicio_frio": "2026-05-01"
     },
     "constitucion": {
       "horas_frio_temporada": 409,
       "horas_bajo_cero_temporada": 0,
-      "gdd_temporada": 631.3,
-      "gdd_7d": 54.0,
+      "gdd_temporada": 641.0,
+      "gdd_7d": 57.1,
       "inicio_frio": "2026-05-01"
     },
     "chillan": {
       "horas_frio_temporada": 972,
       "horas_bajo_cero_temporada": 42,
-      "gdd_temporada": 710.7,
-      "gdd_7d": 60.2,
-      "inicio_frio": "2026-05-01"
-    },
-    "talcahuano": {
-      "horas_frio_temporada": 299,
-      "horas_bajo_cero_temporada": 0,
-      "gdd_temporada": 615.0,
-      "gdd_7d": 53.4,
+      "gdd_temporada": 720.8,
+      "gdd_7d": 62.6,
       "inicio_frio": "2026-05-01"
     },
     "hualpen": {
       "horas_frio_temporada": 394,
       "horas_bajo_cero_temporada": 0,
-      "gdd_temporada": 635.0,
-      "gdd_7d": 53.4,
+      "gdd_temporada": 642.9,
+      "gdd_7d": 53.2,
       "inicio_frio": "2026-05-01"
     },
     "concepcion": {
       "horas_frio_temporada": 515,
       "horas_bajo_cero_temporada": 0,
-      "gdd_temporada": 617.7,
-      "gdd_7d": 52.4,
+      "gdd_temporada": 625.3,
+      "gdd_7d": 52.5,
       "inicio_frio": "2026-05-01"
     },
     "rapa-nui": {
       "horas_frio_temporada": 0,
       "horas_bajo_cero_temporada": 0,
-      "gdd_temporada": 1161.0,
-      "gdd_7d": 73.8,
+      "gdd_temporada": 1172.0,
+      "gdd_7d": 74.3,
       "inicio_frio": "2026-05-01"
     }
   }
