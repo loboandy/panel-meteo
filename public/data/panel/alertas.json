@@ -1,11 +1,11 @@
 {
-  "actualizado": "2026-12-30T08:41:01+00:00",
+  "actualizado": "2026-12-30T16:35:46+00:00",
   "fuentes": {
     "meteochile": {
       "estado": "con_alerta",
       "alertas": [
+        "Aviso A715-8/2026 [Actualización]: Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío",
         "Aviso A725/2026: Viento Normal a Moderado en zonas de las regiones de Ñuble y Biobío",
-        "Aviso A715-7/2026 [Actualización]: Altas Temperaturas en zonas de las regiones de Coquimbo, Valparaíso, Metropolitana, O'Higgins, Maule y Biobío",
         "Alerta AA217-1/2026 [Actualización]: Evento de Altas Temperaturas Extremas en zonas desde la región de Coquimbo a la región de Ñuble"
       ],
       "info": "Avisos DMC para tus zonas"
@@ -33,7 +33,7 @@
     "emsc": {
       "estado": "sin_alerta",
       "alertas": [],
-      "info": "Últimos EMSC: M4.0 COQUIMBO, CHILE; M4.4 REGION METROPOLITANA, CHILE; M4.3 LOS LAGOS, CHILE"
+      "info": "Últimos EMSC: M6.0 JUJUY, ARGENTINA; M4.0 COQUIMBO, CHILE; M4.4 REGION METROPOLITANA, CHILE"
     },
     "sernageomin": {
       "estado": "sin_alerta",

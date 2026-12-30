@@ -63,6 +63,20 @@
       "gdd_temporada": 1172.0,
       "gdd_7d": 74.3,
       "inicio_frio": "2026-05-01"
+    },
+    "curico": {
+      "horas_frio_temporada": 1040,
+      "horas_bajo_cero_temporada": 58,
+      "gdd_temporada": 806.6,
+      "gdd_7d": 70.4,
+      "inicio_frio": "2026-05-01"
+    },
+    "talcahuano": {
+      "horas_frio_temporada": 299,
+      "horas_bajo_cero_temporada": 0,
+      "gdd_temporada": 622.6,
+      "gdd_7d": 52.9,
+      "inicio_frio": "2026-05-01"
     }
   }
 }

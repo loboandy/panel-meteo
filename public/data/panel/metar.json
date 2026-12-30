@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-30T08:41:01+00:00",
+  "actualizado": "2026-12-30T16:35:46+00:00",
   "estaciones": [
     {
       "icao": "SCTL",
@@ -23,13 +23,13 @@
       "lat": -34.97,
       "lon": -71.22,
       "ok": true,
-      "temp": 14,
-      "dewp": 9,
-      "wdir": 190,
-      "wspd": 8,
+      "temp": 23,
+      "dewp": 12,
+      "wdir": 210,
+      "wspd": 7,
       "altim": 1014,
-      "raw": "METAR SCIC 300800Z AUTO 19008KT 160V220 //// R/////// // ///////// 14/09 Q1014",
-      "reportTime": "2026-12-30T08:00:00.000Z"
+      "raw": "METAR SCIC 301600Z 21007KT 160V270 CAVOK 23/12 Q1014",
+      "reportTime": "2026-12-30T16:00:00.000Z"
     },
     {
       "icao": "SCIE",
@@ -38,13 +38,13 @@
       "lat": -36.77,
       "lon": -73.06,
       "ok": true,
-      "temp": 13,
-      "dewp": 9,
-      "wdir": 200,
-      "wspd": 9,
-      "altim": 1017,
-      "raw": "METAR SCIE 300800Z AUTO 20009KT CAVOK 13/09 Q1017",
-      "reportTime": "2026-12-30T08:00:00.000Z"
+      "temp": 21,
+      "dewp": 7,
+      "wdir": 230,
+      "wspd": 13,
+      "altim": 1016,
+      "raw": "METAR SCIE 301600Z 23013KT CAVOK 21/07 Q1016",
+      "reportTime": "2026-12-30T16:00:00.000Z"
     },
     {
       "icao": "SCCH",
@@ -53,13 +53,13 @@
       "lat": -36.58,
       "lon": -72.03,
       "ok": true,
-      "temp": 24,
-      "dewp": 9,
-      "wdir": 190,
-      "wspd": 11,
-      "altim": 1014,
-      "raw": "METAR SCCH 292300Z 19011KT CAVOK 24/09 Q1014",
-      "reportTime": "2026-12-29T23:00:00.000Z"
+      "temp": 23,
+      "dewp": 8,
+      "wdir": 200,
+      "wspd": 9,
+      "altim": 1015,
+      "raw": "METAR SCCH 301600Z 20009KT CAVOK 23/08 Q1015",
+      "reportTime": "2026-12-30T16:00:00.000Z"
     },
     {
       "icao": "SCIP",
@@ -68,13 +68,13 @@
       "lat": -27.16,
       "lon": -109.42,
       "ok": true,
-      "temp": 19,
-      "dewp": 15,
-      "wdir": 90,
-      "wspd": 5,
-      "altim": 1018,
-      "raw": "METAR SCIP 300800Z 09005KT 9999 FEW026 19/15 Q1018 NOSIG",
-      "reportTime": "2026-12-30T08:00:00.000Z"
+      "temp": 23,
+      "dewp": 19,
+      "wdir": 120,
+      "wspd": 13,
+      "altim": 1020,
+      "raw": "METAR SCIP 301600Z 12013KT 9999 BKN015 BKN030 23/19 Q1020 NOSIG",
+      "reportTime": "2026-12-30T16:00:00.000Z"
     }
   ]
 }
