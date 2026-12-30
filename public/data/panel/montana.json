@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-29T20:40:18+00:00",
+  "actualizado": "2026-12-30T01:39:27+00:00",
   "puntos": [
     {
       "nombre": "Descabezado Grande",
@@ -7,10 +7,10 @@
       "lon": -70.75,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 38.9,
-      "temp_media": 5.3,
+      "viento_max": 38.5,
+      "temp_media": 5.0,
       "snow_depth": 0.0,
-      "isoterma": 3820.0,
+      "isoterma": 3840.0,
       "peligro": "Bajo"
     },
     {
@@ -19,11 +19,11 @@
       "lon": -70.76,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 39.2,
-      "temp_media": 6.2,
+      "viento_max": 40.7,
+      "temp_media": 6.0,
       "snow_depth": 0.0,
-      "isoterma": 3860.0,
-      "peligro": "Bajo"
+      "isoterma": 3850.0,
+      "peligro": "Moderado"
     },
     {
       "nombre": "Nevados de Chillán",
@@ -31,10 +31,10 @@
       "lon": -71.38,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 45.4,
-      "temp_media": 7.9,
+      "viento_max": 46.8,
+      "temp_media": 7.7,
       "snow_depth": 0.0,
-      "isoterma": 3860.0,
+      "isoterma": 3910.0,
       "peligro": "Moderado"
     },
     {
@@ -43,10 +43,10 @@
       "lon": -71.17,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 59.4,
-      "temp_media": 4.7,
+      "viento_max": 59.8,
+      "temp_media": 4.3,
       "snow_depth": 0.0,
-      "isoterma": 3890.0,
+      "isoterma": 3940.0,
       "peligro": "Moderado"
     },
     {
@@ -55,10 +55,10 @@
       "lon": -70.57,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 51.8,
-      "temp_media": 2.9,
+      "viento_max": 52.9,
+      "temp_media": 2.6,
       "snow_depth": 0.47,
-      "isoterma": 3810.0,
+      "isoterma": 3900.0,
       "peligro": "Moderado"
     }
   ],
@@ -69,10 +69,10 @@
       "lon": -70.75,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 38.9,
-      "temp_media": 5.3,
+      "viento_max": 38.5,
+      "temp_media": 5.0,
       "snow_depth": 0.0,
-      "isoterma": 3820.0,
+      "isoterma": 3840.0,
       "peligro": "Bajo"
     },
     {
@@ -81,11 +81,11 @@
       "lon": -70.76,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 39.2,
-      "temp_media": 6.2,
+      "viento_max": 40.7,
+      "temp_media": 6.0,
       "snow_depth": 0.0,
-      "isoterma": 3860.0,
-      "peligro": "Bajo"
+      "isoterma": 3850.0,
+      "peligro": "Moderado"
     },
     {
       "nombre": "Nevados de Chillán",
@@ -93,10 +93,10 @@
       "lon": -71.38,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 45.4,
-      "temp_media": 7.9,
+      "viento_max": 46.8,
+      "temp_media": 7.7,
       "snow_depth": 0.0,
-      "isoterma": 3860.0,
+      "isoterma": 3910.0,
       "peligro": "Moderado"
     },
     {
@@ -105,10 +105,10 @@
       "lon": -71.17,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 59.4,
-      "temp_media": 4.7,
+      "viento_max": 59.8,
+      "temp_media": 4.3,
       "snow_depth": 0.0,
-      "isoterma": 3890.0,
+      "isoterma": 3940.0,
       "peligro": "Moderado"
     },
     {
@@ -117,10 +117,10 @@
       "lon": -70.57,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 51.8,
-      "temp_media": 2.9,
+      "viento_max": 52.9,
+      "temp_media": 2.6,
       "snow_depth": 0.47,
-      "isoterma": 3810.0,
+      "isoterma": 3900.0,
       "peligro": "Moderado"
     }
   ]
