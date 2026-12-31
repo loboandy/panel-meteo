@@ -1,6 +1,86 @@
 {
-  "actualizado": "2026-12-31T03:06:36+00:00",
+  "actualizado": "2026-12-31T10:56:21+00:00",
   "eventos": [
+    {
+      "mag": 2.8,
+      "place": "74 km al SO de Ollagüe",
+      "time": "2026-12-31T07:27:03-03:00",
+      "ts": 1798712823.0,
+      "lat": -21.755,
+      "lon": -68.688,
+      "depth": 129,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.1,
+      "place": "75 km al E de Socaire",
+      "time": "2026-12-31T06:51:47-03:00",
+      "ts": 1798710707.0,
+      "lat": -23.839,
+      "lon": -67.203,
+      "depth": 232,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "76 km al NE de Calama",
+      "time": "2026-12-31T06:13:59-03:00",
+      "ts": 1798708439.0,
+      "lat": -21.871,
+      "lon": -68.571,
+      "depth": 130,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.6,
+      "place": "59 km al NO de Quillagua",
+      "time": "2026-12-31T03:45:51-03:00",
+      "ts": 1798699551.0,
+      "lat": -21.367,
+      "lon": -70.007,
+      "depth": 40,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "10 km al NO de Punitaqui",
+      "time": "2026-12-31T03:30:25-03:00",
+      "ts": 1798698625.0,
+      "lat": -30.777,
+      "lon": -71.347,
+      "depth": 51,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "63 km al NE de Pozo Almonte",
+      "time": "2026-12-31T03:02:28-03:00",
+      "ts": 1798696948.0,
+      "lat": -19.906,
+      "lon": -69.314,
+      "depth": 89,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.2,
+      "place": "40 km al O de Paposo",
+      "time": "2026-12-31T01:44:13-03:00",
+      "ts": 1798692253.0,
+      "lat": -25.137,
+      "lon": -70.842,
+      "depth": 15,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.1,
+      "place": "40 km al E de Ollagüe",
+      "time": "2026-12-31T01:33:58-03:00",
+      "ts": 1798691638.0,
+      "lat": -21.147,
+      "lon": -67.877,
+      "depth": 215,
+      "source": "CSN"
+    },
     {
       "mag": 3.6,
       "place": "79 km al NE de San Pedro de Atacama",

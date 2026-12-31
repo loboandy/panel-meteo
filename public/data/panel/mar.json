@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T03:06:36+00:00",
+  "actualizado": "2026-12-31T10:56:21+00:00",
   "focos": [
     {
       "id": "maule",
@@ -11,7 +11,7 @@
       "openmeteo": {
         "latitude": -35.333332,
         "longitude": -72.5,
-        "generationtime_ms": 0.29158592224121094,
+        "generationtime_ms": 0.4392862319946289,
         "utc_offset_seconds": -10800,
         "timezone": "America/Santiago",
         "timezone_abbreviation": "GMT-3",
@@ -32,19 +32,19 @@
           "sea_level_height_msl": "m"
         },
         "current": {
-          "time": "2026-12-31T00:00",
+          "time": "2026-12-31T07:45",
           "interval": 900,
-          "wave_height": 1.88,
+          "wave_height": 1.72,
           "wave_direction": 232,
-          "wave_period": 9.7,
-          "swell_wave_height": 1.84,
-          "swell_wave_direction": 231,
-          "swell_wave_period": 8.0,
-          "wind_wave_height": 0.16,
-          "sea_surface_temperature": 15.2,
-          "ocean_current_velocity": 0.7,
-          "ocean_current_direction": 284,
-          "sea_level_height_msl": -0.19
+          "wave_period": 10.2,
+          "swell_wave_height": 1.68,
+          "swell_wave_direction": 229,
+          "swell_wave_period": 8.25,
+          "wind_wave_height": 0.0,
+          "sea_surface_temperature": 15.0,
+          "ocean_current_velocity": 0.6,
+          "ocean_current_direction": 198,
+          "sea_level_height_msl": 0.19
         },
         "hourly_units": {
           "time": "iso8601",
@@ -953,8 +953,21 @@
       },
       "openmeteo_ok": true,
       "ww3": {
-        "ok": false,
-        "error": "NOAA WW3 no respondió (Timeout de conexión)"
+        "ok": true,
+        "h_sig": 2.31,
+        "periodo_pico": 12.499999,
+        "direccion_pico": 228,
+        "swell_h": 2.19,
+        "swell_periodo": 12.42,
+        "swell_direccion": 228,
+        "wind_h": null,
+        "wind_periodo": null,
+        "wind_direccion": null,
+        "tiempo": "2026-12-31T11:00:00Z",
+        "punto": {
+          "lat": -35.0,
+          "lon": -72.5
+        }
       }
     },
     {
@@ -967,7 +980,7 @@
       "openmeteo": {
         "latitude": -36.75,
         "longitude": -73.166664,
-        "generationtime_ms": 0.33926963806152344,
+        "generationtime_ms": 0.4049539566040039,
         "utc_offset_seconds": -10800,
         "timezone": "America/Santiago",
         "timezone_abbreviation": "GMT-3",
@@ -988,19 +1001,19 @@
           "sea_level_height_msl": "m"
         },
         "current": {
-          "time": "2026-12-31T00:00",
+          "time": "2026-12-31T07:45",
           "interval": 900,
-          "wave_height": 1.7,
-          "wave_direction": 235,
-          "wave_period": 8.8,
-          "swell_wave_height": 1.44,
-          "swell_wave_direction": 235,
-          "swell_wave_period": 7.35,
-          "wind_wave_height": 0.22,
+          "wave_height": 1.58,
+          "wave_direction": 237,
+          "wave_period": 9.5,
+          "swell_wave_height": 1.38,
+          "swell_wave_direction": 233,
+          "swell_wave_period": 8.55,
+          "wind_wave_height": 0.08,
           "sea_surface_temperature": 15.9,
-          "ocean_current_velocity": 0.8,
-          "ocean_current_direction": 225,
-          "sea_level_height_msl": -0.27
+          "ocean_current_velocity": 0.9,
+          "ocean_current_direction": 191,
+          "sea_level_height_msl": 0.19
         },
         "hourly_units": {
           "time": "iso8601",
@@ -1909,8 +1922,21 @@
       },
       "openmeteo_ok": true,
       "ww3": {
-        "ok": false,
-        "error": "NOAA WW3 no respondió (Timeout de conexión)"
+        "ok": true,
+        "h_sig": 3.22,
+        "periodo_pico": 12.499999,
+        "direccion_pico": 220,
+        "swell_h": 3.1399999,
+        "swell_periodo": 12.389999,
+        "swell_direccion": 220,
+        "wind_h": null,
+        "wind_periodo": null,
+        "wind_direccion": null,
+        "tiempo": "2026-12-31T11:00:00Z",
+        "punto": {
+          "lat": -36.5,
+          "lon": -73.5
+        }
       }
     },
     {
@@ -1923,7 +1949,7 @@
       "openmeteo": {
         "latitude": -27.166664,
         "longitude": -109.416664,
-        "generationtime_ms": 0.2924203872680664,
+        "generationtime_ms": 0.2595186233520508,
         "utc_offset_seconds": -10800,
         "timezone": "America/Santiago",
         "timezone_abbreviation": "GMT-3",
@@ -1944,19 +1970,19 @@
           "sea_level_height_msl": "m"
         },
         "current": {
-          "time": "2026-12-31T00:00",
+          "time": "2026-12-31T07:45",
           "interval": 900,
           "wave_height": 1.7,
-          "wave_direction": 218,
-          "wave_period": 11.65,
-          "swell_wave_height": 1.16,
-          "swell_wave_direction": 205,
-          "swell_wave_period": 10.05,
-          "wind_wave_height": 0.3,
+          "wave_direction": 236,
+          "wave_period": 11.45,
+          "swell_wave_height": 1.1,
+          "swell_wave_direction": 208,
+          "swell_wave_period": 11.2,
+          "wind_wave_height": 0.34,
           "sea_surface_temperature": 23.0,
-          "ocean_current_velocity": 0.7,
-          "ocean_current_direction": 180,
-          "sea_level_height_msl": 0.31
+          "ocean_current_velocity": 0.4,
+          "ocean_current_direction": 207,
+          "sea_level_height_msl": 0.29
         },
         "hourly_units": {
           "time": "iso8601",
@@ -2865,8 +2891,21 @@
       },
       "openmeteo_ok": true,
       "ww3": {
-        "ok": false,
-        "error": "NOAA WW3 no respondió (Timeout de conexión)"
+        "ok": true,
+        "h_sig": 2.1499999,
+        "periodo_pico": 16.393442,
+        "direccion_pico": 318,
+        "swell_h": 1.3199999,
+        "swell_periodo": 16.43,
+        "swell_direccion": 320,
+        "wind_h": 1.02,
+        "wind_periodo": 7.2599998,
+        "wind_direccion": 75,
+        "tiempo": "2026-12-31T11:00:00Z",
+        "punto": {
+          "lat": -27.0,
+          "lon": -109.5
+        }
       }
     }
   ]

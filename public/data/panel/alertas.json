@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T03:06:36+00:00",
+  "actualizado": "2026-12-31T10:56:21+00:00",
   "fuentes": {
     "meteochile": {
       "estado": "con_alerta",
@@ -33,7 +33,7 @@
     "emsc": {
       "estado": "sin_alerta",
       "alertas": [],
-      "info": "Últimos EMSC: M4.3 OFFSHORE VALPARAISO, CHILE; M6.0 JUJUY, ARGENTINA; M4.0 COQUIMBO, CHILE"
+      "info": "Últimos EMSC: M4.1 OFFSHORE VALPARAISO, CHILE; M6.0 JUJUY, ARGENTINA; M4.2 ANTOFAGASTA, CHILE"
     },
     "sernageomin": {
       "estado": "sin_alerta",
