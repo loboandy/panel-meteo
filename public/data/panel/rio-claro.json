@@ -6055,7 +6055,7 @@
     "balance_hidrico_7d_mm": -43.3,
     "dato_incompleto": false,
     "uv_maximo_hoy": 9.35,
-    "uv_actual": 0.65,
+    "uv_actual": 9.25,
     "uv_hora_max": "14:00",
     "riesgo_incendio_simple": false
   },
@@ -6069,21 +6069,21 @@
   },
   "gfs": {
     "modelo": "gfs_seamless",
-    "temperatura": 14.6,
-    "humedad": 48,
-    "viento_kmh": 6.2,
-    "viento_dir": 249
+    "temperatura": 36.8,
+    "humedad": 8,
+    "viento_kmh": 13.8,
+    "viento_dir": 264
   },
   "met_no": {
-    "temperatura": 13.1,
-    "viento_ms": 2.3,
-    "humedad": 84.6,
-    "hora_modelo": "2026-12-31T11:00:00Z"
+    "temperatura": 30.4,
+    "viento_ms": 2.6,
+    "humedad": 36.1,
+    "hora_modelo": "2026-12-31T18:00:00Z"
   },
   "calidad_aire": {
     "latitude": -35.3,
     "longitude": -71.299995,
-    "generationtime_ms": 0.3224611282348633,
+    "generationtime_ms": 0.18906593322753906,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -6104,29 +6104,29 @@
       "european_aqi": "EAQI"
     },
     "current": {
-      "time": "2026-12-31T08:00",
+      "time": "2026-12-31T15:00",
       "interval": 3600,
-      "pm10": 6.8,
-      "pm2_5": 6.7,
-      "carbon_monoxide": 103.0,
-      "nitrogen_dioxide": 5.0,
-      "sulphur_dioxide": 0.2,
-      "ozone": 37.0,
-      "aerosol_optical_depth": 0.04,
+      "pm10": 3.5,
+      "pm2_5": 3.2,
+      "carbon_monoxide": 97.0,
+      "nitrogen_dioxide": 0.8,
+      "sulphur_dioxide": 0.9,
+      "ozone": 101.0,
+      "aerosol_optical_depth": 0.03,
       "dust": 0.0,
-      "uv_index": 0.7,
-      "us_aqi": 26,
-      "european_aqi": 23
+      "uv_index": 11.55,
+      "us_aqi": 31,
+      "european_aqi": 41
     }
   },
   "agro": {
-    "temp_actual": 18.3,
-    "hr_actual": 74,
-    "vpd_kpa": 0.55,
-    "suelo_temp_0cm": 14.5,
-    "suelo_temp_6cm": 19.5,
-    "suelo_humedad_3_9cm": 0.229,
-    "suelo_humedad_9_27cm": 0.366,
+    "temp_actual": 31.6,
+    "hr_actual": 29,
+    "vpd_kpa": 3.3,
+    "suelo_temp_0cm": 34.0,
+    "suelo_temp_6cm": 27.8,
+    "suelo_humedad_3_9cm": 0.232,
+    "suelo_humedad_9_27cm": 0.372,
     "horas_frio_7d": 0,
     "horas_bajo_cero_7d": 0,
     "horas_frio_temporada": 1122,
@@ -6136,6 +6136,7 @@
     "inicio_frio": "2026-05-01"
   },
   "avisos": [
-    "agro: se usó último dato válido"
+    "openmeteo: se usó último dato válido",
+    "ecmwf: se usó último dato válido"
   ]
 }

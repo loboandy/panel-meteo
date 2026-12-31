@@ -1,6 +1,66 @@
 {
-  "actualizado": "2026-12-31T10:56:21+00:00",
+  "actualizado": "2026-12-31T18:30:51+00:00",
   "eventos": [
+    {
+      "mag": 3.5,
+      "place": "70 km al SE de Socaire",
+      "time": "2026-12-31T13:22:25-03:00",
+      "ts": 1798734145.0,
+      "lat": -24.065,
+      "lon": -67.445,
+      "depth": 218,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.4,
+      "place": "28 km al SE de Mina Collahuasi",
+      "time": "2026-12-31T13:20:42-03:00",
+      "ts": 1798734042.0,
+      "lat": -20.933,
+      "lon": -68.408,
+      "depth": 149,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.6,
+      "place": "16 km al SE de La Serena",
+      "time": "2026-12-31T11:56:08-03:00",
+      "ts": 1798728968.0,
+      "lat": -30.022,
+      "lon": -71.162,
+      "depth": 80,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.9,
+      "place": "12 km al S de San José de Maipo",
+      "time": "2026-12-31T11:47:07-03:00",
+      "ts": 1798728427.0,
+      "lat": -33.749,
+      "lon": -70.382,
+      "depth": 125,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "32 km al E de Pica",
+      "time": "2026-12-31T10:14:35-03:00",
+      "ts": 1798722875.0,
+      "lat": -20.604,
+      "lon": -69.05,
+      "depth": 101,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "69 km al SO de Socaire",
+      "time": "2026-12-31T08:16:29-03:00",
+      "ts": 1798715789.0,
+      "lat": -24.133,
+      "lon": -68.217,
+      "depth": 129,
+      "source": "CSN"
+    },
     {
       "mag": 2.8,
       "place": "74 km al SO de Ollagüe",

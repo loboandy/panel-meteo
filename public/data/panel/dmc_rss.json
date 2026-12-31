@@ -1,11 +1,11 @@
 {
-  "actualizado": "2026-12-31T10:56:21+00:00",
+  "actualizado": "2026-12-31T18:30:51+00:00",
   "avisos": [
     {
-      "titulo": "Aviso A726-1/2026 [Actualización]: Altas Temperaturas en zonas desde la región de La Araucanía a la región de Aysén",
-      "descripcion": "Altas Temperaturas en zonas desde la región de La Araucanía a la región de Aysén Este evento también afectará la comuna de Valdivia desde la madrugada del sábado 02 de enero del 2027 hasta la noche del domingo 03 de enero del 2027. Afecta a: La Araucanía (Valle), Los Ríos (Litoral, Valle), Los Lagos",
-      "fecha": "Wed, 30 Dec 2026 16:34:20 -0300",
-      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A726-1_2026_cap.xml"
+      "titulo": "Aviso A726-2/2026 [Actualización]: Altas Temperaturas en zonas desde la región de La Araucanía a la región de Aysén",
+      "descripcion": "Altas Temperaturas en zonas desde la región de La Araucanía a la región de Aysén Este evento también afectará la comuna de Valdivia desde la madrugada del sábado 02 de enero del 2027 hasta la noche del lunes 04 de enero del 2027. Afecta a: La Araucanía (Valle), Los Ríos (Litoral, Valle), Los Lagos (",
+      "fecha": "Thu, 31 Dec 2026 13:19:38 -0300",
+      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A726-2_2026_cap.xml"
     },
     {
       "titulo": "Aviso A728/2026: Probables Tormentas Eléctricas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
@@ -32,22 +32,10 @@
       "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_AA218_2026_cap.xml"
     },
     {
-      "titulo": "Aviso A725/2026: Viento Normal a Moderado en zonas de las regiones de Ñuble y Biobío",
-      "descripcion": "Viento Normal a Moderado en zonas de las regiones de Ñuble y Biobío desde la madrugada del miércoles 30 de diciembre del 2026 hasta la noche del miércoles 30 de diciembre del 2026. Afecta a: Ñuble (Litoral, Cordillera Costa), Biobío (Litoral, Cordillera Costa, Valle)",
-      "fecha": "Tue, 29 Dec 2026 12:17:43 -0300",
-      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A725_2026_cap.xml"
-    },
-    {
       "titulo": "Alerta AA217-1/2026 [Actualización]: Evento de Altas Temperaturas Extremas en zonas desde la región de Coquimbo a la región de Ñuble",
       "descripcion": "Evento de Altas Temperaturas Extremas en zonas desde la región de Coquimbo a la región de Ñuble desde la mañana del miércoles 30 de diciembre del 2026 hasta la tarde del viernes 01 de enero del 2027. Afecta a: Coquimbo (Cordillera Costa), Valparaíso (Litoral, Cordillera Costa, Precordillera y valles",
       "fecha": "Tue, 29 Dec 2026 12:06:02 -0300",
       "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_AA217-1_2026_cap.xml"
-    },
-    {
-      "titulo": "Aviso A724/2026: Viento Normal a Moderado en pampa patagonica sur de la región de Magallanes",
-      "descripcion": "Viento Normal a Moderado en pampa patagonica sur de la región de Magallanes desde la tarde del miércoles 30 de diciembre del 2026 hasta la madrugada del jueves 31 de diciembre del 2026. Afecta a: Magallanes (Pampa Patagonica Sur)",
-      "fecha": "Mon, 28 Dec 2026 15:23:48 -0300",
-      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A724_2026_cap.xml"
     },
     {
       "titulo": "Aviso A719-1/2026 [Actualización]: Altas Temperaturas en Litoral sector Mejillones, Región de Antofagasta",
@@ -58,10 +46,10 @@
   ],
   "dmc_rss": [
     {
-      "titulo": "Aviso A726-1/2026 [Actualización]: Altas Temperaturas en zonas desde la región de La Araucanía a la región de Aysén",
-      "descripcion": "Altas Temperaturas en zonas desde la región de La Araucanía a la región de Aysén Este evento también afectará la comuna de Valdivia desde la madrugada del sábado 02 de enero del 2027 hasta la noche del domingo 03 de enero del 2027. Afecta a: La Araucanía (Valle), Los Ríos (Litoral, Valle), Los Lagos",
-      "fecha": "Wed, 30 Dec 2026 16:34:20 -0300",
-      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A726-1_2026_cap.xml"
+      "titulo": "Aviso A726-2/2026 [Actualización]: Altas Temperaturas en zonas desde la región de La Araucanía a la región de Aysén",
+      "descripcion": "Altas Temperaturas en zonas desde la región de La Araucanía a la región de Aysén Este evento también afectará la comuna de Valdivia desde la madrugada del sábado 02 de enero del 2027 hasta la noche del lunes 04 de enero del 2027. Afecta a: La Araucanía (Valle), Los Ríos (Litoral, Valle), Los Lagos (",
+      "fecha": "Thu, 31 Dec 2026 13:19:38 -0300",
+      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A726-2_2026_cap.xml"
     },
     {
       "titulo": "Aviso A728/2026: Probables Tormentas Eléctricas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
@@ -88,22 +76,10 @@
       "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_AA218_2026_cap.xml"
     },
     {
-      "titulo": "Aviso A725/2026: Viento Normal a Moderado en zonas de las regiones de Ñuble y Biobío",
-      "descripcion": "Viento Normal a Moderado en zonas de las regiones de Ñuble y Biobío desde la madrugada del miércoles 30 de diciembre del 2026 hasta la noche del miércoles 30 de diciembre del 2026. Afecta a: Ñuble (Litoral, Cordillera Costa), Biobío (Litoral, Cordillera Costa, Valle)",
-      "fecha": "Tue, 29 Dec 2026 12:17:43 -0300",
-      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A725_2026_cap.xml"
-    },
-    {
       "titulo": "Alerta AA217-1/2026 [Actualización]: Evento de Altas Temperaturas Extremas en zonas desde la región de Coquimbo a la región de Ñuble",
       "descripcion": "Evento de Altas Temperaturas Extremas en zonas desde la región de Coquimbo a la región de Ñuble desde la mañana del miércoles 30 de diciembre del 2026 hasta la tarde del viernes 01 de enero del 2027. Afecta a: Coquimbo (Cordillera Costa), Valparaíso (Litoral, Cordillera Costa, Precordillera y valles",
       "fecha": "Tue, 29 Dec 2026 12:06:02 -0300",
       "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_AA217-1_2026_cap.xml"
-    },
-    {
-      "titulo": "Aviso A724/2026: Viento Normal a Moderado en pampa patagonica sur de la región de Magallanes",
-      "descripcion": "Viento Normal a Moderado en pampa patagonica sur de la región de Magallanes desde la tarde del miércoles 30 de diciembre del 2026 hasta la madrugada del jueves 31 de diciembre del 2026. Afecta a: Magallanes (Pampa Patagonica Sur)",
-      "fecha": "Mon, 28 Dec 2026 15:23:48 -0300",
-      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A724_2026_cap.xml"
     },
     {
       "titulo": "Aviso A719-1/2026 [Actualización]: Altas Temperaturas en Litoral sector Mejillones, Región de Antofagasta",
