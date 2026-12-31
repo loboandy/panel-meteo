@@ -1,6 +1,96 @@
 {
-  "actualizado": "2026-12-30T22:30:25+00:00",
+  "actualizado": "2026-12-31T03:06:36+00:00",
   "eventos": [
+    {
+      "mag": 3.6,
+      "place": "79 km al NE de San Pedro de Atacama",
+      "time": "2026-12-30T23:01:28-03:00",
+      "ts": 1798682488.0,
+      "lat": -22.306,
+      "lon": -67.821,
+      "depth": 180,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.0,
+      "place": "10 km al E de Parque Fray Jorge",
+      "time": "2026-12-30T21:44:34-03:00",
+      "ts": 1798677874.0,
+      "lat": -30.664,
+      "lon": -71.579,
+      "depth": 45,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "28 km al S de San Fernando",
+      "time": "2026-12-30T21:22:52-03:00",
+      "ts": 1798676572.0,
+      "lat": -34.829,
+      "lon": -70.931,
+      "depth": 106,
+      "source": "CSN"
+    },
+    {
+      "mag": 4.3,
+      "place": "24 km al O de La Ligua",
+      "time": "2026-12-30T21:15:36-03:00",
+      "ts": 1798676136.0,
+      "lat": -32.374,
+      "lon": -71.476,
+      "depth": 44,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.0,
+      "place": "25 km al N de Alto del Carmen",
+      "time": "2026-12-30T20:56:06-03:00",
+      "ts": 1798674966.0,
+      "lat": -28.534,
+      "lon": -70.493,
+      "depth": 28,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.0,
+      "place": "103 km al O de Huasco",
+      "time": "2026-12-30T20:27:25-03:00",
+      "ts": 1798673245.0,
+      "lat": -28.253,
+      "lon": -72.249,
+      "depth": 20,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "73 km al SO de Ollagüe",
+      "time": "2026-12-30T20:15:51-03:00",
+      "ts": 1798672551.0,
+      "lat": -21.751,
+      "lon": -68.672,
+      "depth": 129,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.5,
+      "place": "105 km al E de Copiapó",
+      "time": "2026-12-30T20:09:15-03:00",
+      "ts": 1798672155.0,
+      "lat": -27.499,
+      "lon": -69.282,
+      "depth": 106,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.2,
+      "place": "22 km al O de Pichidangui",
+      "time": "2026-12-30T19:43:36-03:00",
+      "ts": 1798670616.0,
+      "lat": -32.142,
+      "lon": -71.766,
+      "depth": 25,
+      "source": "CSN"
+    },
     {
       "mag": 3.7,
       "place": "59 km al NE de San Pedro de Atacama",
@@ -372,364 +462,46 @@
       "source": "CSN"
     },
     {
-      "mag": 3.0,
-      "place": "79 km al SE de Socaire",
-      "time": "2026-12-29T18:35:41-03:00",
-      "ts": 1798580141.0,
-      "lat": -24.056,
-      "lon": -67.31,
-      "depth": 228,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.9,
-      "place": "35 km al O de Ollagüe",
-      "time": "2026-12-29T18:04:03-03:00",
-      "ts": 1798578243.0,
-      "lat": -21.28,
-      "lon": -68.586,
-      "depth": 119,
-      "source": "CSN"
-    },
-    {
-      "mag": 3.1,
-      "place": "63 km al NO de Patache",
-      "time": "2026-12-29T16:36:37-03:00",
-      "ts": 1798572997.0,
-      "lat": -20.504,
-      "lon": -70.709,
-      "depth": 15,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.6,
-      "place": "63 km al NO de Patache",
-      "time": "2026-12-29T15:43:07-03:00",
-      "ts": 1798569787.0,
-      "lat": -20.528,
-      "lon": -70.731,
-      "depth": 16,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.7,
-      "place": "89 km al SE de Socaire",
-      "time": "2026-12-29T15:19:13-03:00",
-      "ts": 1798568353.0,
-      "lat": -24.067,
-      "lon": -67.193,
-      "depth": 200,
-      "source": "CSN"
-    },
-    {
-      "mag": 3.6,
-      "place": "57 km al NO de Quillagua",
-      "time": "2026-12-29T15:06:09-03:00",
-      "ts": 1798567569.0,
-      "lat": -21.366,
-      "lon": -69.984,
-      "depth": 47,
-      "source": "CSN"
-    },
-    {
-      "mag": 3.2,
-      "place": "60 km al SE de Socaire",
-      "time": "2026-12-29T15:02:48-03:00",
-      "ts": 1798567368.0,
-      "lat": -24.075,
-      "lon": -67.637,
-      "depth": 165,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.5,
-      "place": "26 km al N de Putre",
-      "time": "2026-12-29T14:51:11-03:00",
-      "ts": 1798566671.0,
-      "lat": -17.964,
-      "lon": -69.516,
-      "depth": 151,
-      "source": "CSN"
-    },
-    {
-      "mag": 3.3,
-      "place": "50 km al NO de Toltén",
-      "time": "2026-12-29T13:45:10-03:00",
-      "ts": 1798562710.0,
-      "lat": -38.96,
-      "lon": -73.67,
-      "depth": 19,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.5,
-      "place": "36 km al S de Calama",
-      "time": "2026-12-29T12:42:17-03:00",
-      "ts": 1798558937.0,
-      "lat": -22.787,
-      "lon": -68.868,
-      "depth": 76,
-      "source": "CSN"
-    },
-    {
-      "mag": 3.9,
-      "place": "78 km al SO de Ollagüe",
-      "time": "2026-12-29T12:09:37-03:00",
-      "ts": 1798556977.0,
-      "lat": -21.785,
-      "lon": -68.704,
-      "depth": 128,
-      "source": "CSN"
-    },
-    {
-      "mag": 3.0,
-      "place": "78 km al NE de Socaire",
-      "time": "2026-12-29T09:42:26-03:00",
-      "ts": 1798548146.0,
-      "lat": -23.235,
-      "lon": -67.232,
-      "depth": 250,
-      "source": "CSN"
-    },
-    {
-      "mag": 3.3,
-      "place": "62 km al SO de Ollagüe",
-      "time": "2026-12-29T09:08:35-03:00",
-      "ts": 1798546115.0,
-      "lat": -21.68,
-      "lon": -68.594,
-      "depth": 133,
-      "source": "CSN"
-    },
-    {
-      "mag": 3.0,
-      "place": "29 km al E de Ollagüe",
-      "time": "2026-12-29T09:04:58-03:00",
-      "ts": 1798545898.0,
-      "lat": -21.145,
-      "lon": -67.989,
-      "depth": 172,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.5,
-      "place": "40 km al NE de Calama",
-      "time": "2026-12-29T08:54:12-03:00",
-      "ts": 1798545252.0,
-      "lat": -22.201,
-      "lon": -68.675,
-      "depth": 116,
-      "source": "CSN"
-    },
-    {
-      "mag": 3.0,
-      "place": "68 km al SE de Socaire",
-      "time": "2026-12-29T07:47:13-03:00",
-      "ts": 1798541233.0,
-      "lat": -23.986,
-      "lon": -67.385,
-      "depth": 208,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.5,
-      "place": "71 km al SO de Ollagüe",
-      "time": "2026-12-29T06:44:24-03:00",
-      "ts": 1798537464.0,
-      "lat": -21.745,
-      "lon": -68.649,
-      "depth": 126,
-      "source": "CSN"
-    },
-    {
-      "mag": 3.5,
-      "place": "19 km al NE de Pica",
-      "time": "2026-12-29T05:49:50-03:00",
-      "ts": 1798534190.0,
-      "lat": -20.393,
-      "lon": -69.181,
-      "depth": 89,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.5,
-      "place": "46 km al SO de Mina Collahuasi",
-      "time": "2026-12-29T05:27:34-03:00",
-      "ts": 1798532854.0,
-      "lat": -21.17,
-      "lon": -68.906,
-      "depth": 110,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.9,
-      "place": "16 km al SE de La Higuera",
-      "time": "2026-12-29T05:06:35-03:00",
-      "ts": 1798531595.0,
-      "lat": -29.623,
-      "lon": -71.093,
-      "depth": 48,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.7,
-      "place": "57 km al SE de Socaire",
-      "time": "2026-12-29T05:04:56-03:00",
-      "ts": 1798531496.0,
-      "lat": -24.008,
-      "lon": -67.56,
-      "depth": 221,
-      "source": "CSN"
+      "mag": 4.2,
+      "place": "68 km NNE of Calama, Chile",
+      "time": "2026-12-29T15:09:39.049000+00:00",
+      "ts": 1798556979.049,
+      "lat": -21.857,
+      "lon": -68.772,
+      "depth": 123.222,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u97s"
     },
     {
       "mag": 4.0,
-      "place": "3 km al N de Parque Fray Jorge",
-      "time": "2026-12-29T04:49:02-03:00",
-      "ts": 1798530542.0,
-      "lat": -30.635,
-      "lon": -71.686,
-      "depth": 31,
-      "source": "CSN"
+      "place": "COQUIMBO, CHILE",
+      "time": "2026-12-29T07:49:02.8Z",
+      "ts": 1798530542.8,
+      "lat": -30.61,
+      "lon": -71.6787,
+      "depth": 10.0,
+      "source": "EMSC"
+    },
+    {
+      "mag": 4.4,
+      "place": "12 km ESE of Puente Alto, Chile",
+      "time": "2026-12-29T07:33:25.127000+00:00",
+      "ts": 1798529605.127,
+      "lat": -33.6588,
+      "lon": -70.4546,
+      "depth": 104.349,
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u95x"
     },
     {
       "mag": 4.3,
-      "place": "9 km al O de San José de Maipo",
-      "time": "2026-12-29T04:33:25-03:00",
-      "ts": 1798529605.0,
-      "lat": -33.669,
-      "lon": -70.447,
-      "depth": 100,
-      "source": "CSN"
-    },
-    {
-      "mag": 4.3,
-      "place": "36 km al SE de Panguipulli",
-      "time": "2026-12-29T04:21:00-03:00",
+      "place": "LOS LAGOS, CHILE",
+      "time": "2026-12-29T07:21:00.0Z",
       "ts": 1798528860.0,
-      "lat": -39.818,
-      "lon": -71.968,
-      "depth": 12,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.5,
-      "place": "52 km al O de San Pedro de Atacama",
-      "time": "2026-12-29T04:03:03-03:00",
-      "ts": 1798527783.0,
-      "lat": -22.944,
-      "lon": -68.706,
-      "depth": 90,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.8,
-      "place": "84 km al E de Ollagüe",
-      "time": "2026-12-29T03:27:48-03:00",
-      "ts": 1798525668.0,
-      "lat": -21.439,
-      "lon": -67.471,
-      "depth": 284,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.9,
-      "place": "31 km al N de Putre",
-      "time": "2026-12-29T02:48:48-03:00",
-      "ts": 1798523328.0,
-      "lat": -17.913,
-      "lon": -69.565,
-      "depth": 151,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.8,
-      "place": "53 km al SO de Mina Collahuasi",
-      "time": "2026-12-29T02:07:24-03:00",
-      "ts": 1798520844.0,
-      "lat": -21.2,
-      "lon": -68.977,
-      "depth": 111,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.9,
-      "place": "49 km al SO de Mina Collahuasi",
-      "time": "2026-12-29T01:05:26-03:00",
-      "ts": 1798517126.0,
-      "lat": -21.102,
-      "lon": -69.03,
-      "depth": 118,
-      "source": "CSN"
-    },
-    {
-      "mag": 3.0,
-      "place": "12 km al S de Salamanca",
-      "time": "2026-12-29T00:53:06-03:00",
-      "ts": 1798516386.0,
-      "lat": -31.88,
-      "lon": -71.003,
-      "depth": 85,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.6,
-      "place": "34 km al S de Calama",
-      "time": "2026-12-29T00:36:55-03:00",
-      "ts": 1798515415.0,
-      "lat": -22.763,
-      "lon": -68.826,
-      "depth": 99,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.8,
-      "place": "45 km al SO de Ollagüe",
-      "time": "2026-12-28T23:36:57-03:00",
-      "ts": 1798511817.0,
-      "lat": -21.467,
-      "lon": -68.602,
-      "depth": 148,
-      "source": "CSN"
-    },
-    {
-      "mag": 3.2,
-      "place": "85 km al O de San Antonio de los Cobres",
-      "time": "2026-12-28T23:04:05-03:00",
-      "ts": 1798509845.0,
-      "lat": -23.947,
-      "lon": -67.096,
-      "depth": 227,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.5,
-      "place": "57 km al NE de Calama",
-      "time": "2026-12-28T22:10:00-03:00",
-      "ts": 1798506600.0,
-      "lat": -22.051,
-      "lon": -68.612,
-      "depth": 127,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.9,
-      "place": "38 km al NE de Calama",
-      "time": "2026-12-28T21:52:37-03:00",
-      "ts": 1798505557.0,
-      "lat": -22.243,
-      "lon": -68.653,
-      "depth": 110,
-      "source": "CSN"
-    },
-    {
-      "mag": 2.7,
-      "place": "59 km al E de Mina Collahuasi",
-      "time": "2026-12-28T21:42:37-03:00",
-      "ts": 1798504957.0,
-      "lat": -20.684,
-      "lon": -68.115,
-      "depth": 160,
-      "source": "CSN"
+      "lat": -39.82,
+      "lon": -71.97,
+      "depth": 11.9,
+      "source": "EMSC"
     },
     {
       "mag": 4.5,
@@ -882,39 +654,6 @@
       "depth": 56.611,
       "source": "USGS",
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ad"
-    },
-    {
-      "mag": 4.9,
-      "place": "71 km SSE of Copiapó, Chile",
-      "time": "2026-12-23T15:57:04.809000+00:00",
-      "ts": 1798041424.809,
-      "lat": -27.9537,
-      "lon": -70.026,
-      "depth": 89.38,
-      "source": "USGS",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u83i"
-    },
-    {
-      "mag": 4.6,
-      "place": "99 km E of La Tirana, Chile",
-      "time": "2026-12-23T09:11:12.351000+00:00",
-      "ts": 1798017072.351,
-      "lat": -20.3034,
-      "lon": -68.7062,
-      "depth": 122.837,
-      "source": "USGS",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u820"
-    },
-    {
-      "mag": 4.7,
-      "place": "62 km NW of Abra Pampa, Argentina",
-      "time": "2026-12-23T00:05:05.160000+00:00",
-      "ts": 1797984305.16,
-      "lat": -22.3661,
-      "lon": -66.1691,
-      "depth": 266.679,
-      "source": "USGS",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7zv"
     }
   ],
   "errores": [

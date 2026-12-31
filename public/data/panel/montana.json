@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-30T22:30:25+00:00",
+  "actualizado": "2026-12-31T03:06:36+00:00",
   "puntos": [
     {
       "nombre": "Descabezado Grande",
@@ -7,10 +7,10 @@
       "lon": -70.75,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 28.8,
-      "temp_media": 6.4,
+      "viento_max": 29.5,
+      "temp_media": 6.7,
       "snow_depth": 0.0,
-      "isoterma": 4420.0,
+      "isoterma": 4430.0,
       "peligro": "Bajo"
     },
     {
@@ -19,10 +19,10 @@
       "lon": -70.76,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 34.2,
-      "temp_media": 7.1,
+      "viento_max": 33.1,
+      "temp_media": 7.6,
       "snow_depth": 0.0,
-      "isoterma": 4420.0,
+      "isoterma": 4440.0,
       "peligro": "Bajo"
     },
     {
@@ -32,7 +32,7 @@
       "elev": 2500,
       "nieve_24h": 0.0,
       "viento_max": 29.9,
-      "temp_media": 7.6,
+      "temp_media": 8.2,
       "snow_depth": 0.0,
       "isoterma": 4370.0,
       "peligro": "Bajo"
@@ -43,11 +43,11 @@
       "lon": -71.17,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 51.8,
-      "temp_media": 3.8,
+      "viento_max": 38.5,
+      "temp_media": 4.7,
       "snow_depth": 0.0,
-      "isoterma": 4250.0,
-      "peligro": "Moderado"
+      "isoterma": 4270.0,
+      "peligro": "Bajo"
     },
     {
       "nombre": "Planchón-Peteroa",
@@ -55,10 +55,10 @@
       "lon": -70.57,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 36.0,
-      "temp_media": 3.1,
+      "viento_max": 37.1,
+      "temp_media": 3.6,
       "snow_depth": 0.42,
-      "isoterma": 4430.0,
+      "isoterma": 4450.0,
       "peligro": "Bajo"
     }
   ],
@@ -69,10 +69,10 @@
       "lon": -70.75,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 28.8,
-      "temp_media": 6.4,
+      "viento_max": 29.5,
+      "temp_media": 6.7,
       "snow_depth": 0.0,
-      "isoterma": 4420.0,
+      "isoterma": 4430.0,
       "peligro": "Bajo"
     },
     {
@@ -81,10 +81,10 @@
       "lon": -70.76,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 34.2,
-      "temp_media": 7.1,
+      "viento_max": 33.1,
+      "temp_media": 7.6,
       "snow_depth": 0.0,
-      "isoterma": 4420.0,
+      "isoterma": 4440.0,
       "peligro": "Bajo"
     },
     {
@@ -94,7 +94,7 @@
       "elev": 2500,
       "nieve_24h": 0.0,
       "viento_max": 29.9,
-      "temp_media": 7.6,
+      "temp_media": 8.2,
       "snow_depth": 0.0,
       "isoterma": 4370.0,
       "peligro": "Bajo"
@@ -105,11 +105,11 @@
       "lon": -71.17,
       "elev": 2500,
       "nieve_24h": 0.0,
-      "viento_max": 51.8,
-      "temp_media": 3.8,
+      "viento_max": 38.5,
+      "temp_media": 4.7,
       "snow_depth": 0.0,
-      "isoterma": 4250.0,
-      "peligro": "Moderado"
+      "isoterma": 4270.0,
+      "peligro": "Bajo"
     },
     {
       "nombre": "Planchón-Peteroa",
@@ -117,10 +117,10 @@
       "lon": -70.57,
       "elev": 3000,
       "nieve_24h": 0.0,
-      "viento_max": 36.0,
-      "temp_media": 3.1,
+      "viento_max": 37.1,
+      "temp_media": 3.6,
       "snow_depth": 0.42,
-      "isoterma": 4430.0,
+      "isoterma": 4450.0,
       "peligro": "Bajo"
     }
   ]
