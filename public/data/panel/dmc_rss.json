@@ -99,5 +99,6 @@
       "fecha": "Tue, 29 Dec 2026 12:06:02 -0300",
       "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_AA217-1_2026_cap.xml"
     }
-  ]
+  ],
+  "error_ultimo": "Timeout de conexión"
 }
