@@ -1,6 +1,46 @@
 {
-  "actualizado": "2026-12-31T18:30:51+00:00",
+  "actualizado": "2026-12-31T23:55:10+00:00",
   "eventos": [
+    {
+      "mag": 2.7,
+      "place": "15 km al NO de Pichidangui",
+      "time": "2026-12-31T18:39:54-03:00",
+      "ts": 1798753194.0,
+      "lat": -32.064,
+      "lon": -71.67,
+      "depth": 33,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.8,
+      "place": "48 km al S de Mina Collahuasi",
+      "time": "2026-12-31T18:06:21-03:00",
+      "ts": 1798751181.0,
+      "lat": -21.249,
+      "lon": -68.743,
+      "depth": 146,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.6,
+      "place": "37 km al NO de La Serena",
+      "time": "2026-12-31T16:45:46-03:00",
+      "ts": 1798746346.0,
+      "lat": -29.707,
+      "lon": -71.565,
+      "depth": 28,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.9,
+      "place": "16 km al SO de Punitaqui",
+      "time": "2026-12-31T15:57:43-03:00",
+      "ts": 1798743463.0,
+      "lat": -30.954,
+      "lon": -71.334,
+      "depth": 50,
+      "source": "CSN"
+    },
     {
       "mag": 3.5,
       "place": "70 km al SE de Socaire",
