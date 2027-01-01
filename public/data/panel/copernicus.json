@@ -1,5 +1,5 @@
 {
-  "actualizado": "2027-01-01T05:41:51+00:00",
+  "actualizado": "2027-01-01T13:58:47+00:00",
   "cams": {
     "fuente": "Open-Meteo Air Quality (CAMS/Copernicus)"
   },
@@ -10,7 +10,92 @@
     "activaciones": []
   },
   "eonet": {
-    "eventos": []
+    "eventos": [
+      {
+        "titulo": "Nevados del Chillan Volcano, Chile",
+        "categoria": "Volcanoes",
+        "fecha": "2026-06-15T00:00:00Z",
+        "link": "https://volcano.si.edu/volcano.cfm?vn=357070",
+        "fuente": "NASA EONET"
+      },
+      {
+        "titulo": "Sabancaya Volcano, Peru",
+        "categoria": "Volcanoes",
+        "fecha": "2025-12-29T00:00:00Z",
+        "link": "https://volcano.si.edu/volcano.cfm?vn=354006",
+        "fuente": "NASA EONET"
+      },
+      {
+        "titulo": "Wildfire in Chile 1023627",
+        "categoria": "Wildfires",
+        "fecha": "2025-03-21T19:00:00Z",
+        "link": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1023627",
+        "fuente": "NASA EONET"
+      },
+      {
+        "titulo": "Wildfire in Chile 1023624",
+        "categoria": "Wildfires",
+        "fecha": "2025-03-21T19:00:00Z",
+        "link": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1023624",
+        "fuente": "NASA EONET"
+      },
+      {
+        "titulo": "Wildfire in Chile 1023628",
+        "categoria": "Wildfires",
+        "fecha": "2025-03-20T19:00:00Z",
+        "link": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1023628",
+        "fuente": "NASA EONET"
+      },
+      {
+        "titulo": "Wildfire in Argentina 1023617",
+        "categoria": "Wildfires",
+        "fecha": "2025-03-13T19:00:00Z",
+        "link": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1023617",
+        "fuente": "NASA EONET"
+      },
+      {
+        "titulo": "Wildfire in Argentina 1023453",
+        "categoria": "Wildfires",
+        "fecha": "2025-01-29T19:00:00Z",
+        "link": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1023453",
+        "fuente": "NASA EONET"
+      },
+      {
+        "titulo": "Wildfire in Argentina 1023466",
+        "categoria": "Wildfires",
+        "fecha": "2025-01-29T19:00:00Z",
+        "link": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1023466",
+        "fuente": "NASA EONET"
+      },
+      {
+        "titulo": "Wildfire in Argentina 1023484",
+        "categoria": "Wildfires",
+        "fecha": "2025-01-29T19:00:00Z",
+        "link": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1023484",
+        "fuente": "NASA EONET"
+      },
+      {
+        "titulo": "Wildfire in Argentina 1023469",
+        "categoria": "Wildfires",
+        "fecha": "2025-01-28T19:00:00Z",
+        "link": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1023469",
+        "fuente": "NASA EONET"
+      },
+      {
+        "titulo": "Wildfire in Argentina 1023488",
+        "categoria": "Wildfires",
+        "fecha": "2025-01-28T19:00:00Z",
+        "link": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1023488",
+        "fuente": "NASA EONET"
+      },
+      {
+        "titulo": "Wildfire in Chile 1023388",
+        "categoria": "Wildfires",
+        "fecha": "2025-01-18T19:00:00Z",
+        "link": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1023388",
+        "fuente": "NASA EONET"
+      }
+    ]
   },
   "reliefweb": {
     "desastres": []

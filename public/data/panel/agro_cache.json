@@ -56,6 +56,27 @@
       "gdd_temporada": 1196.3,
       "gdd_7d": 77.6,
       "inicio_frio": "2026-05-01"
+    },
+    "rio-claro": {
+      "horas_frio_temporada": 1122,
+      "horas_bajo_cero_temporada": 70,
+      "gdd_temporada": 691.9,
+      "gdd_7d": 66.1,
+      "inicio_frio": "2026-05-01"
+    },
+    "talcahuano": {
+      "horas_frio_temporada": 299,
+      "horas_bajo_cero_temporada": 0,
+      "gdd_temporada": 638.5,
+      "gdd_7d": 54.1,
+      "inicio_frio": "2026-05-01"
+    },
+    "hualpen": {
+      "horas_frio_temporada": 394,
+      "horas_bajo_cero_temporada": 0,
+      "gdd_temporada": 660.1,
+      "gdd_7d": 56.1,
+      "inicio_frio": "2026-05-01"
     }
   }
 }

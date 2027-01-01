@@ -1,6 +1,166 @@
 {
-  "actualizado": "2027-01-01T05:41:51+00:00",
+  "actualizado": "2027-01-01T13:58:47+00:00",
   "eventos": [
+    {
+      "mag": 2.5,
+      "place": "44 km al SO de Mina Collahuasi",
+      "time": "2027-01-01T10:16:27-03:00",
+      "ts": 1798809387.0,
+      "lat": -21.04,
+      "lon": -69.02,
+      "depth": 116,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "52 km al O de Ollagüe",
+      "time": "2027-01-01T10:07:20-03:00",
+      "ts": 1798808840.0,
+      "lat": -21.391,
+      "lon": -68.723,
+      "depth": 140,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "31 km al SO de Ollagüe",
+      "time": "2027-01-01T10:05:43-03:00",
+      "ts": 1798808743.0,
+      "lat": -21.467,
+      "lon": -68.392,
+      "depth": 140,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.8,
+      "place": "42 km al NE de Calama",
+      "time": "2027-01-01T09:20:32-03:00",
+      "ts": 1798806032.0,
+      "lat": -22.167,
+      "lon": -68.685,
+      "depth": 122,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.0,
+      "place": "121 km al E de Copiapó",
+      "time": "2027-01-01T09:19:33-03:00",
+      "ts": 1798805973.0,
+      "lat": -27.533,
+      "lon": -69.116,
+      "depth": 112,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.1,
+      "place": "40 km al S de Pica",
+      "time": "2027-01-01T08:28:11-03:00",
+      "ts": 1798802891.0,
+      "lat": -20.844,
+      "lon": -69.238,
+      "depth": 108,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.9,
+      "place": "53 km al N de Tocopilla",
+      "time": "2027-01-01T07:51:33-03:00",
+      "ts": 1798800693.0,
+      "lat": -21.646,
+      "lon": -70.375,
+      "depth": 26,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "18 km al N de Navidad",
+      "time": "2027-01-01T07:37:10-03:00",
+      "ts": 1798799830.0,
+      "lat": -33.793,
+      "lon": -71.796,
+      "depth": 29,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.5,
+      "place": "68 km al SE de Socaire",
+      "time": "2027-01-01T06:27:01-03:00",
+      "ts": 1798795621.0,
+      "lat": -23.842,
+      "lon": -67.286,
+      "depth": 236,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.5,
+      "place": "46 km al N de Tacna",
+      "time": "2027-01-01T06:00:05-03:00",
+      "ts": 1798794005.0,
+      "lat": -17.62,
+      "lon": -70.37,
+      "depth": 10,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "35 km al NE de Iquique",
+      "time": "2027-01-01T04:33:47-03:00",
+      "ts": 1798788827.0,
+      "lat": -19.943,
+      "lon": -69.978,
+      "depth": 65,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.3,
+      "place": "29 km al SE de Linares",
+      "time": "2027-01-01T03:57:16-03:00",
+      "ts": 1798786636.0,
+      "lat": -36.088,
+      "lon": -71.469,
+      "depth": 84,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.8,
+      "place": "8 km al NO de Ovalle",
+      "time": "2027-01-01T03:56:58-03:00",
+      "ts": 1798786618.0,
+      "lat": -30.548,
+      "lon": -71.257,
+      "depth": 64,
+      "source": "CSN"
+    },
+    {
+      "mag": 4.4,
+      "place": "61 km al SO de Socaire",
+      "time": "2027-01-01T03:23:09-03:00",
+      "ts": 1798784589.0,
+      "lat": -23.996,
+      "lon": -68.286,
+      "depth": 118,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.6,
+      "place": "86 km al S de Mina La Escondida",
+      "time": "2027-01-01T03:15:54-03:00",
+      "ts": 1798784154.0,
+      "lat": -25.04,
+      "lon": -69.013,
+      "depth": 115,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "38 km al S de Mina Collahuasi",
+      "time": "2027-01-01T03:09:06-03:00",
+      "ts": 1798783746.0,
+      "lat": -21.172,
+      "lon": -68.674,
+      "depth": 135,
+      "source": "CSN"
+    },
     {
       "mag": 2.8,
       "place": "30 km al SO de Mina Collahuasi",

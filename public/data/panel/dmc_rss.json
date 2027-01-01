@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T23:55:10+00:00",
+  "actualizado": "2027-01-01T13:58:47+00:00",
   "avisos": [
     {
       "titulo": "Aviso A719-2/2026 [Actualización]: Altas Temperaturas en litoral de la región de Antofagasta",
@@ -99,6 +99,5 @@
       "fecha": "Tue, 29 Dec 2026 12:06:02 -0300",
       "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_AA217-1_2026_cap.xml"
     }
-  ],
-  "error_ultimo": "Timeout de conexión"
+  ]
 }

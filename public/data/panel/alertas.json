@@ -1,10 +1,13 @@
 {
-  "actualizado": "2027-01-01T05:41:51+00:00",
+  "actualizado": "2027-01-01T13:58:47+00:00",
   "fuentes": {
     "meteochile": {
-      "estado": "sin_datos",
-      "alertas": [],
-      "info": "DMC falló: Timeout de conexión"
+      "estado": "con_alerta",
+      "alertas": [
+        "Aviso A715-8/2026 [Actualización]: Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío",
+        "Alerta AA217-1/2026 [Actualización]: Evento de Altas Temperaturas Extremas en zonas desde la región de Coquimbo a la región de Ñuble"
+      ],
+      "info": "Avisos DMC para tus zonas"
     },
     "onemi": {
       "estado": "sin_alerta",
@@ -29,7 +32,7 @@
     "emsc": {
       "estado": "sin_alerta",
       "alertas": [],
-      "info": "Últimos EMSC: M4.3 OFFSHORE COQUIMBO, CHILE; M4.1 OFFSHORE VALPARAISO, CHILE; M6.0 JUJUY, ARGENTINA"
+      "info": "Últimos EMSC: M4.4 ANTOFAGASTA, CHILE; M4.1 OFFSHORE VALPARAISO, CHILE; M6.0 JUJUY, ARGENTINA"
     },
     "sernageomin": {
       "estado": "sin_alerta",
