@@ -1,6 +1,18 @@
 {
-  "actualizado": "2027-01-01T13:58:47+00:00",
+  "actualizado": "2027-01-01T21:14:55+00:00",
   "avisos": [
+    {
+      "titulo": "Aviso A715-9/2026 [Actualización]: Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío",
+      "descripcion": "Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío desde la tarde del viernes 01 de enero del 2027 hasta la tarde del sábado 02 de enero del 2027. Afecta a: Coquimbo (Precordillera y valles precordilleranos), Valparaíso (Precordillera y valles precordilleranos), Metropoli",
+      "fecha": "Fri, 01 Jan 2027 14:41:23 -0300",
+      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A715-9_2026_cap.xml"
+    },
+    {
+      "titulo": "Aviso A1/2027: Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
+      "descripcion": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos desde la tarde del sábado 02 de enero del 2027 hasta la noche del sábado 02 de enero del 2027. Afecta a: La Araucanía (Valle, Precordillera, Cordillera), Los Ríos (Precordillera, Cordillera), Los Lagos (Pre",
+      "fecha": "Fri, 01 Jan 2027 12:27:04 -0300",
+      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A1_2027_cap.xml"
+    },
     {
       "titulo": "Aviso A719-2/2026 [Actualización]: Altas Temperaturas en litoral de la región de Antofagasta",
       "descripcion": "Altas Temperaturas en litoral de la región de Antofagasta desde la tarde del viernes 01 de enero del 2027 hasta la tarde del domingo 03 de enero del 2027. Afecta a: Antofagasta (Litoral)",
@@ -24,12 +36,6 @@
       "descripcion": "Probables Tormentas Eléctricas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta desde la tarde del jueves 31 de diciembre del 2026 hasta la noche del domingo 03 de enero del 2027. Afecta a: Arica y Parinacota (Precordillera, Cordillera), Tarapacá (Precordillera, Cordillera), An",
       "fecha": "Wed, 30 Dec 2026 14:42:10 -0300",
       "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A728_2026_cap.xml"
-    },
-    {
-      "titulo": "Aviso A715-8/2026 [Actualización]: Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío",
-      "descripcion": "Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío desde la tarde del miércoles 30 de diciembre del 2026 hasta la tarde del sábado 02 de enero del 2027. Afecta a: Coquimbo (Litoral, Cordillera Costa, Precordillera y valles precordilleranos), Valparaíso (Litoral, Cordiller",
-      "fecha": "Wed, 30 Dec 2026 11:49:17 -0300",
-      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A715-8_2026_cap.xml"
     },
     {
       "titulo": "Aviso A727/2026: Altas Temperaturas en zonas de la región de Atacama",
@@ -52,6 +58,18 @@
   ],
   "dmc_rss": [
     {
+      "titulo": "Aviso A715-9/2026 [Actualización]: Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío",
+      "descripcion": "Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío desde la tarde del viernes 01 de enero del 2027 hasta la tarde del sábado 02 de enero del 2027. Afecta a: Coquimbo (Precordillera y valles precordilleranos), Valparaíso (Precordillera y valles precordilleranos), Metropoli",
+      "fecha": "Fri, 01 Jan 2027 14:41:23 -0300",
+      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A715-9_2026_cap.xml"
+    },
+    {
+      "titulo": "Aviso A1/2027: Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
+      "descripcion": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos desde la tarde del sábado 02 de enero del 2027 hasta la noche del sábado 02 de enero del 2027. Afecta a: La Araucanía (Valle, Precordillera, Cordillera), Los Ríos (Precordillera, Cordillera), Los Lagos (Pre",
+      "fecha": "Fri, 01 Jan 2027 12:27:04 -0300",
+      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A1_2027_cap.xml"
+    },
+    {
       "titulo": "Aviso A719-2/2026 [Actualización]: Altas Temperaturas en litoral de la región de Antofagasta",
       "descripcion": "Altas Temperaturas en litoral de la región de Antofagasta desde la tarde del viernes 01 de enero del 2027 hasta la tarde del domingo 03 de enero del 2027. Afecta a: Antofagasta (Litoral)",
       "fecha": "Thu, 31 Dec 2026 16:36:56 -0300",
@@ -74,12 +92,6 @@
       "descripcion": "Probables Tormentas Eléctricas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta desde la tarde del jueves 31 de diciembre del 2026 hasta la noche del domingo 03 de enero del 2027. Afecta a: Arica y Parinacota (Precordillera, Cordillera), Tarapacá (Precordillera, Cordillera), An",
       "fecha": "Wed, 30 Dec 2026 14:42:10 -0300",
       "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A728_2026_cap.xml"
-    },
-    {
-      "titulo": "Aviso A715-8/2026 [Actualización]: Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío",
-      "descripcion": "Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío desde la tarde del miércoles 30 de diciembre del 2026 hasta la tarde del sábado 02 de enero del 2027. Afecta a: Coquimbo (Litoral, Cordillera Costa, Precordillera y valles precordilleranos), Valparaíso (Litoral, Cordiller",
-      "fecha": "Wed, 30 Dec 2026 11:49:17 -0300",
-      "link": "https://archivos.meteochile.gob.cl/portaldmc/rss/meteochile_A715-8_2026_cap.xml"
     },
     {
       "titulo": "Aviso A727/2026: Altas Temperaturas en zonas de la región de Atacama",

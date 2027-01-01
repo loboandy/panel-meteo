@@ -1,6 +1,126 @@
 {
-  "actualizado": "2027-01-01T13:58:47+00:00",
+  "actualizado": "2027-01-01T21:14:55+00:00",
   "eventos": [
+    {
+      "mag": 2.6,
+      "place": "47 km al S de Putre",
+      "time": "2027-01-01T18:06:01-03:00",
+      "ts": 1798837561.0,
+      "lat": -18.606,
+      "lon": -69.677,
+      "depth": 120,
+      "source": "CSN"
+    },
+    {
+      "mag": 4.6,
+      "place": "27 km al NE de Chillán",
+      "time": "2027-01-01T16:55:16-03:00",
+      "ts": 1798833316.0,
+      "lat": -36.458,
+      "lon": -71.863,
+      "depth": 80,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.9,
+      "place": "43 km al NE de Pica",
+      "time": "2027-01-01T16:06:23-03:00",
+      "ts": 1798830383.0,
+      "lat": -20.127,
+      "lon": -69.178,
+      "depth": 97,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.8,
+      "place": "37 km al O de Termas del Flaco",
+      "time": "2027-01-01T14:55:44-03:00",
+      "ts": 1798826144.0,
+      "lat": -35.06,
+      "lon": -70.827,
+      "depth": 108,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "93 km al S de Mina La Escondida",
+      "time": "2027-01-01T14:53:45-03:00",
+      "ts": 1798826025.0,
+      "lat": -25.106,
+      "lon": -69.025,
+      "depth": 102,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.8,
+      "place": "39 km al NO de San Pedro de Atacama",
+      "time": "2027-01-01T13:46:06-03:00",
+      "ts": 1798821966.0,
+      "lat": -22.69,
+      "lon": -68.484,
+      "depth": 102,
+      "source": "CSN"
+    },
+    {
+      "mag": 4.1,
+      "place": "83 km al O de San Antonio de los Cobres",
+      "time": "2027-01-01T13:29:07-03:00",
+      "ts": 1798820947.0,
+      "lat": -24.027,
+      "lon": -67.108,
+      "depth": 178,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.1,
+      "place": "57 km al NO de Tirúa",
+      "time": "2027-01-01T13:01:44-03:00",
+      "ts": 1798819304.0,
+      "lat": -38.055,
+      "lon": -74.034,
+      "depth": 39,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.6,
+      "place": "15 km al N de Ollagüe",
+      "time": "2027-01-01T12:30:09-03:00",
+      "ts": 1798817409.0,
+      "lat": -21.09,
+      "lon": -68.254,
+      "depth": 169,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.6,
+      "place": "42 km al NE de Cuya",
+      "time": "2027-01-01T12:15:46-03:00",
+      "ts": 1798816546.0,
+      "lat": -18.822,
+      "lon": -69.994,
+      "depth": 26,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.9,
+      "place": "57 km al NO de Mejillones",
+      "time": "2027-01-01T12:03:17-03:00",
+      "ts": 1798815797.0,
+      "lat": -22.758,
+      "lon": -70.863,
+      "depth": 30,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.6,
+      "place": "21 km al SE de Rancagua",
+      "time": "2027-01-01T11:52:33-03:00",
+      "ts": 1798815153.0,
+      "lat": -34.341,
+      "lon": -70.643,
+      "depth": 108,
+      "source": "CSN"
+    },
     {
       "mag": 2.5,
       "place": "44 km al SO de Mina Collahuasi",
