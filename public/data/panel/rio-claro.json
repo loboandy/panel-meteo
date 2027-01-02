@@ -6069,21 +6069,21 @@
   },
   "gfs": {
     "modelo": "gfs_seamless",
-    "temperatura": 19.9,
-    "humedad": 46,
-    "viento_kmh": 3.6,
-    "viento_dir": 135
+    "temperatura": 15.5,
+    "humedad": 57,
+    "viento_kmh": 1.8,
+    "viento_dir": 79
   },
   "met_no": {
-    "temperatura": 19.6,
-    "viento_ms": 2.0,
-    "humedad": 71.0,
-    "hora_modelo": "2027-01-02T02:00:00Z"
+    "temperatura": 15.5,
+    "viento_ms": 1.4,
+    "humedad": 91.6,
+    "hora_modelo": "2027-01-02T09:00:00Z"
   },
   "calidad_aire": {
     "latitude": -35.3,
     "longitude": -71.299995,
-    "generationtime_ms": 0.3523826599121094,
+    "generationtime_ms": 0.4926919937133789,
     "utc_offset_seconds": -10800,
     "timezone": "America/Santiago",
     "timezone_abbreviation": "GMT-3",
@@ -6104,38 +6104,39 @@
       "european_aqi": "EAQI"
     },
     "current": {
-      "time": "2027-01-01T23:00",
+      "time": "2027-01-02T06:00",
       "interval": 3600,
-      "pm10": 13.5,
-      "pm2_5": 10.7,
+      "pm10": 13.1,
+      "pm2_5": 10.4,
       "carbon_monoxide": 98.0,
-      "nitrogen_dioxide": 8.0,
-      "sulphur_dioxide": 2.8,
-      "ozone": 54.0,
-      "aerosol_optical_depth": 0.09,
+      "nitrogen_dioxide": 10.7,
+      "sulphur_dioxide": 2.5,
+      "ozone": 29.0,
+      "aerosol_optical_depth": 0.1,
       "dust": 0.0,
       "uv_index": 0.0,
-      "us_aqi": 49,
+      "us_aqi": 51,
       "european_aqi": 31
     }
   },
   "agro": {
-    "temp_actual": 24.2,
-    "hr_actual": 51,
-    "vpd_kpa": 1.48,
-    "suelo_temp_0cm": 28.0,
-    "suelo_temp_6cm": 22.0,
-    "suelo_humedad_3_9cm": 0.228,
-    "suelo_humedad_9_27cm": 0.37,
+    "temp_actual": 15.8,
+    "hr_actual": 92,
+    "vpd_kpa": 0.14,
+    "suelo_temp_0cm": 14.1,
+    "suelo_temp_6cm": 18.4,
+    "suelo_humedad_3_9cm": 0.204,
+    "suelo_humedad_9_27cm": 0.359,
     "horas_frio_7d": 0,
     "horas_bajo_cero_7d": 0,
     "horas_frio_temporada": 1122,
     "horas_bajo_cero_temporada": 70,
-    "gdd_temporada": 691.9,
-    "gdd_7d": 66.1,
+    "gdd_temporada": 705.0,
+    "gdd_7d": 72.5,
     "inicio_frio": "2026-05-01"
   },
   "avisos": [
-    "agro: se usó último dato válido"
+    "openmeteo: se usó último dato válido",
+    "ecmwf: se usó último dato válido"
   ]
 }

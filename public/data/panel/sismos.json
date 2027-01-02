@@ -1,6 +1,166 @@
 {
-  "actualizado": "2027-01-02T02:01:55+00:00",
+  "actualizado": "2027-01-02T09:10:21+00:00",
   "eventos": [
+    {
+      "mag": 2.6,
+      "place": "66 km al SE de Socaire",
+      "time": "2027-01-02T04:18:11-03:00",
+      "ts": 1798874291.0,
+      "lat": -24.056,
+      "lon": -67.496,
+      "depth": 210,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "61 km al SO de Ollagüe",
+      "time": "2027-01-02T04:15:00-03:00",
+      "ts": 1798874100.0,
+      "lat": -21.673,
+      "lon": -68.595,
+      "depth": 129,
+      "source": "CSN"
+    },
+    {
+      "mag": 4.1,
+      "place": "70 km al E de Socaire",
+      "time": "2027-01-02T03:57:23-03:00",
+      "ts": 1798873043.0,
+      "lat": -23.78,
+      "lon": -67.231,
+      "depth": 238,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.4,
+      "place": "76 km al SE de Socaire",
+      "time": "2027-01-02T03:10:08-03:00",
+      "ts": 1798870208.0,
+      "lat": -24.096,
+      "lon": -67.392,
+      "depth": 213,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.8,
+      "place": "55 km al NE de Quillagua",
+      "time": "2027-01-02T02:26:12-03:00",
+      "ts": 1798867572.0,
+      "lat": -21.4,
+      "lon": -69.081,
+      "depth": 98,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "49 km al NE de Isla Guafo",
+      "time": "2027-01-02T02:13:54-03:00",
+      "ts": 1798866834.0,
+      "lat": -43.235,
+      "lon": -74.363,
+      "depth": 14,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.0,
+      "place": "11 km al O de Quellón",
+      "time": "2027-01-02T02:00:07-03:00",
+      "ts": 1798866007.0,
+      "lat": -43.152,
+      "lon": -73.745,
+      "depth": 38,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.1,
+      "place": "38 km al S de Mina Collahuasi",
+      "time": "2027-01-02T01:41:21-03:00",
+      "ts": 1798864881.0,
+      "lat": -21.142,
+      "lon": -68.788,
+      "depth": 139,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.3,
+      "place": "89 km al SE de Socaire",
+      "time": "2027-01-02T01:18:26-03:00",
+      "ts": 1798863506.0,
+      "lat": -24.203,
+      "lon": -67.326,
+      "depth": 200,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "6 km al S de Vichuquén",
+      "time": "2027-01-02T00:58:21-03:00",
+      "ts": 1798862301.0,
+      "lat": -34.935,
+      "lon": -71.998,
+      "depth": 45,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.2,
+      "place": "128 km al O de Caldera",
+      "time": "2027-01-02T00:39:19-03:00",
+      "ts": 1798861159.0,
+      "lat": -26.75,
+      "lon": -72.06,
+      "depth": 20,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.5,
+      "place": "69 km al NO de San Antonio de los Cobres",
+      "time": "2027-01-02T00:19:44-03:00",
+      "ts": 1798859984.0,
+      "lat": -23.961,
+      "lon": -66.938,
+      "depth": 228,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "69 km al SE de Camiña",
+      "time": "2027-01-01T23:54:01-03:00",
+      "ts": 1798858441.0,
+      "lat": -19.865,
+      "lon": -69.12,
+      "depth": 99,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.6,
+      "place": "36 km al N de Pica",
+      "time": "2027-01-01T23:27:43-03:00",
+      "ts": 1798856863.0,
+      "lat": -20.175,
+      "lon": -69.408,
+      "depth": 83,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.7,
+      "place": "33 km al O de María Elena",
+      "time": "2027-01-01T23:04:43-03:00",
+      "ts": 1798855483.0,
+      "lat": -22.385,
+      "lon": -69.977,
+      "depth": 60,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.6,
+      "place": "40 km al O de Mina Collahuasi",
+      "time": "2027-01-01T23:02:18-03:00",
+      "ts": 1798855338.0,
+      "lat": -20.816,
+      "lon": -69.044,
+      "depth": 86,
+      "source": "CSN"
+    },
     {
       "mag": 2.9,
       "place": "28 km al O de La Serena",
@@ -651,16 +811,6 @@
       "depth": 38.209,
       "source": "USGS",
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8nl"
-    },
-    {
-      "mag": 4.3,
-      "place": "ANTOFAGASTA, CHILE",
-      "time": "2026-12-26T08:25:44.0Z",
-      "ts": 1798273544.0,
-      "lat": -23.87,
-      "lon": -70.36,
-      "depth": 39.8,
-      "source": "EMSC"
     }
   ],
   "errores": [
