@@ -394,7 +394,7 @@ export function renderRedMeteoCards(rm: any, comuna: any): void {
   box.innerHTML = cerca.map((e:any) => `
     <div class="station">
       <div class="head"><span>${esc(e.nombre)}</span><small>${Math.round(e.km)} km · ${esc(e.codigo)}</small></div>
-      <div class="vals">${e.ok?`🌡️ ${fmt(e.temperatura,1)} °C · 💧 ${fmt(e.humedad)}% · 💨 ${fmt(e.viento)}`:`<span class="err">${esc(e.error||"Sin datos")}</span>`}</div>
+      <div class="vals">${e.ok?`🌡️ ${fmt(e.temperatura,1)} °C · 💧 ${fmt(e.humedad)}% · 💨 ${fmt(e.viento)} km/h`:`<span class="err">${esc(e.error||"Sin datos")}</span>`}</div>
       <details><summary>Ver widget original RedMeteo</summary><iframe src="${esc(e.url)}" loading="lazy" title="${esc(e.nombre)}"></iframe></details>
     </div>`).join("");
 }

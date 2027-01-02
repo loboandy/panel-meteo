@@ -460,14 +460,28 @@ def parse_redmeteo_html(raw):
     return res
 
 def fetch_redmeteo():
+    import time as _t
     prev = leer_previo("redmeteo.json") or {}
     prev_por_cod = {e["codigo"]: e for e in prev.get("estaciones", []) if e.get("codigo")}
     estaciones = []
     for est in REDMETEO:
         item = {**est, "url": f"https://redmeteo.cl/compartir.php?codigo={est['codigo']}"}
         try:
-            r = _get(item["url"], timeout=15)
-            item.update(parse_redmeteo_html(r.text))
+            d = get_json(f"https://redmeteo.cl/jsonemas/{est['codigo']}.json", timeout=15)
+            fila = d[0] if isinstance(d, list) else d
+            def ult(k):
+                for v in (fila.get(k) or [])[:3]:
+                    if v is not None: return v
+                return None
+            vv = ult("vv")
+            fh = (fila.get("fh") or [None])[0]
+            item.update({"temperatura": ult("t"), "humedad": ult("rh"),
+                         "viento": round(vv * 3.6, 1) if vv is not None else None,
+                         "viento_dir": ult("vd"), "presion": ult("slp"), "lluvia": ult("ppd"), "radiacion": ult("sw"),
+                         "hace_min": int((_t.time() - fh) / 60) if fh else None,
+                         "recibido": (fila.get("metadatos") or {}).get("ultima_actualizacion")})
+            item["ok"] = item["temperatura"] is not None
+            if not item["ok"]: item["error"] = "sin observaciones recientes"
         except Exception as e:
             item["ok"] = False; item["error"] = describir_error(e)
             if est["codigo"] in prev_por_cod: item = {**prev_por_cod[est["codigo"]], "ok": False, "error": describir_error(e)}
