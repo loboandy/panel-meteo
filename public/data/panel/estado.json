@@ -1,5 +1,5 @@
 {
-  "actualizado": "2027-01-01T21:14:55+00:00",
+  "actualizado": "2027-01-02T02:01:55+00:00",
   "fuentes": {
     "mareas": "ok",
     "armada": "ok",
@@ -86,11 +86,11 @@
     "agro/Concepción": "ok",
     "oleaje/Concepción": "ok",
     "openmeteo/Rapa Nui": "ok",
-    "ecmwf/Rapa Nui": "error: Timeout de conexión",
-    "gfs/Rapa Nui": "error: Timeout de conexión",
+    "ecmwf/Rapa Nui": "ok",
+    "gfs/Rapa Nui": "ok",
     "met_no/Rapa Nui": "ok",
     "calidad_aire/Rapa Nui": "ok",
-    "agro/Rapa Nui": "ok",
+    "agro/Rapa Nui": "error: Timeout de conexión",
     "oleaje/Rapa Nui": "ok",
     "alerta/meteochile": "ok",
     "alerta/onemi": "ok",
