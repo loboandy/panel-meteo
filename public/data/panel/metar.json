@@ -1,5 +1,5 @@
 {
-  "actualizado": "2027-01-02T09:10:21+00:00",
+  "actualizado": "2027-01-02T16:17:28+00:00",
   "estaciones": [
     {
       "icao": "SCTL",
@@ -23,13 +23,13 @@
       "lat": -34.97,
       "lon": -71.22,
       "ok": true,
-      "temp": 16,
-      "dewp": 14,
-      "wdir": 40,
-      "wspd": 4,
-      "altim": 1011,
-      "raw": "METAR SCIC 020900Z AUTO 04004KT //// R/////// // ///////// 16/14 Q1011",
-      "reportTime": "2027-01-02T09:00:00.000Z"
+      "temp": 27,
+      "dewp": 16,
+      "wdir": 330,
+      "wspd": 6,
+      "altim": 1013,
+      "raw": "METAR SCIC 021600Z 33006KT 250V050 CAVOK 27/16 Q1013",
+      "reportTime": "2027-01-02T16:00:00.000Z"
     },
     {
       "icao": "SCIE",
@@ -38,13 +38,13 @@
       "lat": -36.77,
       "lon": -73.06,
       "ok": true,
-      "temp": 17,
+      "temp": 20,
       "dewp": 14,
       "wdir": 360,
-      "wspd": 5,
-      "altim": 1011,
-      "raw": "METAR SCIE 020900Z AUTO 36005KT 320V050 9999 OVC010/// 17/14 Q1011",
-      "reportTime": "2027-01-02T09:00:00.000Z"
+      "wspd": 9,
+      "altim": 1014,
+      "raw": "METAR SCIE 021600Z 36009KT 300V040 9999 FEW021 SCT220 20/14 Q1014",
+      "reportTime": "2027-01-02T16:00:00.000Z"
     },
     {
       "icao": "SCCH",
@@ -53,13 +53,13 @@
       "lat": -36.58,
       "lon": -72.03,
       "ok": true,
-      "temp": 27,
+      "temp": 26,
       "dewp": 15,
-      "wdir": 260,
-      "wspd": 8,
-      "altim": 1010,
-      "raw": "METAR SCCH 012300Z 26008KT 220V290 9999 FEW040TCU 27/15 Q1010 RMK TCU EN COORD",
-      "reportTime": "2027-01-01T23:00:00.000Z"
+      "wdir": "VRB",
+      "wspd": 3,
+      "altim": 1013,
+      "raw": "METAR SCCH 021600Z VRB03KT CAVOK 26/15 Q1013",
+      "reportTime": "2027-01-02T16:00:00.000Z"
     },
     {
       "icao": "SCIP",
@@ -68,13 +68,13 @@
       "lat": -27.16,
       "lon": -109.42,
       "ok": true,
-      "temp": 21,
-      "dewp": 18,
-      "wdir": 90,
-      "wspd": 5,
-      "altim": 1021,
-      "raw": "METAR SCIP 020900Z 09005KT CAVOK 21/18 Q1021 NOSIG",
-      "reportTime": "2027-01-02T09:00:00.000Z"
+      "temp": 24,
+      "dewp": 17,
+      "wdir": 70,
+      "wspd": 7,
+      "altim": 1022,
+      "raw": "METAR SCIP 021600Z 07007KT 010V130 9999 FEW019 SCT040 BKN230 24/17 Q1022 NOSIG",
+      "reportTime": "2027-01-02T16:00:00.000Z"
     }
   ]
 }

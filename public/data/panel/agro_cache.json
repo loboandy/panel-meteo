@@ -70,6 +70,13 @@
       "gdd_temporada": 1208.5,
       "gdd_7d": 78.4,
       "inicio_frio": "2026-05-01"
+    },
+    "chillan": {
+      "horas_frio_temporada": 972,
+      "horas_bajo_cero_temporada": 42,
+      "gdd_temporada": 757.8,
+      "gdd_7d": 78.3,
+      "inicio_frio": "2026-05-01"
     }
   }
 }

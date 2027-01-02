@@ -1,6 +1,96 @@
 {
-  "actualizado": "2027-01-02T09:10:21+00:00",
+  "actualizado": "2027-01-02T16:17:28+00:00",
   "eventos": [
+    {
+      "mag": 2.6,
+      "place": "52 km al SE de Curicó",
+      "time": "2027-01-02T12:09:44-03:00",
+      "ts": 1798902584.0,
+      "lat": -35.31,
+      "lon": -70.825,
+      "depth": 102,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.6,
+      "place": "66 km al SO de Mina Collahuasi",
+      "time": "2027-01-02T11:54:20-03:00",
+      "ts": 1798901660.0,
+      "lat": -21.368,
+      "lon": -68.913,
+      "depth": 118,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "31 km al S de San Pedro de Atacama",
+      "time": "2027-01-02T11:36:38-03:00",
+      "ts": 1798900598.0,
+      "lat": -23.199,
+      "lon": -68.223,
+      "depth": 152,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.6,
+      "place": "33 km al O de Putre",
+      "time": "2027-01-02T11:14:14-03:00",
+      "ts": 1798899254.0,
+      "lat": -18.133,
+      "lon": -69.866,
+      "depth": 97,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.5,
+      "place": "29 km al N de Pozo Almonte",
+      "time": "2027-01-02T11:02:19-03:00",
+      "ts": 1798898539.0,
+      "lat": -20.0,
+      "lon": -69.81,
+      "depth": 16,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.7,
+      "place": "37 km al SO de Mina Collahuasi",
+      "time": "2027-01-02T10:52:53-03:00",
+      "ts": 1798897973.0,
+      "lat": -21.04,
+      "lon": -68.937,
+      "depth": 122,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.1,
+      "place": "48 km al SO de Mina Collahuasi",
+      "time": "2027-01-02T08:40:00-03:00",
+      "ts": 1798890000.0,
+      "lat": -21.189,
+      "lon": -68.918,
+      "depth": 119,
+      "source": "CSN"
+    },
+    {
+      "mag": 3.0,
+      "place": "69 km al SE de Socaire",
+      "time": "2027-01-02T06:46:31-03:00",
+      "ts": 1798883191.0,
+      "lat": -24.06,
+      "lon": -67.44,
+      "depth": 204,
+      "source": "CSN"
+    },
+    {
+      "mag": 2.8,
+      "place": "160 km al SO de Tirúa",
+      "time": "2027-01-02T06:46:09-03:00",
+      "ts": 1798883169.0,
+      "lat": -39.067,
+      "lon": -75.087,
+      "depth": 25,
+      "source": "CSN"
+    },
     {
       "mag": 2.6,
       "place": "66 km al SE de Socaire",
