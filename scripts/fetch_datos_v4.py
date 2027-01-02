@@ -193,11 +193,16 @@ def fetch_modelo_openmeteo(lat, lon, modelo):
     return {"modelo": modelo, "temperatura": cur.get("temperature_2m"), "humedad": cur.get("relative_humidity_2m"),
             "viento_kmh": cur.get("wind_speed_10m"), "viento_dir": cur.get("wind_direction_10m")}
 
+MODELOS_EXTRA = ("ecmwf_ifs025", "gfs_seamless")
+
 def fetch_met(lat, lon):
-    d = get_json("https://api.met.no/weatherapi/locationforecast/2.0/compact", {"lat": round(lat,4), "lon": round(lon,4)})
-    s = d["properties"]["timeseries"][0]; det = s["data"]["instant"]["details"]
-    return {"temperatura": det.get("air_temperature"), "viento_ms": det.get("wind_speed"),
-            "humedad": det.get("relative_humidity"), "hora_modelo": s["time"]}
+    from datetime import datetime as _d, timezone as _tz
+    out = {}
+    for m in MODELOS_EXTRA:
+        try: out[m] = fetch_modelo_openmeteo(lat, lon, m)
+        except Exception: pass
+    if not out: raise ValueError("ningún modelo respondió")
+    return {"modelos": out, "hora_modelo": _d.now(_tz.utc).isoformat()}
 
 def fetch_calidad_aire(lat, lon):
     base = {"latitude": lat, "longitude": lon, "timezone": "America/Santiago"}
@@ -439,7 +444,7 @@ def parse_redmeteo_html(raw):
     txt = re.sub(r"<script.*?</script>|<style.*?</style>", " ", raw, flags=re.S | re.I)
     txt = re.sub(r"<[^>]+>", "", txt); txt = re.sub(r"\s+", " ", html.unescape(txt)).strip()
     res = {}
-    for pat in (r"(-?\d+(?:[.,]\d+)?)\s*(?:°C|ºC)\s*Temperatura", r"Temperatura[^0-9-]{0,40}(-?\d+(?:[.,]\d+)?)\s*(?:°C|ºC)?", r"(-?\d+(?:[.,]\d+)?)\s*(?:°C|ºC)"):
+    for pat in (r"(-?\d+(?:[.,]\d+)?)\s*(?:°C|ºC)\s*Temperatura", r"Temperatura[^0-9-]{0,40}(-?\d+(?:[.,]\d+)?)\s*(?:°C|ºC)?"):
         m = re.search(pat, txt, re.I)
         if m: res["temperatura"] = parse_float(m.group(1)); break
     for pat in (r"([0-9]+(?:[.,][0-9]+)?)\s*%\s*Humedad", r"Humedad[^0-9]{0,30}([0-9]+(?:[.,][0-9]+)?)\s*%"):
@@ -760,7 +765,11 @@ def fetch_montana():
             nieve, viento, tvals = ultimas("snowfall"), ultimas("wind_gusts_10m"), ultimas("temperature_2m")
             if not (nieve and viento and tvals): raise ValueError("series vacías")
             reciente, vmax = sum(nieve), max(viento)
-            peligro = "Alto" if ((reciente >= 15 and vmax >= 45) or reciente >= 25) else ("Moderado" if (reciente >= 5 or vmax >= 40) else "Bajo")
+            prof = actual("snow_depth") or 0
+            if reciente >= 25 or (reciente >= 15 and vmax >= 45): peligro = "Alto"
+            elif reciente >= 5 or (vmax >= 40 and (reciente >= 1 or prof >= 0.3)): peligro = "Moderado"
+            elif reciente > 0 or prof >= 0.1: peligro = "Bajo"
+            else: peligro = "Sin nieve"
             salida.append({"nombre": p["nombre"], "lat": p["lat"], "lon": p["lon"], "elev": p["elev"],
                            "nieve_24h": round(reciente,1), "viento_max": round(vmax,1),
                            "temp_media": round(sum(tvals)/len(tvals),1), "snow_depth": actual("snow_depth"),
@@ -814,12 +823,19 @@ def fetch_enso():
     return out
 
 def fetch_dmc_rss():
+    import unicodedata
     root = ET.fromstring(_get("https://archivos.meteochile.gob.cl/portaldmc/rss/rss.php", timeout=20).content)
     if root.tag != "rss": raise ValueError("DMC formato inesperado")
-    return [{"titulo": (it.findtext("title") or "").strip()[:180],
-             "descripcion": limpiar_html(it.findtext("description") or "")[:300],
-             "fecha": (it.findtext("pubDate") or "").strip(), "link": (it.findtext("link") or "").strip()}
-            for it in root.findall(".//item")][:12]
+    norm = lambda t: unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    regs = [norm(r) for r in REGIONES]
+    salida = []
+    for it in root.findall(".//item"):
+        titulo = (it.findtext("title") or "").strip()
+        desc = limpiar_html(it.findtext("description") or "")
+        if not any(r in norm(titulo + " " + desc) for r in regs): continue
+        salida.append({"titulo": titulo[:180], "descripcion": desc[:600],
+                       "fecha": (it.findtext("pubDate") or "").strip(), "link": (it.findtext("link") or "").strip()})
+    return salida[:12]
 
 def fetch_sinca():
     d = get_json("https://sinca.mma.gob.cl/index.php/json/listadomapa2k19/", timeout=25)

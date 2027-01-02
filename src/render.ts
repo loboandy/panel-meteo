@@ -138,9 +138,11 @@ export function renderAire(comuna: any, aire: any, oleaje: any): void {
 
 export function renderModelos(met: any): void {
   const box = $("modeloBox"); if (!box) return;
-  if (!met) { box.textContent = ""; return; }
-  const hora = met.hora_modelo ? new Date(met.hora_modelo).toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false}) : "";
-  box.textContent = `Segundo modelo (MET Norway): ${fmt(met.temperatura,1)}°C · humedad ${fmt(met.humedad)}% · viento ${fmt(met.viento_ms,1)} m/s · hora ${hora}`;
+  const ms = met && met.modelos;
+  if (!ms) { box.textContent = ""; return; }
+  const nombres: Record<string,string> = { ecmwf_ifs025: "ECMWF IFS", gfs_seamless: "GFS (NOAA)" };
+  box.textContent = "Otros modelos: " + Object.entries(ms).map(([k, v]: [string, any]) =>
+    `${nombres[k] || k} ${fmt(v.temperatura,1)}°C · HR ${fmt(v.humedad)}% · ${fmt(v.viento_kmh)} km/h`).join("  |  ");
 }
 
 // ---------- ALERTAS / FUENTES ----------
@@ -213,11 +215,13 @@ export function renderSinca(s: any): void {
 export function renderFirmsCard(f: any): void {
   const ch = $("firmsChip"), box = $("firmsList");
   if (!f) { chip(ch,"neutral","Sin firms.json"); if (box) box.innerHTML = `<span class="muted">Sin datos</span>`; return; }
-  const horas = horasDesde(f.actualizado);
-  if (horas > UMBRAL_HORAS) chip(ch,"warn",`Desactualizado · ${f.confiables||0} confiables`);
-  else chip(ch,(f.confiables||0)>0?"alert":"ok",`${f.confiables||0} confiables · ${f.detecciones_24h||0} totales`);
-  const focos = f.focos || [];
-  if (box) box.innerHTML = focos.length ? focos.slice(0,10).map((x:any) => `<div class="firms-item"><span>${esc(x.acq_date||"")} ${esc(x.acq_time||"")} · ${fmt(x.lat,2)}, ${fmt(x.lon,2)} · conf ${esc(x.confidence||"")}</span><span class="muted">${esc(x.satellite||"")}</span></div>`).join("") : `<span class="muted">Sin detecciones en las zonas.</span>`;
+  const focos = (f.focos || []).filter((x:any) => x.lat < -34.5 && x.lat > -38.5 && x.lon > -75 && x.lon < -70);
+  const conf = focos.filter((x:any) => x.confiable).length;
+  if (horasDesde(f.actualizado) > UMBRAL_HORAS) chip(ch,"warn",`Desactualizado · ${conf} confiables`);
+  else chip(ch, conf > 0 ? "alert" : "ok", `${conf} confiables · ${focos.length} totales`);
+  if (box) box.innerHTML = focos.length
+    ? focos.slice(0,40).map((x:any) => `<div class="firms-item"><span>${esc(x.acq_date||"")} ${esc(x.acq_time||"")} · ${fmt(x.lat,2)}, ${fmt(x.lon,2)} · conf ${esc(x.confidence||"")} · FRP ${fmt(x.frp,1)} MW</span><span class="muted">${esc(x.satellite||"")}</span></div>`).join("")
+    : `<span class="muted">Sin detecciones en Maule, Ñuble y Biobío.</span>`;
 }
 
 export function renderConafCard(c: any): void {
@@ -317,13 +321,13 @@ export function renderMontana(m: any): void {
   chip(chipEl,"ok","Actualizado");
   box.innerHTML = puntos.map((p:any) => {
     if (p.error) return `<div class="station"><div class="head"><span>${esc(p.nombre)}</span><small>${fmt(p.elev,0)} m</small></div><div class="muted">Sin datos disponibles (timeout).</div></div>`;
-    const color = p.peligro==="Alto"?"#d64545":p.peligro==="Moderado"?"#f59e0b":"#1f9d55";
+    const color = p.peligro==="Alto"?"#d64545":p.peligro==="Moderado"?"#f59e0b":p.peligro==="Sin nieve"?"#64748b":"#1f9d55";
     return `<div class="station">
       <div class="head"><span>${esc(p.nombre)}</span><small>${fmt(p.elev,0)} m</small></div>
       <div class="vals"><b>Nieve 24h:</b> ${fmt(p.nieve_24h,1)} cm · <b>Viento máx:</b> ${fmt(p.viento_max,0)} km/h<br>
       <b>Temp. media:</b> ${fmt(p.temp_media,1)} °C · <b>Isoterma 0°C:</b> ${fmt(p.isoterma,0)} m<br>
       <b>Altura de nieve:</b> ${p.snow_depth!=null?fmt(p.snow_depth,2)+" m":"—"}</div>
-      <div class="chip" style="background:${color};color:#fff;margin-top:6px;">Peligro de avalancha: ${esc(p.peligro)}</div>
+      <div class="chip" style="background:${color};color:#fff;margin-top:6px;">${p.peligro==="Sin nieve"?"Sin nieve: sin riesgo de avalancha":"Peligro de avalancha: "+esc(p.peligro)}</div>
     </div>`;
   }).join("");
 }
@@ -365,7 +369,7 @@ export function renderEnso(en: any): void {
 // ---------- ESTACIONES ----------
 export function renderMetarCards(m: any, comuna: any): void {
   const box = $("metarBox"); if (!box) return;
-  const ests = (m && m.estaciones) ? [...m.estaciones] : [];
+  const ests = (m && m.estaciones) ? m.estaciones.filter((e:any) => e.ok) : [];
   if (!ests.length) { box.innerHTML = `<span class="muted">Sin datos METAR.</span>`; return; }
   ests.forEach((e:any) => e.km = distanciaKm(comuna, e));
   ests.sort((a:any,b:any) => a.km-b.km);

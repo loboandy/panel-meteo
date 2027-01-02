@@ -182,6 +182,7 @@
     <button class="tab-btn" data-tab="montana">⛰️ Montaña</button>
     <button class="tab-btn" data-tab="agro">🌱 Agro</button>
     <button class="tab-btn" data-tab="enso">🌡️ ENSO</button>
+    <button class="tab-btn" data-tab="fuego">🔥 Fuego</button>
     <button class="tab-btn" data-tab="alertas">Alertas y Riesgos</button>
     <button class="tab-btn" data-tab="estaciones">Estaciones</button>
   </nav>
@@ -405,22 +406,6 @@
 
   <section id="tab-alertas" class="tab-pane">
     <div class="card">
-      <div class="row">
-        <h2 style="margin:0;">🔥 Focos de calor (últimas 24 h)</h2>
-        <span class="chip neutral" id="firmsChip">Cargando…</span>
-      </div>
-      <div id="firmsList" class="muted"><div class="skeleton-line"></div></div>
-      <p class="note">Detecciones satelitales NASA FIRMS (VIIRS).</p>
-    </div>
-    <div class="card">
-      <div class="row">
-        <h2 style="margin:0;">🌲 CONAF — Incendios forestales</h2>
-        <span class="chip neutral" id="conafChip">Cargando…</span>
-      </div>
-      <div id="conafList" class="muted"><div class="skeleton-line"></div></div>
-      <p class="note">Lectura pública oficial CONAF / IDE Minagri (CIREN).</p>
-    </div>
-    <div class="card">
       <div class="row" style="margin-bottom:10px;">
         <h2 style="margin:0;">⚠️ Alertas meteorológicas</h2>
         <span class="chip neutral" id="alertasChip">Cargando…</span>
@@ -459,6 +444,25 @@
       </div>
     </div>
   </section>
+
+  <section id="tab-fuego" class="tab-pane">
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0;">🔥 Focos de calor centro-sur (24 h)</h2>
+        <span class="chip neutral" id="firmsChip">Cargando…</span>
+      </div>
+      <div id="firmsList" class="muted"><div class="skeleton-line"></div></div>
+      <p class="note">Detecciones satelitales NASA FIRMS (VIIRS).</p>
+    </div>
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0;">🌲 CONAF — Incendios forestales</h2>
+        <span class="chip neutral" id="conafChip">Cargando…</span>
+      </div>
+      <div id="conafList" class="muted"><div class="skeleton-line"></div></div>
+      <p class="note">Lectura pública oficial CONAF / IDE Minagri (CIREN).</p>
+    </div>
+    </section>
 
   <section id="tab-estaciones" class="tab-pane">
     <div class="card">

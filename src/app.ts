@@ -279,7 +279,7 @@ async function cargarComuna(): Promise<void> {
   renderModelos(met);
   safe(renderAgro, p ? (p.agro || null) : null, c);
   const ft = $("footer");
-  if (ft) ft.textContent = `Última actualización: ${new Date().toLocaleString("es-CL",{hour12:false})} · Open-Meteo · MET Norway · METAR/NOAA · CAMS · NASA FIRMS/GIBS · RedMeteo · OSM · INIA · USGS · EMSC · CSN · SHOA · NOAA · SERNAGEOMIN · CONAF`;
+  if (ft) ft.textContent = `Última actualización: ${new Date().toLocaleString("es-CL",{hour12:false})} · Open-Meteo (ECMWF/GFS) · METAR/NOAA · CAMS · NASA FIRMS/GIBS · RedMeteo · OSM · INIA · USGS · EMSC · CSN · SHOA · NOAA · SERNAGEOMIN · CONAF`;
 }
 
 // ---------- IMPORTAR MÓDULOS ----------

@@ -18,7 +18,7 @@ export function renderMeteograma(hourly: any, om: any, c: any): void {
     const dt = new Date(h.time[i]);
     const hh = String(dt.getHours()).padStart(2,"0");
     const dd = dt.toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit"});
-    labels.push(i%3===0 ? `${dd} ${hh}:00` : "");
+    labels.push(i%6===0 ? (hh==="00" ? dd : `${hh}h`) : "");
     temp.push(h.temperature_2m?.[i] ?? null);
     app.push(h.apparent_temperature?.[i] ?? null);
     prob.push(h.precipitation_probability?.[i] ?? null);
