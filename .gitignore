@@ -3,3 +3,7 @@ fetch.log
 cloudflared.log
 __pycache__/
 *.pyc
+node_modules/
+package-lock.json.bak
+public/app.js
+public/app.js.map

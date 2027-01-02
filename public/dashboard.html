@@ -18,146 +18,138 @@
 })();
 </script>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg:#eef3fb; --card:#ffffff; --ink:#0f1b2d; --muted:#5b6b82; --accent:#2563eb;
-    --ok:#15803d; --warn:#b45309; --alert:#b91c1c; --line:#e2e9f4; --soft:#f4f7fc;
-    --chip-ok-bg:#e3f6ea; --chip-ok-ink:#166534;
-    --chip-warn-bg:#fff4d6; --chip-warn-ink:#7a5800;
-    --chip-alert-bg:#fde5e5; --chip-alert-ink:#991b1b;
-    --chip-neutral-bg:#eef2f8; --chip-neutral-ink:#4b5a70;
-    --header-bg:rgba(255,255,255,.88);
-    --header-ink:#0f1b2d;
-    --tab-active-bg:#2563eb; --tab-active-ink:#ffffff;
-    --tab-bg:#eef3fb; --tab-ink:#44546b;
-    --map-bg:#dfe6f5; --primary-btn:#1d4ed8; --primary-btn-ink:#fff;
-    --btn-bg:#ffffff; --btn-ink:#26344b; --select-bg:#ffffff;
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#eef3fb;--card:#fff;--ink:#0f1b2d;--muted:#5b6b82;--accent:#2563eb;
+    --ok:#15803d;--warn:#b45309;--alert:#b91c1c;--line:#e2e9f4;--soft:#f4f7fc;
+    --chip-ok-bg:#e3f6ea;--chip-ok-ink:#166534;--chip-warn-bg:#fff4d6;--chip-warn-ink:#7a5800;
+    --chip-alert-bg:#fde5e5;--chip-alert-ink:#991b1b;--chip-neutral-bg:#eef2f8;--chip-neutral-ink:#4b5a70;
+    --header-bg:rgba(255,255,255,.88);--header-ink:#0f1b2d;
+    --tab-active-bg:#2563eb;--tab-active-ink:#fff;--tab-bg:#eef3fb;--tab-ink:#44546b;
+    --map-bg:#dfe6f5;--primary-btn:#1d4ed8;--primary-btn-ink:#fff;--btn-bg:#fff;--btn-ink:#26344b;--select-bg:#fff;
     --shadow:0 8px 24px rgba(15,23,42,.07);
   }
-  :root[data-theme="dark"] {
-    --bg:#0b1220; --card:#141e30; --ink:#e8eef8; --muted:#93a4bd; --accent:#6ea8ff;
-    --ok:#4ade80; --warn:#fbbf24; --alert:#f87171; --line:#26354d; --soft:#1b273c;
-    --chip-ok-bg:#123322; --chip-ok-ink:#86efac;
-    --chip-warn-bg:#3a2b0a; --chip-warn-ink:#fde68a;
-    --chip-alert-bg:#3b1717; --chip-alert-ink:#fca5a5;
-    --chip-neutral-bg:#1f2c42; --chip-neutral-ink:#c2cee2;
-    --header-bg:rgba(15,22,37,.9);
-    --header-ink:#e8eef8;
-    --tab-active-bg:#2563eb; --tab-active-ink:#ffffff;
-    --tab-bg:#1b273c; --tab-ink:#a9b8cf;
-    --map-bg:#0b1220; --primary-btn:#2563eb; --primary-btn-ink:#fff;
-    --btn-bg:#1b273c; --btn-ink:#e8eef8; --select-bg:#1b273c;
+  :root[data-theme="dark"]{
+    --bg:#0b1220;--card:#141e30;--ink:#e8eef8;--muted:#93a4bd;--accent:#6ea8ff;
+    --ok:#4ade80;--warn:#fbbf24;--alert:#f87171;--line:#26354d;--soft:#1b273c;
+    --chip-ok-bg:#123322;--chip-ok-ink:#86efac;--chip-warn-bg:#3a2b0a;--chip-warn-ink:#fde68a;
+    --chip-alert-bg:#3b1717;--chip-alert-ink:#fca5a5;--chip-neutral-bg:#1f2c42;--chip-neutral-ink:#c2cee2;
+    --header-bg:rgba(15,22,37,.9);--header-ink:#e8eef8;
+    --tab-active-bg:#2563eb;--tab-active-ink:#fff;--tab-bg:#1b273c;--tab-ink:#a9b8cf;
+    --map-bg:#0b1220;--primary-btn:#2563eb;--primary-btn-ink:#fff;--btn-bg:#1b273c;--btn-ink:#e8eef8;--select-bg:#1b273c;
     --shadow:0 8px 24px rgba(0,0,0,.35);
   }
-  body { font-family: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; transition:background .2s,color .2s; }
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;transition:background .2s,color .2s}
+  .app-header{position:sticky;top:0;z-index:900;background:var(--header-bg);color:var(--header-ink);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 14px 8px}
+  .header-top{max-width:1150px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+  .brand h1{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .brand p{font-size:11px;color:var(--muted);margin-top:1px}
+  .header-actions{display:flex;align-items:center;gap:8px}
+  .icon-btn,.pill-btn{border:1px solid var(--line);background:var(--btn-bg);color:var(--btn-ink);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer}
+  .pill-btn{background:var(--primary-btn);color:var(--primary-btn-ink);border-color:transparent;display:none}
+  .location-bar{max-width:1150px;margin:8px auto 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .loc-label{font-size:16px}
+  select{font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--select-bg);color:var(--ink);min-width:170px}
+  .chip{display:inline-block;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .chip.ok{background:var(--chip-ok-bg);color:var(--chip-ok-ink)}
+  .chip.warn{background:var(--chip-warn-bg);color:var(--chip-warn-ink)}
+  .chip.alert{background:var(--chip-alert-bg);color:var(--chip-alert-ink)}
+  .chip.neutral{background:var(--chip-neutral-bg);color:var(--chip-neutral-ink)}
+  .tabs{max-width:1150px;margin:10px auto 0;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab-btn{border:0;background:var(--tab-bg);color:var(--tab-ink);font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s}
+  .tab-btn.active{background:var(--tab-active-bg);color:var(--tab-active-ink);box-shadow:0 4px 12px rgba(37,99,235,.35)}
+  .tab-pane{display:none}.tab-pane.active{display:block}
+  .wrap{max-width:1150px;margin:14px auto 40px;padding:0 14px}
+  .card{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px;border:1px solid var(--line)}
+  .card h2{font-size:15px;font-weight:800;margin-bottom:10px;color:var(--ink);letter-spacing:-.01em}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .row-l{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .muted{color:var(--muted);font-size:13px}
+  .note{font-size:12px;color:var(--muted);margin-top:10px}
+  .err{color:var(--alert);font-size:13px;font-weight:600}
+  .grid{display:grid;gap:10px}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .tile{background:var(--soft);border-radius:12px;padding:12px;border:1px solid var(--line)}
+  .tile .k{font-size:12px;color:var(--muted);font-weight:600}
+  .tile .v{font-size:19px;font-weight:800;margin-top:2px;color:var(--ink)}
+  .tile .s{font-size:12px;color:var(--muted);margin-top:2px}
+  .tile .s.bad{color:var(--alert)}
+  .big{font-size:42px;font-weight:900;color:var(--accent);letter-spacing:-.03em}
+  .hero-row{display:flex;align-items:center;gap:10px;margin-top:4px}
+  .hero-ico{font-size:40px;line-height:1}
+  .zone-badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--chip-neutral-bg);color:var(--chip-neutral-ink)}
+  .forecast{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+  .day{min-width:94px;background:var(--soft);border-radius:14px;padding:10px 6px;text-align:center;flex-shrink:0;border:1px solid var(--line)}
+  .day .d{font-size:12px;color:var(--muted);text-transform:capitalize;font-weight:600}
+  .day .i{font-size:27px;margin:4px 0}
+  .day .t{font-size:14px;font-weight:800;color:var(--ink)}
+  .day .p{font-size:12px;color:var(--accent);margin-top:2px;font-weight:600}
+  #mapa{height:480px;border-radius:14px;background:var(--map-bg);border:1px solid var(--line);overflow:hidden}
+  .map-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .map-tools button{border:1px solid var(--line);background:var(--btn-bg);color:var(--btn-ink);padding:7px 12px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:700}
+  .map-tools button:hover{border-color:var(--accent);color:var(--accent)}
+  .alert-card{display:flex;flex-direction:column;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink)}
+  .alert-card:hover{border-color:var(--accent)}
+  .alert-card .nombre{font-size:14px;font-weight:800;color:var(--ink)}
+  .alert-card .estado{font-size:12px;font-weight:700;padding:7px 10px;border-radius:8px}
+  .alert-card .estado.ok{background:var(--chip-ok-bg);color:var(--chip-ok-ink)}
+  .alert-card .estado.alert{background:var(--chip-alert-bg);color:var(--chip-alert-ink)}
+  .alert-card .estado.neutral{background:var(--chip-neutral-bg);color:var(--chip-neutral-ink)}
+  .alert-card .detalle{font-size:12px;color:var(--muted);word-break:break-word}
+  .stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .station{background:var(--soft);border-radius:14px;padding:12px;border:1px solid var(--line)}
+  .station .head{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px;gap:8px;color:var(--ink)}
+  .station .head small{color:var(--muted);font-weight:600}
+  .station .vals{font-size:13px;margin:6px 0;color:var(--ink)}
+  .station iframe{width:100%;height:280px;border:0;border-radius:10px;background:var(--card);margin-top:8px}
+  .raw{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--card);padding:8px;border-radius:8px;margin-top:6px;word-break:break-word;color:var(--ink);border:1px solid var(--line)}
+  .inia-item{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13px;gap:8px;border:1px solid var(--line);color:var(--ink)}
+  .inia-item a{font-size:12px;color:var(--primary-btn-ink);background:var(--primary-btn);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .quake{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;gap:8px;color:var(--ink)}
+  .quake:last-child{border-bottom:0}
+  .firms-item{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink)}
+  .firms-item:last-child{border-bottom:0}
+  .subtitulo{font-size:13px;font-weight:800;color:var(--ink);margin:14px 0 8px}
+  .wind-arrow{background:transparent;border:0}
+  footer{text-align:center;font-size:11px;color:var(--muted);margin-top:10px;padding:0 8px}
+  details summary{cursor:pointer;font-size:12px;color:var(--accent);margin-top:6px;font-weight:700}
 
-  /* Header moderno */
-  .app-header { position: sticky; top:0; z-index: 900; background: var(--header-bg); color: var(--header-ink); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 10px 14px 8px; }
-  .header-top { max-width:1150px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  .brand { display:flex; align-items:center; gap:10px; }
-  .brand-icon { width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg,#2563eb,#7c3aed); display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 4px 12px rgba(37,99,235,.3); }
-  .brand h1 { font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.1; }
-  .brand p { font-size:11px; color:var(--muted); margin-top:1px; }
-  .header-actions { display:flex; align-items:center; gap:8px; }
-  .icon-btn, .pill-btn { border:1px solid var(--line); background:var(--btn-bg); color:var(--btn-ink); border-radius:10px; padding:7px 10px; font-size:13px; font-weight:700; cursor:pointer; }
-  .pill-btn { background:var(--primary-btn); color:var(--primary-btn-ink); border-color:transparent; display:none; }
-  .pill-btn:hover { filter:brightness(1.05); }
+  /* SKELETONS */
+  .skeleton-tile,.skeleton-card,.skeleton-line{background:var(--soft);border:1px solid var(--line);border-radius:12px;position:relative;overflow:hidden}
+  .skeleton-tile{height:90px}
+  .skeleton-card{height:140px;border-radius:14px}
+  .skeleton-line{height:14px;margin:8px 0;border-radius:6px}
+  .skeleton-tile::after,.skeleton-card::after,.skeleton-line::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);
+    animation:shimmer 1.5s infinite;transform:translateX(-100%)
+  }
+  @keyframes shimmer{to{transform:translateX(100%)}}
+  :root[data-theme="dark"] .skeleton-tile::after,
+  :root[data-theme="dark"] .skeleton-card::after,
+  :root[data-theme="dark"] .skeleton-line::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent)}
 
-  .location-bar { max-width:1150px; margin:8px auto 0; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .loc-label { font-size:16px; }
-  select { font-size:14px; font-weight:600; padding:8px 12px; border-radius:10px; border:1px solid var(--line); background:var(--select-bg); color:var(--ink); min-width:170px; }
-  .chip { display:inline-block; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px; white-space:nowrap; }
-  .chip.ok { background:var(--chip-ok-bg); color:var(--chip-ok-ink); }
-  .chip.warn { background:var(--chip-warn-bg); color:var(--chip-warn-ink); }
-  .chip.alert { background:var(--chip-alert-bg); color:var(--chip-alert-ink); }
-  .chip.neutral { background:var(--chip-neutral-bg); color:var(--chip-neutral-ink); }
-
-  /* Pestañas */
-  .tabs { max-width:1150px; margin:10px auto 0; display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; }
-  .tabs::-webkit-scrollbar { display:none; }
-  .tab-btn { border:0; background:var(--tab-bg); color:var(--tab-ink); font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:all .15s; }
-  .tab-btn.active { background:var(--tab-active-bg); color:var(--tab-active-ink); box-shadow:0 4px 12px rgba(37,99,235,.35); }
-  .tab-pane { display:none; }
-  .tab-pane.active { display:block; animation:fadeIn .18s ease; }
-  @keyframes fadeIn { from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;} }
-
-  .wrap { max-width:1150px; margin:14px auto 40px; padding:0 14px; }
-  .card { background:var(--card); border-radius:16px; padding:16px; box-shadow:var(--shadow); margin-bottom:14px; border:1px solid var(--line); }
-  .card h2 { font-size:15px; font-weight:800; margin-bottom:10px; color:var(--ink); letter-spacing:-.01em; }
-  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
-  .row-l { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-  .muted { color:var(--muted); font-size:13px; }
-  .note { font-size:12px; color:var(--muted); margin-top:10px; }
-  .err { color:var(--alert); font-size:13px; font-weight:600; }
-  .grid { display:grid; gap:10px; }
-  .g4 { grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
-  .g3 { grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
-  .tile { background:var(--soft); border-radius:12px; padding:12px; border:1px solid var(--line); }
-  .tile .k { font-size:12px; color:var(--muted); font-weight:600; }
-  .tile .v { font-size:19px; font-weight:800; margin-top:2px; color:var(--ink); }
-  .tile .s { font-size:12px; color:var(--muted); margin-top:2px; }
-  .tile .s.bad { color:var(--alert); }
-  .big { font-size:42px; font-weight:900; color:var(--accent); letter-spacing:-.03em; }
-  .hero-row { display:flex; align-items:center; gap:10px; margin-top:4px; }
-  .hero-ico { font-size:40px; line-height:1; }
-  .zone-badge { font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--chip-neutral-bg); color:var(--chip-neutral-ink); }
-
-  .forecast { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; }
-  .day { min-width:94px; background:var(--soft); border-radius:14px; padding:10px 6px; text-align:center; flex-shrink:0; border:1px solid var(--line); }
-  .day .d { font-size:12px; color:var(--muted); text-transform:capitalize; font-weight:600; }
-  .day .i { font-size:27px; margin:4px 0; }
-  .day .t { font-size:14px; font-weight:800; color:var(--ink); }
-  .day .p { font-size:12px; color:var(--accent); margin-top:2px; font-weight:600; }
-
-  #mapa { height:480px; border-radius:14px; background:var(--map-bg); border:1px solid var(--line); overflow:hidden; }
-  .map-tools { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
-  .map-tools button { border:1px solid var(--line); background:var(--btn-bg); color:var(--btn-ink); padding:7px 12px; border-radius:999px; cursor:pointer; font-size:12px; font-weight:700; }
-  .map-tools button:hover { border-color:var(--accent); color:var(--accent); }
-
-  .alert-card { display:flex; flex-direction:column; gap:8px; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:12px; text-decoration:none; color:var(--ink); }
-  .alert-card:hover { border-color:var(--accent); }
-  .alert-card .nombre { font-size:14px; font-weight:800; color:var(--ink); }
-  .alert-card .estado { font-size:12px; font-weight:700; padding:7px 10px; border-radius:8px; }
-  .alert-card .estado.ok { background:var(--chip-ok-bg); color:var(--chip-ok-ink); }
-  .alert-card .estado.alert { background:var(--chip-alert-bg); color:var(--chip-alert-ink); }
-  .alert-card .estado.neutral { background:var(--chip-neutral-bg); color:var(--chip-neutral-ink); }
-  .alert-card .detalle { font-size:12px; color:var(--muted); word-break:break-word; }
-
-  .stations { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
-  .station { background:var(--soft); border-radius:14px; padding:12px; border:1px solid var(--line); }
-  .station .head { display:flex; justify-content:space-between; font-size:13px; font-weight:800; margin-bottom:6px; gap:8px; color:var(--ink); }
-  .station .head small { color:var(--muted); font-weight:600; }
-  .station .vals { font-size:13px; margin:6px 0; color:var(--ink); }
-  .station iframe { width:100%; height:280px; border:0; border-radius:10px; background:var(--card); margin-top:8px; }
-  .raw { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; background:var(--card); padding:8px; border-radius:8px; margin-top:6px; word-break:break-word; color:var(--ink); border:1px solid var(--line); }
-
-  .inia-item { display:flex; justify-content:space-between; align-items:center; background:var(--soft); border-radius:12px; padding:10px 12px; font-size:13px; gap:8px; border:1px solid var(--line); color:var(--ink); }
-  .inia-item a { font-size:12px; color:var(--primary-btn-ink); background:var(--primary-btn); text-decoration:none; padding:6px 10px; border-radius:8px; font-weight:700; }
-
-  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
-  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:middle; }
-  .quake { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px; gap:8px; color:var(--ink); }
-  .quake:last-child { border-bottom:0; }
-  .firms-item { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--line); font-size:13px; color:var(--ink); }
-  .firms-item:last-child { border-bottom:0; }
-  .subtitulo { font-size:13px; font-weight:800; color:var(--ink); margin:14px 0 8px; }
-  .wind-arrow { background:transparent; border:0; }
-  footer { text-align:center; font-size:11px; color:var(--muted); margin-top:10px; padding:0 8px; }
-  details summary { cursor:pointer; font-size:12px; color:var(--accent); margin-top:6px; font-weight:700; }
+  /* VIEW TRANSITIONS */
+  @media (prefers-reduced-motion: no-preference){
+    ::view-transition-old(root){animation-duration:.18s}
+    ::view-transition-new(root){animation-duration:.18s}
+  }
 
   :root[data-theme="dark"] .leaflet-popup-content-wrapper,
-  :root[data-theme="dark"] .leaflet-popup-tip { background:var(--card); color:var(--ink); }
+  :root[data-theme="dark"] .leaflet-popup-tip{background:var(--card);color:var(--ink)}
   :root[data-theme="dark"] .leaflet-control-layers,
   :root[data-theme="dark"] .leaflet-bar a,
-  :root[data-theme="dark"] .leaflet-control-attribution { background:var(--card) !important; color:var(--ink) !important; border-color:var(--line) !important; }
-  :root[data-theme="dark"] .leaflet-control-attribution a { color:var(--accent) !important; }
-
-  @media (max-width:700px) {
-    .brand h1 { font-size:15px; }
-    .big { font-size:36px; }
-    select { min-width:0; flex:1; }
-    #mapa { height:380px; }
-    .g3 { grid-template-columns:1fr; }
+  :root[data-theme="dark"] .leaflet-control-attribution{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
+  :root[data-theme="dark"] .leaflet-control-attribution a{color:var(--accent)!important}
+  @media (max-width:700px){
+    .brand h1{font-size:15px}.big{font-size:36px}select{min-width:0;flex:1}
+    #mapa{height:380px}.g3{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -201,37 +193,48 @@
     <div class="card">
       <div class="row">
         <h2 id="titNow" style="margin:0;">Clima ahora</h2>
-        <span class="zone-badge" id="zoneBadge">Interior</span>
+        <span class="zone-badge" id="zoneBadge">—</span>
       </div>
-      <div class="grid g4" id="nowBox" style="margin-top:10px;"><div class="tile"><div class="k">Cargando…</div></div></div>
+      <div class="grid g4" id="nowBox" style="margin-top:10px;">
+        <div class="skeleton-tile"></div><div class="skeleton-tile"></div>
+        <div class="skeleton-tile"></div><div class="skeleton-tile"></div>
+      </div>
       <div class="note" id="modeloBox"></div>
     </div>
+
     <div class="card">
       <h2>Indicadores clave</h2>
-      <div class="grid g4" id="indBox"></div>
+      <div class="grid g4" id="indBox">
+        <div class="skeleton-tile"></div><div class="skeleton-tile"></div>
+        <div class="skeleton-tile"></div><div class="skeleton-tile"></div>
+      </div>
       <p class="note" id="indNote">Indicadores calculados desde el pronóstico y CAMS.</p>
-    </div>    <div class="card">
+    </div>
+
+    <div class="card">
       <div class="row">
         <h2 style="margin:0;">☀️ Sol y astronomía</h2>
         <span class="chip neutral" id="solChip">—</span>
       </div>
-      <div class="grid g4" id="solBox" style="margin-top:10px;"></div>
+      <div class="grid g4" id="solBox" style="margin-top:10px;">
+        <div class="skeleton-tile"></div><div class="skeleton-tile"></div>
+        <div class="skeleton-tile"></div><div class="skeleton-tile"></div>
+      </div>
       <p class="note">Horas locales. Salida/puesta de sol y duración del día de Open-Meteo; fase lunar calculada localmente.</p>
     </div>
 
     <div class="card">
       <h2>Pronóstico 10 días</h2>
-      <div class="forecast" id="forecastBox"><div class="muted">Cargando…</div></div>
+      <div class="forecast" id="forecastBox"><div class="skeleton-line" style="width:100%"></div></div>
     </div>
+
     <div class="card">
       <div class="row" style="margin-bottom:8px;">
         <h2 style="margin:0;">📈 Meteograma horario (72 h)</h2>
         <span class="chip neutral">Temp · lluvia · viento</span>
       </div>
       <div id="meteoMsg" class="muted"></div>
-      <div style="position:relative;height:240px;">
-        <canvas id="meteoChart"></canvas>
-      </div>
+      <div style="position:relative;height:240px;"><canvas id="meteoChart"></canvas></div>
       <div class="row" style="margin-top:10px;">
         <div class="row-l">
           <button type="button" style="border:1px solid var(--line);background:var(--btn-bg);color:var(--btn-ink);padding:7px 12px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:700;" onclick="descargarCSVHorario()">⬇️ CSV 72 h</button>
@@ -240,14 +243,17 @@
         </div>
         <span class="muted" id="meteoInfo"></span>
       </div>
-      <p class="note">Datos horarios Open-Meteo. Toca o pasa el cursor por el gráfico para ver valores; exporta CSV para trabajos escolares, agrícolas o análisis.</p>
+      <p class="note">Datos horarios Open-Meteo. Exporta CSV para trabajos escolares, agrícolas o análisis.</p>
     </div>
+
     <div class="card">
       <div class="row" style="margin-bottom:10px;">
         <h2 style="margin:0;">🛩️ Estaciones METAR cercanas</h2>
         <span class="chip neutral">Observación real</span>
       </div>
-      <div class="stations" id="metarBox"><div class="muted">Cargando METAR…</div></div>
+      <div class="stations" id="metarBox">
+        <div class="skeleton-card"></div><div class="skeleton-card"></div>
+      </div>
       <p class="note">NOAA / AviationWeather: Talca/Panguilemo (SCTL), Curicó (SCIC), Concepción/Carriel Sur (SCIE), Chillán (SCCH), Rapa Nui/Mataveri (SCIP).</p>
     </div>
   </section>
@@ -272,13 +278,25 @@
   <section id="tab-aire" class="tab-pane">
     <div class="card">
       <h2>🌫️ Calidad del aire, UV y oleaje — Copernicus CAMS</h2>
-      <div class="grid g4" id="airBox"></div>
+      <div class="grid g4" id="airBox">
+        <div class="skeleton-tile"></div><div class="skeleton-tile"></div><div class="skeleton-tile"></div>
+      </div>
       <p class="note">Variables atmosféricas de Copernicus CAMS vía Open-Meteo Air Quality. Oleaje vía Open-Meteo Marine.</p>
     </div>
     <div class="card">
-      <h2>🛰️ Copernicus / GDACS / NASA</h2>
-      <div id="copernicusBox"><span class="muted">Cargando…</span></div>
-      <p class="note">GDACS (JRC/UN) y Copernicus EMS para eventos en Chile. NASA GIBS se usa como capa satelital del mapa.</p>
+      <div class="row" style="margin-bottom:10px;">
+        <h2 style="margin:0;">🌫️ SINCA (MMA) — estaciones oficiales</h2>
+        <span class="chip neutral" id="sincaChip">Cargando…</span>
+      </div>
+      <div class="stations" id="sincaBox">
+        <div class="skeleton-card"></div><div class="skeleton-card"></div>
+      </div>
+      <p class="note">Red SINCA del Ministerio del Medio Ambiente. Complementa CAMS.</p>
+    </div>
+    <div class="card">
+      <h2>🛰️ Copernicus / GDACS / NASA / ReliefWeb</h2>
+      <div id="copernicusBox"><div class="skeleton-line" style="width:80%"></div><div class="skeleton-line" style="width:60%"></div></div>
+      <p class="note">GDACS, Copernicus EMS, NASA EONET y ReliefWeb Chile como fuentes de desastres/emergencias.</p>
     </div>
   </section>
 
@@ -288,8 +306,22 @@
         <h2 style="margin:0;">🌊 Condiciones marinas y navegación</h2>
         <span class="chip neutral" id="marChip">Cargando…</span>
       </div>
-      <div class="stations" id="marBox" style="margin-top:10px;"><div class="tile"><div class="k">Cargando…</div></div></div>
+      <div class="stations" id="marBox" style="margin-top:10px;">
+        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+      </div>
       <p class="note">Oleaje costero (Open-Meteo Marine) y aguas profundas (NOAA WaveWatch III). No usar como única fuente para navegación; consultar SHOA/SNAM y cartas náuticas oficiales.</p>
+    </div>
+    <div class="card">
+      <h2>🌊 Tabla de mareas</h2>
+      <div class="stations" id="mareasBox">
+        <div class="skeleton-card"></div><div class="skeleton-card"></div>
+      </div>
+      <p class="note">Pleamares y bajamares para Constitución, Talcahuano y Hanga Piko (Rapa Nui). Fuente: base pública de mareas SHOA / respaldo modelo Open-Meteo Marine.</p>
+    </div>
+    <div class="card">
+      <h2>🧭 Recomendaciones para navegación y costa</h2>
+      <div id="recoMarBox" class="muted"><div class="skeleton-line"></div><div class="skeleton-line" style="width:70%"></div></div>
+      <p class="note">Recomendaciones automáticas según altura de ola (escala Douglas), período, swell, mar de viento y avisos de la Armada de Chile.</p>
     </div>
     <div class="card">
       <div class="row" style="margin-bottom:8px;">
@@ -301,18 +333,8 @@
         </div>
       </div>
       <div style="position:relative;height:240px;"><canvas id="marChart"></canvas></div>
-      <p class="note" id="marChartNote">Altura de ola total, swell y mar de viento; período en el eje derecho.</p>
+      <p class="note">Altura de ola total, swell y mar de viento; período en el eje derecho.</p>
     </div>
-    <div class="card">
-      <h2>🌊 Tabla de mareas (SHOA/SNAM)</h2>
-      <div class="stations" id="mareasBox"><div class="muted">Cargando mareas…</div></div>
-      <p class="note">Pleamares y bajamares de hoy y próximos días para Constitución, Talcahuano y Hanga Piko (Rapa Nui).</p>
-    </div>
-    <div class="card">
-      <h2>🧭 Recomendaciones para navegación y costa</h2>
-      <div id="recoMarBox" class="muted">Cargando…</div>
-    </div>
-
     <div class="card">
       <h2>🧭 Enlaces oficiales y notas para navegación</h2>
       <div class="grid g3">
@@ -323,33 +345,15 @@
     </div>
   </section>
 
-  <section id="tab-enso" class="tab-pane">
-    <div class="card">
-      <div class="row">
-        <h2 style="margin:0;">🌡️ Estado ENSO — El Niño / La Niña</h2>
-        <span class="chip neutral" id="ensoChip">Cargando…</span>
-      </div>
-      <div class="grid g4" id="ensoBox" style="margin-top:10px;"></div>
-      <p class="note" id="ensoNote">Fuente: NOAA CPC y Dirección Meteorológica de Chile (DMC).</p>
-    </div>
-    <div class="card">
-      <h2>📈 Índice ONI (Niño-3.4) — últimos 36 trimestres</h2>
-      <div style="position:relative;height:240px;"><canvas id="ensoChart"></canvas></div>
-      <p class="note">ONI: promedio móvil de 3 meses de anomalías de temperatura superficial del mar en Niño-3.4. ±0,5 °C marcan El Niño / La Niña.</p>
-    </div>
-    <div class="card">
-      <h2>🇨🇱 Impactos típicos en Chile y enlace DMC</h2>
-      <div id="ensoImpacto" class="muted">Cargando…</div>
-    </div>
-  </section>
-
   <section id="tab-montana" class="tab-pane">
     <div class="card">
       <div class="row">
         <h2 style="margin:0;">⛰️ Condición de montaña — Maule · Ñuble · Biobío</h2>
         <span class="chip neutral" id="montanaChip">Cargando…</span>
       </div>
-      <div class="stations" id="montanaBox" style="margin-top:10px;"></div>
+      <div class="stations" id="montanaBox" style="margin-top:10px;">
+        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+      </div>
       <p class="note">Nieve reciente, viento en altura, isoterma 0 °C e índice simple de peligro de avalancha (Open-Meteo en altura). No reemplaza avisos oficiales de DMC/SERNAGEOMIN.</p>
     </div>
   </section>
@@ -360,8 +364,42 @@
         <h2 style="margin:0;">🌱 Indicadores agroclimáticos</h2>
         <span class="chip neutral" id="agroChip">Cargando…</span>
       </div>
-      <div class="grid g4" id="agroBox" style="margin-top:10px;"><div class="tile"><div class="k">Cargando…</div></div></div>
+      <div class="grid g4" id="agroBox" style="margin-top:10px;">
+        <div class="skeleton-tile"></div><div class="skeleton-tile"></div>
+        <div class="skeleton-tile"></div><div class="skeleton-tile"></div>
+      </div>
       <p class="note">Horas de frío (&lt;7 °C y &lt;0 °C), GDD base 10 °C desde el 1 de septiembre, humedad/temperatura de suelo y VPD.</p>
+    </div>
+    <div class="card">
+      <h2>📘 Lectura rápida para campo</h2>
+      <div class="grid g3">
+        <div class="tile"><div class="k">Horas de frío (&lt;7 °C)</div><div class="s">Acumulación invernal para frutales de hoja caduca (vid, cerezo, kiwi, nogal).</div></div>
+        <div class="tile"><div class="k">GDD base 10 °C</div><div class="s">Suma térmica para vides, maíz y praderas desde brotación/emergencia.</div></div>
+        <div class="tile"><div class="k">Humedad de suelo</div><div class="s">Contenido volumétrico 3–9 cm (superficial) y 9–27 cm (raíces medias).</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-enso" class="tab-pane">
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0;">🌡️ Estado ENSO — El Niño / La Niña</h2>
+        <span class="chip neutral" id="ensoChip">Cargando…</span>
+      </div>
+      <div class="grid g4" id="ensoBox" style="margin-top:10px;">
+        <div class="skeleton-tile"></div><div class="skeleton-tile"></div>
+        <div class="skeleton-tile"></div><div class="skeleton-tile"></div>
+      </div>
+      <p class="note" id="ensoNote">Fuente: NOAA CPC y Dirección Meteorológica de Chile (DMC).</p>
+    </div>
+    <div class="card">
+      <h2>📈 Índice ONI (Niño-3.4) — últimos 36 trimestres</h2>
+      <div style="position:relative;height:240px;"><canvas id="ensoChart"></canvas></div>
+      <p class="note">ONI: promedio móvil de 3 meses de anomalías de TSM en Niño-3.4. ±0,5 °C marcan El Niño / La Niña.</p>
+    </div>
+    <div class="card">
+      <h2>🇨🇱 Impactos típicos en Chile y enlace DMC</h2>
+      <div id="ensoImpacto" class="muted">Cargando…</div>
     </div>
   </section>
 
@@ -371,7 +409,7 @@
         <h2 style="margin:0;">🔥 Focos de calor (últimas 24 h)</h2>
         <span class="chip neutral" id="firmsChip">Cargando…</span>
       </div>
-      <div id="firmsList" class="muted">Cargando…</div>
+      <div id="firmsList" class="muted"><div class="skeleton-line"></div></div>
       <p class="note">Detecciones satelitales NASA FIRMS (VIIRS).</p>
     </div>
     <div class="card">
@@ -379,7 +417,7 @@
         <h2 style="margin:0;">🌲 CONAF — Incendios forestales</h2>
         <span class="chip neutral" id="conafChip">Cargando…</span>
       </div>
-      <div id="conafList" class="muted">Cargando…</div>
+      <div id="conafList" class="muted"><div class="skeleton-line"></div></div>
       <p class="note">Lectura pública oficial CONAF / IDE Minagri (CIREN).</p>
     </div>
     <div class="card">
@@ -387,17 +425,28 @@
         <h2 style="margin:0;">⚠️ Alertas meteorológicas</h2>
         <span class="chip neutral" id="alertasChip">Cargando…</span>
       </div>
-      <div class="grid g3" id="alertasBox"></div>
-      <p class="note">Las tarjetas muestran el estado y el detalle leído automáticamente desde cada fuente.</p>
+      <div class="grid g3" id="alertasBox">
+        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-bottom:10px;">
+        <h2 style="margin:0;">📢 Avisos DMC (CAP RSS)</h2>
+        <span class="chip neutral" id="dmcChip">Cargando…</span>
+      </div>
+      <div id="dmcBox" class="muted"><div class="skeleton-line"></div></div>
     </div>
     <div class="card">
       <div class="row" style="margin-bottom:10px;">
         <h2 style="margin:0;">🌊 Tsunami, sismos y volcanes</h2>
         <span class="chip neutral" id="geoChip">Cargando…</span>
       </div>
-      <div class="grid g3" id="geoBox"></div>
-      <div class="subtitulo">⚡ Sismos recientes (M4+, USGS + EMSC + CSN/Gael)</div>
-      <div id="sismosBox"><span class="muted">Cargando sismos…</span></div>
+      <div class="grid g3" id="geoBox">
+        <div class="skeleton-card"></div><div class="skeleton-card"></div>
+        <div class="skeleton-card"></div><div class="skeleton-card"></div>
+      </div>
+      <div class="subtitulo">⚡ Sismos recientes (M4+, Chile y Rapa Nui — CSN · USGS · EMSC)</div>
+      <div id="sismosBox"><div class="skeleton-line"></div></div>
       <p class="note">Las alertas de tsunami deben confirmarse en SHOA/SNAM y tsunami.gov.</p>
     </div>
     <div class="card">
@@ -414,873 +463,25 @@
   <section id="tab-estaciones" class="tab-pane">
     <div class="card">
       <h2>🌡️ Estaciones RedMeteo / SERVIMET más cercanas</h2>
-      <div class="stations" id="stationsBox"></div>
+      <div class="stations" id="stationsBox">
+        <div class="skeleton-card"></div><div class="skeleton-card"></div>
+      </div>
     </div>
     <div class="card">
       <h2>🛰️ Estaciones OSM / Overpass</h2>
-      <div id="osmBox" class="muted">Cargando…</div>
+      <div id="osmBox" class="muted"><div class="skeleton-line"></div></div>
     </div>
     <div class="card">
       <h2>🌾 Red INIA (agrometeorología)</h2>
-      <div class="grid" id="iniaBox"></div>
-      <p class="note">INIA es continental; no tiene estaciones en Rapa Nui.</p>
+      <div class="grid" id="iniaBox"><div class="skeleton-line"></div></div>
     </div>
   </section>
 
   <footer id="footer">Cargando…</footer>
 </main>
+
 <script src="./vendor/chart.umd.min.js"></script>
 <script src="./vendor/leaflet.js"></script>
-<script>
-const COMUNAS = {
-  "Talca":        { lat:-35.4264, lon:-71.6554, slug:"talca",       costera:false },
-  "Cumpeo":       { lat:-35.26,   lon:-71.27,   slug:"cumpeo",      costera:false },
-  "Río Claro":    { lat:-35.31,   lon:-71.28,   slug:"rio-claro",   costera:false },
-  "Molina":       { lat:-35.12,   lon:-71.28,   slug:"molina",      costera:false },
-  "Curicó":       { lat:-34.98,   lon:-71.24,   slug:"curico",      costera:false },
-  "Constitución": { lat:-35.33,   lon:-72.42,   slug:"constitucion",costera:true  },
-  "Chillán":      { lat:-36.61,   lon:-72.10,   slug:"chillan",     costera:false },
-  "Talcahuano":   { lat:-36.72,   lon:-73.12,   slug:"talcahuano",  costera:true  },
-  "Hualpén":      { lat:-36.80,   lon:-73.15,   slug:"hualpen",     costera:true  },
-  "Concepción":   { lat:-36.83,   lon:-73.05,   slug:"concepcion",  costera:true  },
-  "Rapa Nui":     { lat:-27.15,   lon:-109.43,  slug:"rapa-nui",    costera:true  }
-};
-const REDMETEO_FALLBACK = [
-  {nombre:"Hualpén — Faro Punta Hualpén",codigo:"RMCL0139",lat:-36.80,lon:-73.15},
-  {nombre:"Talcahuano — Capitanía de Puerto",codigo:"RMCL0137",lat:-36.72,lon:-73.12},
-  {nombre:"Lirquén — Capitanía de Puerto",codigo:"RMCL0136",lat:-36.73,lon:-72.98},
-  {nombre:"Talcahuano — Faro Isla Quiriquina",codigo:"RMCL0138",lat:-36.62,lon:-73.07}
-];
-const VOLCANES = [
-  {nombre:"Descabezado Grande",lat:-35.58,lon:-70.75},
-  {nombre:"Cerro Azul",lat:-35.65,lon:-70.76},
-  {nombre:"Nevados de Chillán",lat:-36.86,lon:-71.38},
-  {nombre:"Copahue",lat:-37.85,lon:-71.17},
-  {nombre:"Planchón-Peteroa",lat:-35.24,lon:-70.57}
-];
-const FUENTES_ALERTA = [
-  {id:"meteochile",nombre:"MeteoChile",url:"https://www.meteochile.gob.cl",detalle:"Alertas y pronósticos"},
-  {id:"onemi",nombre:"ONEMI / SENAPRED",url:"https://www.senapred.cl",detalle:"Emergencias por región"},
-  {id:"redmeteo",nombre:"RedMeteo",url:"https://redmeteo.cl",detalle:"Estaciones costeras"}
-];
-const FUENTES_GEO = [
-  {id:"shoa",nombre:"SHOA / SNAM (Chile)",url:"https://www.shoa.cl",detalle:"Alertas de tsunami en Chile"},
-  {id:"noaa_tsunami",nombre:"NOAA · Tsunami",url:"https://www.tsunami.gov",detalle:"PTWC/NTWC"},
-  {id:"emsc",nombre:"EMSC",url:"https://www.emsc-csem.org",detalle:"Sismos globales"},
-  {id:"sernageomin",nombre:"SERNAGEOMIN · OVDAS",url:"https://www.sernageomin.cl",detalle:"Volcanes Maule y Biobío"}
-];
-const CLIMA = {0:"Despejado",1:"Mayormente despejado",2:"Parcialmente nublado",3:"Nublado",45:"Niebla",48:"Niebla con escarcha",51:"Llovizna ligera",53:"Llovizna",55:"Llovizna intensa",61:"Lluvia ligera",63:"Lluvia",65:"Lluvia intensa",71:"Nieve ligera",73:"Nieve",75:"Nieve intensa",80:"Chubascos",81:"Chubascos",82:"Chubascos intensos",95:"Tormenta",96:"Tormenta con granizo",99:"Tormenta fuerte"};
-const ICONO = {0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",51:"🌦️",53:"🌦️",55:"🌧️",61:"🌧️",63:"🌧️",65:"⛈️",71:"🌨️",73:"🌨️",75:"❄️",80:"🌦️",81:"🌧️",82:"⛈️",95:"⛈️",96:"⛈️",99:"⛈️"};
-const BASE_PANEL = "data/panel/";
-const UMBRAL_HORAS = 2;
-let map, grupos = {}, cacheGlobal = {}, comunaActual = null, meteoChart = null;
-
-function $(id){ return document.getElementById(id); }
-function esc(s){ let x=String(s ?? ""); x=x.replace(/[\u{1F1E6}-\u{1F1FF}]{2}/gu,""); return x.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function chip(el,cls,txt){ el.className="chip "+cls; el.textContent=txt; }
-function distanciaKm(a,b){ const R=6371,t=x=>x*Math.PI/180; const dLat=t(b.lat-a.lat),dLon=t(b.lon-a.lon); const h=Math.sin(dLat/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLon/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
-function horasDesde(iso){ if(!iso) return Infinity; return (Date.now()-new Date(iso).getTime())/3600000; }
-function fmt(n,dec=0){ return (n===null||n===undefined||isNaN(n))?"—":Number(n).toFixed(dec); }
-async function leerJSON(archivo){ const r=await fetch(BASE_PANEL+archivo+"?t="+Date.now()); if(!r.ok) throw new Error(r.status); return r.json(); }
-
-function initThemeButton(){
-  const btn = $("themeBtn");
-  function setLabel(){ btn.textContent = document.documentElement.getAttribute("data-theme")==="dark" ? "☀️" : "🌙"; }
-  setLabel();
-  btn.addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("panel-theme", next); } catch(e){}
-    if(window.redibujarMar) window.redibujarMar();
-    if(window.redibujarEnso) window.redibujarEnso();
-    if(window.actualizarTemaGrafico) actualizarTemaGrafico();
-    setLabel();
-  });
-}
-
-function initTabs(){
-  const btns=document.querySelectorAll(".tab-btn");
-  const panes=document.querySelectorAll(".tab-pane");
-  function activate(name){
-    btns.forEach(b=>b.classList.toggle("active", b.dataset.tab===name));
-    panes.forEach(p=>p.classList.toggle("active", p.id==="tab-"+name));
-    try{ localStorage.setItem("panel-tab", name); }catch(e){}
-    if(name==="mar" && window.redibujarMar) setTimeout(()=>window.redibujarMar(), 120);
-    if(name==="enso" && window.redibujarEnso) setTimeout(()=>window.redibujarEnso(), 120);
-    if(name==="mapa"){
-      if(!map){ initMap(); }
-      setTimeout(()=>{ if(map) map.invalidateSize(); }, 120);
-    }
-  }
-  btns.forEach(b=>b.addEventListener("click", ()=>activate(b.dataset.tab)));
-  let saved="resumen";
-  try{ saved=localStorage.getItem("panel-tab")||"resumen"; }catch(e){}
-  activate(saved);
-}
-
-function initMap(){
-  if (typeof L === "undefined") { $("mapa").innerHTML = "<div class='err' style='padding:12px'>Leaflet no cargado</div>"; return; }
-  const darkMode = document.documentElement.getAttribute("data-theme")==="dark";
-  map = L.map("mapa").setView([-35.6,-72.3], 6);
-  const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OSM"});
-  const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Esri"});
-  const cartoClaro = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:20,attribution:"Esri, HERE, Garmin, © OpenStreetMap contributors"});
-  const cartoOscuro = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:20,attribution:"Esri, HERE, Garmin, © OpenStreetMap contributors"});
-  (darkMode ? cartoOscuro : osm).addTo(map);
-  const d = new Date(Date.now()-86400000).toISOString().slice(0,10);
-  const gibs = L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${d}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,{maxNativeZoom:9,maxZoom:19,attribution:"NASA GIBS",opacity:0.85});
-  const conafWms = L.tileLayer.wms("https://esri.ciren.cl/server/services/IDEMINAGRI/INCENDIOS/MapServer/WMSServer", { layers: "0,1,2,3", format: "image/png", transparent: true, version: "1.3.0", attribution: "CONAF / IDE Minagri" });
-  grupos = { sismos:L.layerGroup().addTo(map), firms:L.layerGroup().addTo(map), metar:L.layerGroup().addTo(map), redmeteo:L.layerGroup().addTo(map), osm:L.layerGroup(), viento:L.layerGroup().addTo(map), volcanes:L.layerGroup().addTo(map), zonas:L.layerGroup().addTo(map), conaf:L.layerGroup().addTo(map) };
-  L.control.layers({"OpenStreetMap":osm,"Satélite Esri":sat,"Gris claro":cartoClaro,"Gris oscuro":cartoOscuro}, {"Satélite NASA GIBS":gibs,"Sismos":grupos.sismos,"Focos FIRMS":grupos.firms,"Incendios CONAF (WMS)":conafWms,"Estaciones METAR":grupos.metar,"RedMeteo":grupos.redmeteo,"OSM":grupos.osm,"Viento":grupos.viento,"Volcanes":grupos.volcanes,"Zonas":grupos.zonas}, {collapsed:false}).addTo(map);
-  fetch("https://api.rainviewer.com/public/weather-maps.json").then(r=>r.json()).then(d=>{
-    const frames = d.radar && d.radar.past;
-    if (frames && frames.length) {
-      const path = frames[frames.length-1].path;
-      L.tileLayer(`https://tilecache.rainviewer.com${path}/256/{z}/{x}/{y}/2/1_1.png`,{opacity:0.6,attribution:"RainViewer"}).addTo(map);
-    }
-  }).catch(()=>{});
-  renderMapaZonas();
-  if(cacheGlobal.sismos) renderMapaSismos(cacheGlobal.sismos);
-  if(cacheGlobal.firms) renderMapaFirms(cacheGlobal.firms);
-  if(cacheGlobal.metar) renderMapaMetar(cacheGlobal.metar);
-  if(cacheGlobal.redmeteo) renderMapaRedMeteo(cacheGlobal.redmeteo);
-  if(cacheGlobal.osm) renderMapaOSM(cacheGlobal.osm);
-  if(cacheGlobal.viento) renderMapaViento(cacheGlobal.viento);
-  if(cacheGlobal.alertas) renderMapaVolcanes(cacheGlobal.alertas);
-  if(cacheGlobal.conaf) renderMapaConaf(cacheGlobal.conaf);
-}
-function irAZona(z){ if(!map) return; if(z==="rapa") map.setView([-27.15,-109.43],11); else if(z==="concepcion") map.setView([-36.8,-73.1],11); else if(z==="maule") map.setView([-35.35,-71.3],9); else map.fitBounds([[-38.0,-74.0],[-34.0,-70.0]]); }
-function renderMapaZonas(){ if(!map) return; grupos.zonas.clearLayers(); [{nombre:"Talca / Río Claro",lat:-35.35,lon:-71.35},{nombre:"Concepción",lat:-36.82,lon:-73.05},{nombre:"Rapa Nui",lat:-27.15,lon:-109.43}].forEach(p=>{ L.circleMarker([p.lat,p.lon],{radius:7,color:"#2563eb",fillColor:"#2563eb",fillOpacity:.85}).bindPopup(`<b>${esc(p.nombre)}</b>`).addTo(grupos.zonas); }); }
-function renderMapaSismos(s){ if(!map) return; grupos.sismos.clearLayers(); (s?.eventos||[]).forEach(ev=>{ if(ev.lat==null||ev.lon==null) return; const color=ev.mag>=6?"#d64545":ev.mag>=5?"#e67e22":"#2563eb"; L.circleMarker([ev.lat,ev.lon],{radius:Math.max(4,(ev.mag||4)*1.8),color,fillColor:color,fillOpacity:.7}).bindPopup(`<b>M${esc(ev.mag)}</b> · ${esc(ev.place)}<br>${esc(ev.time||"")}<br><small>${esc(ev.source||"")}</small>`).addTo(grupos.sismos); }); }
-function renderMapaFirms(f){ if(!map) return; grupos.firms.clearLayers(); (f?.focos||[]).forEach(x=>{ if(x.lat==null||x.lon==null) return; L.circleMarker([x.lat,x.lon],{radius:4,color:x.confiable?"#d64545":"#e67e22",fillColor:"#ff6b35",fillOpacity:.85}).bindPopup(`FIRMS ${esc(x.acq_date)} ${esc(x.acq_time)}`).addTo(grupos.firms); }); }
-function renderMapaMetar(m){ if(!map) return; grupos.metar.clearLayers(); (m?.estaciones||[]).forEach(e=>{ if(e.lat==null||e.lon==null) return; const color=e.ok?"#0ea5e9":"#8b95a7"; L.circleMarker([e.lat,e.lon],{radius:6,color,fillColor:color,fillOpacity:.9}).bindPopup(`<b>${esc(e.nombre)} (${esc(e.icao)})</b><br>${e.ok?`T: ${fmt(e.temp,1)} °C`:"Sin dato"}`).addTo(grupos.metar); }); }
-function renderMapaRedMeteo(rm){ if(!map) return; grupos.redmeteo.clearLayers(); (rm?.estaciones||[]).forEach(e=>{ if(e.lat==null||e.lon==null) return; L.circleMarker([e.lat,e.lon],{radius:6,color:e.ok?"#1f9d55":"#999",fillColor:e.ok?"#1f9d55":"#999",fillOpacity:.85}).bindPopup(`<b>${esc(e.nombre)}</b><br>T: ${fmt(e.temperatura,1)} °C`).addTo(grupos.redmeteo); }); }
-function renderMapaOSM(os){ if(!map) return; grupos.osm.clearLayers(); (o(s?.estaciones || s?.sinca)||[]).forEach(e=>{ L.circleMarker([e.lat,e.lon],{radius:4,color:"#7c3aed",fillColor:"#b79cf0",fillOpacity:.8}).bindPopup(`<b>${esc(e.nombre)}</b>`).addTo(grupos.osm); }); }
-function renderMapaViento(v){ if(!map) return; grupos.viento.clearLayers(); (v?.puntos||[]).forEach(p=>{ const vel=p.velocidad??0; const color=vel<15?"#4f6bed":vel<30?"#1f9d55":vel<45?"#c98a00":"#d64545"; const rot=((p.direccion??0)+180)%360; const icon=L.divIcon({className:"wind-arrow",html:`<div style="transform:rotate(${rot}deg);color:${color};font-size:16px;font-weight:700;line-height:1;">↑</div>`,iconSize:[16,16],iconAnchor:[8,8]}); L.marker([p.lat,p.lon],{icon}).bindPopup(`Viento ${fmt(vel)} km/h`).addTo(grupos.viento); }); }
-function renderMapaVolcanes(al){ if(!map) return; grupos.volcanes.clearLayers(); const info=al?.fuentes?.sernageomin?.info||""; const conAlerta=al?.fuentes?.sernageomin?.estado==="con_alerta"; VOLCANES.forEach(v=>{ L.circleMarker([v.lat,v.lon],{radius:6,color:conAlerta?"#d64545":"#1f9d55",fillColor:conAlerta?"#d64545":"#1f9d55",fillOpacity:.8}).bindPopup(`<b>${esc(v.nombre)}</b><br>${esc(info)}`).addTo(grupos.volcanes); }); }
-function renderMapaConaf(c){ if(!map || !grupos.conaf) return; grupos.conaf.clearLayers(); (c?.eventos||[]).forEach(e=>{ if(e.lat==null || e.lon==null) return; L.circleMarker([e.lat,e.lon],{radius:6,color:"#d64545",fillColor:"#ff6b35",fillOpacity:.9}).bindPopup(`<b>🔥 ${esc(e.nombre||"Incendio CONAF")}</b><br>${esc(e.comuna||"")} ${esc(e.region||"")}<br>${e.superficie_ha!=null?fmt(e.superficie_ha,1)+" ha":""}`).addTo(grupos.conaf); }); }
-
-async function fetchOpenMeteoDirecto(c){ const url=`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&timezone=America/Santiago&forecast_days=10&hourly=uv_index,temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,cloud_cover&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,et0_fao_evapotranspiration,uv_index_max,sunrise,sunset,daylight_duration,sunshine_duration,wind_speed_10m_max,wind_gusts_10m_max`; const r=await fetch(url); if(!r.ok) throw new Error("Open-Meteo "+r.status); return r.json(); }
-async function fetchAireDirecto(c){ const url=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${c.lat}&longitude=${c.lon}&current=pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,aerosol_optical_depth,dust,uv_index,us_aqi,european_aqi&timezone=America/Santiago`; const r=await fetch(url); if(!r.ok) throw new Error("Aire "+r.status); return r.json(); }
-async function fetchOleajeDirecto(c){ const url=`https://marine-api.open-meteo.com/v1/marine?latitude=${c.lat}&longitude=${c.lon}&current=wave_height,wave_period,wave_direction,swell_wave_height,sea_surface_temperature&timezone=America/Santiago`; const r=await fetch(url); if(!r.ok) throw new Error("Oleaje "+r.status); return r.json(); }
-function indicadoresDesde(om){ const d=om.daily,cur=om.current; const heladas=d.temperature_2m_min.slice(0,3).filter(t=>t!==null&&t<2).length; const et0=d.et0_fao_evapotranspiration.slice(0,7).reduce((a,x)=>a+(x||0),0); const lluvia=d.precipitation_sum.slice(0,7).reduce((a,x)=>a+(x||0),0); return {noches_con_helada_3d:heladas,evapotranspiracion_7d_mm:Math.round(et0*10)/10,lluvia_pronostico_7d_mm:Math.round(lluvia*10)/10,balance_hidrico_7d_mm:Math.round((lluvia-et0)*10)/10,uv_maximo_hoy:d.uv_index_max[0],riesgo_incendio_simple:cur.temperature_2m>=28&&cur.relative_humidity_2m<=25&&cur.wind_speed_10m>=20}; }
-function uvNivel(u){ return (u==null||isNaN(u))?"—":u>=11?"Extremo":u>=8?"Muy alto":u>=6?"Alto":u>=3?"Moderado":"Bajo"; }
-function renderClima(om,actualizado){
-  const cur=om.current;
-  $("titNow").textContent=`Clima ahora — ${$("comuna").value}`;
-  const hora=actualizado?new Date(actualizado):new Date();
-  const code=cur.weather_code;
-  $("nowBox").innerHTML=`
-    <div class="tile"><div class="k">${esc(CLIMA[code]||"Variable")}</div><div class="hero-row"><span class="hero-ico">${ICONO[code]||"🌡️"}</span><span class="big">${fmt(cur.temperature_2m)}°C</span></div></div>
-    <div class="tile"><div class="k">Humedad</div><div class="v">${fmt(cur.relative_humidity_2m)}%</div><div class="s">Relativa</div></div>
-    <div class="tile"><div class="k">Viento</div><div class="v">${fmt(cur.wind_speed_10m)} km/h</div><div class="s">Dir. ${fmt(cur.wind_direction_10m)}°</div></div>
-    <div class="tile"><div class="k">Actualizado</div><div class="v" style="font-size:15px">${hora.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false})}</div><div class="s">${hora.toLocaleDateString("es-CL")}</div></div>`;
-  const d=om.daily;
-  $("forecastBox").innerHTML=d.time.map((t,i)=>{
-    const dia=new Date(t+"T12:00:00").toLocaleDateString("es-CL",{weekday:"short",day:"numeric"});
-    return `<div class="day"><div class="d">${esc(dia)}</div><div class="i">${ICONO[d.weather_code[i]]||"❓"}</div><div class="t">${fmt(d.temperature_2m_max[i])}° / ${fmt(d.temperature_2m_min[i])}°</div><div class="p">💧 ${d.precipitation_probability_max[i]??0}%</div></div>`;
-  }).join("");
-}
-function renderIndicadores(ind,zona,aire){
-  const helada=ind.noches_con_helada_3d>0, balance=ind.balance_hidrico_7d_mm;
-  const uvMax=ind.uv_maximo_hoy;
-  let uvAct=ind.uv_actual;
-  if((uvAct===null||uvAct===undefined) && aire && aire.current && aire.current.uv_index!=null){ uvAct=aire.current.uv_index; }
-  const uvMostrar = (uvAct!==null && uvAct!==undefined) ? uvAct : uvMax;
-  const etiquetaUV = (uvAct!==null && uvAct!==undefined) ? "Índice UV actual" : "Índice UV máximo";
-  const subUV = (ind.uv_hora_max ? "Pico hoy " + ind.uv_hora_max + " · " : "") + "Máx. hoy " + fmt(uvMax,1) + " (" + uvNivel(uvMax) + ")";
-  $("indBox").innerHTML=`
-    <div class="tile"><div class="k">Riesgo de helada (3d)</div><div class="v">${helada?"⚠️ "+ind.noches_con_helada_3d+" noche(s)":"Sin riesgo"}</div><div class="s">Mínima bajo 2 °C</div></div>
-    <div class="tile"><div class="k">Balance hídrico (7d)</div><div class="v" style="color:${balance!==null&&balance<0?"var(--alert)":"var(--ok)"}">${balance===null?"—":(balance>0?"+":"")+fmt(balance,1)+" mm"}</div><div class="s">Lluvia − evapotranspiración</div></div>
-    <div class="tile"><div class="k">${etiquetaUV}</div><div class="v">${fmt(uvMostrar,1)} · ${uvNivel(uvMostrar)}</div><div class="s">${esc(subUV)}</div></div>
-    <div class="tile"><div class="k">Incendio (simple)</div><div class="v">${ind.riesgo_incendio_simple?"🔥 Elevado":"Normal"}</div><div class="s">Calor + baja humedad + viento</div></div>`;
-  $("indNote").textContent=(ind.dato_incompleto?"⚠️ Pronóstico incompleto; balance puede faltar. ":"")+"Indicadores calculados desde el pronóstico y CAMS.";
-}
-function renderAire(comuna,aire,oleaje){
-  const a=aire&&aire.current;
-  const tiles=[];
-  if(!a){
-    tiles.push(`<div class="tile"><div class="k">Calidad del aire</div><div class="v">No disponible</div><div class="s bad">Sin respuesta de CAMS/Open-Meteo</div></div>`);
-  } else {
-    [["PM2.5","pm2_5","µg/m³"],["PM10","pm10","µg/m³"],["NO₂","nitrogen_dioxide","µg/m³"],["O₃","ozone","µg/m³"],["SO₂","sulphur_dioxide","µg/m³"],["UV CAMS","uv_index",""],["AQI EE.UU.","us_aqi",""],["AQI Europa","european_aqi",""]].forEach(([label,key,unit])=>{
-      if(a[key]!=null) tiles.push(`<div class="tile"><div class="k">${label}</div><div class="v">${fmt(a[key], key.includes("aqi")?0:1)} ${unit}</div><div class="s">CAMS/Copernicus</div></div>`);
-    });
-  }
-  if(comuna.costera){
-    const o=oleaje&&oleaje.current;
-    if(o){
-      tiles.push(`<div class="tile"><div class="k">Oleaje</div><div class="v">${fmt(o.wave_height,1)} m</div><div class="s">Período ${fmt(o.wave_period,1)} s · dir ${fmt(o.wave_direction)}°</div></div>`);
-      if(o.swell_wave_height!=null) tiles.push(`<div class="tile"><div class="k">Mar de fondo</div><div class="v">${fmt(o.swell_wave_height,1)} m</div><div class="s">Swell</div></div>`);
-      if(o.sea_surface_temperature!=null) tiles.push(`<div class="tile"><div class="k">Temp. del mar</div><div class="v">${fmt(o.sea_surface_temperature,1)} °C</div><div class="s">Open-Meteo Marine</div></div>`);
-    } else {
-      tiles.push(`<div class="tile"><div class="k">Oleaje</div><div class="v">No disponible</div><div class="s bad">Sin respuesta marina</div></div>`);
-    }
-  }
-  $("airBox").innerHTML=tiles.join("");
-}
-
-function faseLunar(fecha){
-  const ref = Date.UTC(2000, 0, 6, 18, 14, 0);
-  const synodic = 29.530588853 * 86400000;
-  const diff = fecha.getTime() - ref;
-  let age = (diff % synodic) / 86400000;
-  if(age < 0) age += 29.530588853;
-  const phase = age / 29.530588853;
-  let nombre;
-  if(phase < 0.03 || phase >= 0.97) nombre = "Luna nueva";
-  else if(phase < 0.22) nombre = "Creciente";
-  else if(phase < 0.28) nombre = "Cuarto creciente";
-  else if(phase < 0.47) nombre = "Gibosa creciente";
-  else if(phase < 0.53) nombre = "Luna llena";
-  else if(phase < 0.72) nombre = "Gibosa menguante";
-  else if(phase < 0.78) nombre = "Cuarto menguante";
-  else nombre = "Menguante";
-  const iluminacion = Math.round((1 - Math.cos(2 * Math.PI * phase)) / 2 * 100);
-  return { edad: age, fase: nombre, iluminacion };
-}
-function renderSol(om, comuna, actualizado){
-  const box = $("solBox"), chipEl = $("solChip");
-  if(!box || !chipEl) return;
-  const d = om && om.daily;
-  if(!d || !d.sunrise || !d.sunset || !d.sunrise.length || !d.sunset.length){
-    chip(chipEl, "neutral", "Sin datos solares");
-    box.innerHTML = `<div class="tile"><div class="k">Sol</div><div class="v">No disponible</div><div class="s">Open-Meteo no entregó sunrise/sunset.</div></div>`;
-    return;
-  }
-  const i = 0;
-  const sunrise = new Date(d.sunrise[i]);
-  const sunset = new Date(d.sunset[i]);
-  const ahora = new Date();
-  const esDia = ahora >= sunrise && ahora <= sunset;
-  const fmtHora = dt => dt.toLocaleTimeString("es-CL", {hour:"2-digit", minute:"2-digit", hour12:false});
-  const durSeg = d.daylight_duration && d.daylight_duration[i];
-  const durH = durSeg != null ? Math.floor(durSeg / 3600) : null;
-  const durM = durSeg != null ? Math.round((durSeg % 3600) / 60) : null;
-  const mediodia = new Date((sunrise.getTime() + sunset.getTime()) / 2);
-  const luna = faseLunar(ahora);
-
-  chipEl.className = "chip " + (esDia ? "warn" : "neutral");
-  chipEl.textContent = esDia ? "☀️ Es de día" : "🌙 Es de noche";
-
-  box.innerHTML = `
-    <div class="tile"><div class="k">Salida del sol</div><div class="v">${fmtHora(sunrise)}</div><div class="s">${esDia ? "Ya salió" : "Próxima salida"}</div></div>
-    <div class="tile"><div class="k">Puesta del sol</div><div class="v">${fmtHora(sunset)}</div><div class="s">${esDia ? "Hoy" : "Ya se puso"}</div></div>
-    <div class="tile"><div class="k">Duración del día</div><div class="v">${durH != null ? durH + " h " + durM + " min" : "—"}</div><div class="s">Mediodía solar ${fmtHora(mediodia)}</div></div>
-    <div class="tile"><div class="k">Fase lunar</div><div class="v">${luna.fase}</div><div class="s">Edad ${fmt(luna.edad,1)} d · ${luna.iluminacion}% iluminada</div></div>
-  `;
-}
-
-function renderModelos(met){
-  if(!met){ $("modeloBox").textContent=""; return; }
-  const hora=met.hora_modelo?new Date(met.hora_modelo).toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false}):"";
-  $("modeloBox").textContent=`Segundo modelo (MET Norway): ${fmt(met.temperatura,1)}°C · humedad ${fmt(met.humedad)}% · viento ${fmt(met.viento_ms,1)} m/s · hora ${hora}`;
-}
-function renderFuentes(lista,boxId,chipId,datos){
-  const fuentes=datos&&datos.fuentes?datos.fuentes:{};
-  const horas=datos?horasDesde(datos.actualizado):Infinity;
-  $(boxId).innerHTML=lista.map(f=>{
-    const info=fuentes[f.id];
-    let estadoHtml;
-    if(!info||info.estado==="sin_datos"){
-      estadoHtml=`<div class="estado neutral">Sin datos automáticos</div>`;
-    } else if(info.estado==="con_alerta"){
-      const txt=(info.alertas&&info.alertas.length)?info.alertas.join(" · "):"Alerta vigente";
-      estadoHtml=`<div class="estado alert">⚠️ ${esc(txt)}</div>`;
-    } else {
-      estadoHtml=`<div class="estado ok">✓ Sin alerta</div>`;
-    }
-    const detalle=info&&info.info?`<div class="detalle">${esc(info.info)}</div>`:`<div class="detalle">${esc(f.detalle)}</div>`;
-    return `<a class="alert-card" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer"><div class="nombre">${esc(f.nombre)}</div>${estadoHtml}${detalle}</a>`;
-  }).join("");
-  if(!datos) chip($(chipId),"neutral","Sin conexión");
-  else if(horas>UMBRAL_HORAS) chip($(chipId),"warn","Datos antiguos");
-  else chip($(chipId),"ok","Actualizado");
-}
-function renderAlertasData(datos){
-  cacheGlobal.alertas=datos;
-  renderFuentes(FUENTES_ALERTA,"alertasBox","alertasChip",datos);
-  renderFuentes(FUENTES_GEO,"geoBox","geoChip",datos);
-  renderMapaVolcanes(datos);
-}
-function renderCopernicusCard(co){
-  if(!co){ $("copernicusBox").innerHTML=`<span class="muted">Sin copernicus.json</span>`; return; }
-  const gdacs=co.gdacs?.eventos||[];
-  const ems=co.ems?.activaciones||[];
-  let html=`<p class="muted">CAMS: ${esc(co.cams?.fuente||"Open-Meteo")} · actualizado ${esc(co.actualizado||"—")}</p>`;
-  html+=`<div class="subtitulo">GDACS — eventos recientes en Chile</div>`;
-  html+=(!gdacs.length)?`<div class="muted">Sin eventos recientes.</div>`:gdacs.map(e=>`<div class="quake"><span><b>${esc(e.titulo)}</b><br><span class="muted">${esc(e.descripcion)}</span></span><span class="muted">${esc(e.fecha)}</span></div>`).join("");
-  html+=`<div class="subtitulo">Copernicus EMS — activaciones Chile</div>`;
-  html+=(!ems.length)?`<div class="muted">Sin activaciones recientes.</div>`:ems.map(e=>`<div class="quake"><span>${esc(e.titulo)}</span></div>`).join("");
-  $("copernicusBox").innerHTML=html;
-}
-function renderSismosList(s){
-  if(!s||!s.eventos||!s.eventos.length){ $("sismosBox").innerHTML=`<span class="chip ok">Sin sismos M4+</span>`; return; }
-  $("sismosBox").innerHTML=s.eventos.slice(0,12).map(ev=>{
-    const hora=ev.time?new Date(ev.time).toLocaleString("es-CL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}):"";
-    return `<div class="quake"><span><b>M${esc(ev.mag)}</b> ${esc(ev.place)} <span class="chip neutral">${esc(ev.source||"")}</span></span><span class="muted">${esc(hora)}</span></div>`;
-  }).join("");
-}
-function renderFirmsCard(f){
-  if(!f){ chip($("firmsChip"),"neutral","Sin firms.json"); $("firmsList").innerHTML="<span class='muted'>Sin datos</span>"; return; }
-  if(f.error && (!f.focos||!f.focos.length)){
-    chip($("firmsChip"),"warn","Sin datos: revisar FIRMS_KEY");
-    $("firmsList").innerHTML=`<span class="err">${esc(f.error)}</span>`;
-    return;
-  }
-  const horas=horasDesde(f.actualizado);
-  if(horas>UMBRAL_HORAS) chip($("firmsChip"),"warn",`Desactualizado · ${f.confiables||0} confiables`);
-  else chip($("firmsChip"),(f.confiables||0)>0?"alert":"ok",`${f.confiables||0} confiables · ${f.detecciones_24h||0} totales`);
-  const focos=f.focos||[];
-  if(!focos.length){ $("firmsList").innerHTML=`<span class="muted">Sin detecciones en las zonas.</span>`; return; }
-  $("firmsList").innerHTML=focos.slice(0,10).map(x=>`<div class="firms-item"><span>${esc(x.acq_date)} ${esc(x.acq_time)} · ${fmt(x.lat,2)}, ${fmt(x.lon,2)} · conf ${esc(x.confidence)}</span><span class="muted">${esc(x.satellite||"")}</span></div>`).join("");
-}
-function renderConafCard(c){
-  const eventos = c?.eventos || [];
-  const box = $("conafList");
-  const chipEl = $("conafChip");
-  if(!chipEl || !box) return;
-  if(!c || !c.actualizado){
-    chip(chipEl,"neutral","Sin datos");
-    box.innerHTML = `<span class="muted">Sin lectura reciente de CONAF.</span>`;
-    return;
-  }
-  const horas = horasDesde(c.actualizado);
-  if(eventos.length > 0) chip(chipEl,"alert",`${eventos.length} incendio(s) reportado(s)`);
-  else if(horas > UMBRAL_HORAS) chip(chipEl,"warn","Desactualizado");
-  else chip(chipEl,"ok","Sin incendios activos en la capa");
-  if(!eventos.length){
-    box.innerHTML = `<span class="muted">CONAF no reporta incendios activos en este momento.</span>`;
-    return;
-  }
-  box.innerHTML = eventos.slice(0,12).map(e=>{
-    const lugar = [e.comuna, e.region].filter(Boolean).join(" · ");
-    const sup = e.superficie_ha != null ? `${fmt(e.superficie_ha,1)} ha` : "";
-    return `<div class="quake"><span><b>🔥 ${esc(e.nombre||"Incendio")}</b> ${esc(lugar)}</span><span class="muted">${esc(sup)}</span></div>`;
-  }).join("");
-}
-function renderMetarCards(m,comuna){
-  const ests=(m&&m.estaciones)?[...m.estaciones]:[];
-  if(!ests.length){ $("metarBox").innerHTML=`<span class="muted">Sin datos METAR.</span>`; return; }
-  ests.forEach(e=> e.km=distanciaKm(comuna,e));
-  ests.sort((a,b)=>a.km-b.km);
-  $("metarBox").innerHTML=ests.map(e=>{
-    const viento=e.wspd!=null?fmt(e.wspd*1.852,0)+" km/h":"—";
-    const hora=e.reportTime?new Date(e.reportTime).toLocaleString("es-CL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}):"";
-    return `<div class="station">
-      <div class="head"><span>${esc(e.nombre)} · ${esc(e.icao)}</span><small>${Math.round(e.km)} km</small></div>
-      <div class="vals">${e.ok?`🌡️ ${fmt(e.temp,1)} °C · 💧 ${fmt(e.dewp,1)} °C · 💨 ${viento}`:`<span class="err">Sin observación METAR reciente</span>`}</div>
-      <div class="muted">${hora?`Observado: ${esc(hora)}`:""}</div>
-      ${e.raw?`<details><summary>METAR crudo</summary><div class="raw">${esc(e.raw)}</div></details>`:""}
-    </div>`;
-  }).join("");
-}
-function renderRedMeteoCards(rm,comuna){
-  const ests=(rm&&rm.estaciones&&rm.estaciones.length?rm.estaciones:REDMETEO_FALLBACK);
-  const ord=ests.map(e=>({...e,km:distanciaKm(comuna,e)})).sort((a,b)=>a.km-b.km);
-  const cerca=ord.filter(e=>e.km<=500);
-  if(!cerca.length){ $("stationsBox").innerHTML=`<div class="muted">No hay estaciones RedMeteo cerca.</div>`; return; }
-  $("stationsBox").innerHTML=cerca.map(e=>`
-    <div class="station">
-      <div class="head"><span>${esc(e.nombre)}</span><small>${Math.round(e.km)} km · ${esc(e.codigo)}</small></div>
-      <div class="vals">${e.ok?`🌡️ ${fmt(e.temperatura,1)} °C · 💧 ${fmt(e.humedad)}% · 💨 ${fmt(e.viento)}`:`<span class="err">${esc(e.error||"Sin datos")}</span>`}</div>
-      <details><summary>Ver widget original RedMeteo</summary><iframe src="${esc(e.url)}" loading="lazy" title="${esc(e.nombre)}"></iframe></details>
-    </div>`).join("");
-}
-function renderOSMCard(os){
-  const ests=o(s?.estaciones || s?.sinca)||[];
-  if(!ests.length){ $("osmBox").innerHTML=`<span class="muted">Sin estaciones OSM.</span>`; return; }
-  $("osmBox").innerHTML=ests.slice(0,12).map(e=>`<div class="quake"><span><b>${esc(e.nombre)}</b> ${esc(e.operador||"")}</span><span class="muted">${fmt(e.lat,2)}, ${fmt(e.lon,2)}</span></div>`).join("");
-}
-function renderINIACards(inia,comuna){
-  if(comuna && comuna.lat>-30){ $("iniaBox").innerHTML=`<div class="muted">INIA es continental; no tiene estaciones en Rapa Nui.</div>`; return; }
-  const ests=inia?.estaciones||[];
-  if(!ests.length){ $("iniaBox").innerHTML=`<div class="muted">Sin datos INIA.</div>`; return; }
-  $("iniaBox").innerHTML=ests.map(s=>`<div class="inia-item"><div><b>${esc(s.nombre)}</b><br><span class="muted">${esc(s.zona)}</span></div><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Abrir INIA</a></div>`).join("");
-}
-
-function _descargar(nombre, contenido, tipo){
-  const blob = new Blob([contenido], {type: tipo || "text/csv;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = nombre;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url), 1000);
-}
-function renderMeteograma(hourly, om, c){
-  const canvas = $("meteoChart");
-  const msg = $("meteoMsg");
-  const info = $("meteoInfo");
-  if(!canvas || !msg) return;
-  const h = hourly || (om && om.hourly);
-  if(!h || !h.time || !h.time.length){
-    msg.innerHTML = `<span class="muted">Sin datos horarios disponibles todavía (se regeneran con la próxima actualización).</span>`;
-    if(meteoChart){ meteoChart.destroy(); meteoChart = null; }
-    return;
-  }
-  if(typeof Chart === "undefined"){
-    msg.innerHTML = `<span class="err">Chart.js no cargado: revisa public/vendor/chart.umd.min.js</span>`;
-    return;
-  }
-  msg.textContent = "";
-  const n = Math.min(72, h.time.length);
-  const labels = [], temp = [], app = [], prob = [], rain = [], wind = [], gust = [], uv = [];
-  for(let i = 0; i < n; i++){
-    const dt = new Date(h.time[i]);
-    const hh = String(dt.getHours()).padStart(2, "0");
-    const dd = dt.toLocaleDateString("es-CL", {day:"2-digit", month:"2-digit"});
-    labels.push(i % 3 === 0 ? `${dd} ${hh}:00` : "");
-    temp.push(h.temperature_2m?.[i] ?? null);
-    app.push(h.apparent_temperature?.[i] ?? null);
-    prob.push(h.precipitation_probability?.[i] ?? null);
-    rain.push(h.precipitation?.[i] ?? null);
-    wind.push(h.wind_speed_10m?.[i] ?? null);
-    gust.push(h.wind_gusts_10m?.[i] ?? null);
-    uv.push(h.uv_index?.[i] ?? null);
-  }
-  cacheGlobal.hourlyActual = {
-    slug: c ? c.slug : "chile",
-    time: h.time.slice(0, n),
-    temp: temp.slice(), app: app.slice(), prob: prob.slice(), rain: rain.slice(),
-    wind: wind.slice(), gust: gust.slice(), uv: uv.slice(),
-    hum: h.relative_humidity_2m ? h.relative_humidity_2m.slice(0, n) : [],
-    cloud: h.cloud_cover ? h.cloud_cover.slice(0, n) : []
-  };
-  cacheGlobal.meteoArgs = {hourly: hourly, om: om, c: c};
-  if(info){
-    info.textContent = `${n} h · ${h.time[0].slice(0,16).replace("T"," ")} → ${h.time[n-1].slice(11,16)}`;
-  }
-  if(meteoChart){ meteoChart.destroy(); meteoChart = null; }
-
-  const oscuro = document.documentElement.getAttribute("data-theme") === "dark";
-  const gridColor = oscuro ? "rgba(255,255,255,.08)" : "rgba(15,23,42,.08)";
-  const tickColor = oscuro ? "#a9b8cf" : "#5b6b82";
-  const tempColor = oscuro ? "#7cb3ff" : "#2563eb";
-  const appColor = oscuro ? "#fbbf24" : "#d97706";
-  const rainColor = oscuro ? "rgba(96,165,250,.55)" : "rgba(37,99,235,.35)";
-
-  const bgPlugin = {
-    id: "bgColor",
-    beforeDraw: (chart) => {
-      const ctx = chart.ctx;
-      const color = document.documentElement.getAttribute("data-theme") === "dark" ? "#141e30" : "#ffffff";
-      ctx.save();
-      ctx.globalCompositeOperation = "destination-over";
-      ctx.fillStyle = color;
-      ctx.fillRect(0, 0, chart.width, chart.height);
-      ctx.restore();
-    }
-  };
-
-  const config = {
-    type: "bar",
-    data: {
-      labels: labels,
-      datasets: [
-        { type: "line", label: "Temp °C", data: temp, yAxisID: "y", borderColor: tempColor, backgroundColor: tempColor, tension: 0.35, pointRadius: 0, borderWidth: 2.5, spanGaps: true, order: 1 },
-        { type: "line", label: "Sensación °C", data: app, yAxisID: "y", borderColor: appColor, borderDash: [5,4], pointRadius: 0, borderWidth: 1.5, tension: 0.35, spanGaps: true, order: 2 },
-        { type: "bar", label: "Lluvia mm", data: rain, yAxisID: "y1", backgroundColor: rainColor, borderRadius: 3, barPercentage: 0.7, categoryPercentage: 0.8, order: 3 }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: false,
-      interaction: { mode: "index", intersect: false },
-      plugins: {
-        legend: { labels: { color: tickColor, boxWidth: 12, font: {size: 11} } },
-        tooltip: {
-          callbacks: {
-            title: (items) => items[0]?.label || "",
-            label: (ctx) => {
-              const i = ctx.dataIndex;
-              return [
-                `Temp: ${fmt(temp[i],1)} °C (sens. ${fmt(app[i],1)} °C)`,
-                `Lluvia: ${fmt(rain[i],1)} mm (${fmt(prob[i],0)}%)`,
-                `Viento: ${fmt(wind[i],0)} km/h · rachas ${fmt(gust[i],0)} km/h`,
-                `UV: ${fmt(uv[i],1)}`
-              ];
-            }
-          }
-        }
-      },
-      scales: {
-        x: { ticks: { color: tickColor, autoSkip: false, maxRotation: 0, font: {size: 10} }, grid: { display: false } },
-        y: { position: "left", ticks: { color: tickColor, font: {size: 10}, callback: (v) => v + "°" }, grid: { color: gridColor } },
-        y1: { position: "right", beginAtZero: true, ticks: { color: tickColor, font: {size: 10}, callback: (v) => v + " mm" }, grid: { display: false } }
-      }
-    },
-    plugins: [bgPlugin]
-  };
-  meteoChart = new Chart(canvas, config);
-}
-function actualizarTemaGrafico(){
-  const a = cacheGlobal.meteoArgs;
-  if(a) renderMeteograma(a.hourly, a.om, a.c);
-}
-function descargarCSVHorario(){
-  const d = cacheGlobal.hourlyActual;
-  if(!d){ alert("Aún no hay datos horarios cargados."); return; }
-  const rows = [["fecha_hora_local","temp_c","sensacion_c","humedad_pct","prob_lluvia_pct","lluvia_mm","viento_kmh","rachas_kmh","uv","nubosidad_pct"]];
-  for(let i = 0; i < d.time.length; i++){
-    rows.push([
-      d.time[i],
-      fmt(d.temp[i],1), fmt(d.app[i],1),
-      d.hum[i] != null ? fmt(d.hum[i],0) : "",
-      fmt(d.prob[i],0), fmt(d.rain[i],1),
-      fmt(d.wind[i],1), fmt(d.gust[i],1),
-      fmt(d.uv[i],1),
-      d.cloud[i] != null ? fmt(d.cloud[i],0) : ""
-    ]);
-  }
-  const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-  _descargar(`meteo_${d.slug}_72h.csv`, csv);
-}
-function descargarCSVDiario(){
-  const d = cacheGlobal.diarioActual;
-  if(!d){ alert("Aún no hay pronóstico diario cargado."); return; }
-  const rows = [["fecha","tmax_c","tmin_c","lluvia_mm","prob_lluvia_pct","uv_max","et0_mm","viento_max_kmh","rachas_max_kmh","weather_code"]];
-  for(let i = 0; i < d.time.length; i++){
-    rows.push([
-      d.time[i],
-      fmt(d.tmax[i],1), fmt(d.tmin[i],1),
-      fmt(d.rain[i],1), fmt(d.prob[i],0),
-      fmt(d.uv[i],1), fmt(d.et0[i],2),
-      d.wmax[i] != null ? fmt(d.wmax[i],0) : "",
-      d.gust[i] != null ? fmt(d.gust[i],0) : "",
-      d.code[i] != null ? d.code[i] : ""
-    ]);
-  }
-  const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-  _descargar(`meteo_${d.slug}_10d.csv`, csv);
-}
-function descargarMeteogramaPNG(){
-  if(!meteoChart){ alert("Meteograma no disponible todavía."); return; }
-  meteoChart.canvas.toBlob(blob => {
-    if(!blob) return;
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `meteograma_${cacheGlobal.hourlyActual?.slug || "chile"}.png`;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url), 1000);
-  }, "image/png");
-}
-
-
-let marChart = null, ensoChart = null, marFocoActivo = "maule";
-
-function _dirTxt(deg){
-  if(deg==null || isNaN(deg)) return "—";
-  const d = ((Number(deg)%360)+360)%360;
-  const names = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"];
-  return `${fmt(d,0)}° (${names[Math.round(d/22.5)%16]})`;
-}
-function _marCard(f){
-  const o = f.openmeteo || {};
-  const cur = o.current || {};
-  const w = f.ww3 || {};
-  const ww3Ok = w.ok;
-  const h = cur.wave_height, tp = cur.wave_period, dir = cur.wave_direction;
-  const sh = cur.swell_wave_height, stp = cur.swell_wave_period, sdir = cur.swell_wave_direction;
-  const wh = cur.wind_wave_height;
-  const sst = cur.sea_surface_temperature;
-  const curVel = cur.ocean_current_velocity, curDir = cur.ocean_current_direction;
-  const tide = cur.sea_level_height_msl;
-  return `<div class="station">
-    <div class="head"><span>${esc(f.nombre)}</span><small>${esc(f.id)}</small></div>
-    <div class="vals">
-      <b>Oleaje:</b> ${fmt(h,2)} m · período ${fmt(tp,1)} s · ${esc(_dirTxt(dir))}<br>
-      <b>Swell:</b> ${fmt(sh,2)} m · ${fmt(stp,1)} s · ${esc(_dirTxt(sdir))}<br>
-      <b>Mar de viento:</b> ${fmt(wh,2)} m · <b>SST:</b> ${fmt(sst,1)} °C<br>
-      <b>Corriente:</b> ${fmt(curVel,2)} m/s ${esc(_dirTxt(curDir))} · <b>Marea aprox.:</b> ${fmt(tide,2)} m
-    </div>
-    <div class="muted" style="margin-top:6px;">
-      <b>NOAA WW3 (aguas profundas):</b> ${ww3Ok ? `${fmt(w.h_sig,2)} m · Tp ${fmt(w.periodo_pico,1)} s · ${esc(_dirTxt(w.direccion_pico))}<br>Swell ${fmt(w.swell_h,2)} m · Viento ${fmt(w.wind_h,2)} m` : `<span class="muted">NOAA WW3 no disponible; ver Open-Meteo Marine.</span>`}
-    </div>
-  </div>`;
-}
-function renderMar(mar){
-  const box = $("marBox"), chipEl = $("marChip");
-  if(!box || !chipEl) return;
-  if(!mar || !mar.focos || !mar.focos.length){
-    chip(chipEl,"neutral","Sin datos marinos");
-    box.innerHTML = `<div class="tile"><div class="k">Mar</div><div class="v">Pendiente</div><div class="s">Se generará en la próxima corrida de GitHub Actions.</div></div>`;
-    return;
-  }
-  chip(chipEl,"ok",`Actualizado ${mar.actualizado ? new Date(mar.actualizado).toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hour12:false}) : ""}`);
-  box.innerHTML = mar.focos.map(_marCard).join("");
-  cacheGlobal.mar = mar;
-  document.querySelectorAll(".mar-foco-btn").forEach(b=>{
-    b.onclick = () => { marFocoActivo = b.dataset.foco; renderMarChart(marFocoActivo); };
-  });
-  renderMarChart(marFocoActivo);
-}
-function renderMarChart(focoId){
-  if(typeof Chart === "undefined") return;
-  const mar = cacheGlobal.mar;
-  const f = (mar?.focos||[]).find(x=>x.id===focoId) || (mar?.focos||[])[0];
-  const canvas = $("marChart");
-  if(!f || !canvas) return;
-  const o = f.openmeteo || {};
-  const h = o.hourly || {};
-  const times = h.time || [];
-  if(!times.length) return;
-  const n = Math.min(72, times.length);
-  const labels = [], wv = [], sw = [], ww = [], per = [];
-  for(let i=0;i<n;i++){
-    const dt = new Date(times[i]);
-    labels.push(i%3===0 ? `${String(dt.getDate()).padStart(2,"0")}/${String(dt.getMonth()+1).padStart(2,"0")} ${String(dt.getHours()).padStart(2,"0")}h` : "");
-    wv.push(h.wave_height?.[i] ?? null);
-    sw.push(h.swell_wave_height?.[i] ?? null);
-    ww.push(h.wind_wave_height?.[i] ?? null);
-    per.push(h.wave_period?.[i] ?? null);
-  }
-  if(marChart){ marChart.destroy(); marChart = null; }
-  const dark = document.documentElement.getAttribute("data-theme")==="dark";
-  const tick = dark ? "#a9b8cf" : "#5b6b82";
-  const grid = dark ? "rgba(255,255,255,.08)" : "rgba(15,23,42,.08)";
-  const bgPlugin = {
-    id:"bgColorMar",
-    beforeDraw:(chart)=>{ const ctx=chart.ctx; const c=document.documentElement.getAttribute("data-theme")==="dark"?"#141e30":"#ffffff"; ctx.save(); ctx.globalCompositeOperation="destination-over"; ctx.fillStyle=c; ctx.fillRect(0,0,chart.width,chart.height); ctx.restore(); }
-  };
-  marChart = new Chart(canvas, {
-    type:"line",
-    data:{ labels, datasets:[
-      {label:"Ola total (m)", data:wv, borderColor:"#2563eb", backgroundColor:"#2563eb", yAxisID:"y", tension:.35, pointRadius:0, borderWidth:2.5, spanGaps:true},
-      {label:"Swell (m)", data:sw, borderColor:"#0ea5e9", backgroundColor:"#0ea5e9", yAxisID:"y", tension:.35, pointRadius:0, borderWidth:1.5, spanGaps:true},
-      {label:"Mar de viento (m)", data:ww, borderColor:"#f59e0b", backgroundColor:"#f59e0b", yAxisID:"y", tension:.35, pointRadius:0, borderWidth:1.5, spanGaps:true},
-      {label:"Período (s)", data:per, borderColor:"#64748b", borderDash:[5,4], yAxisID:"y1", tension:.35, pointRadius:0, borderWidth:1.5, spanGaps:true}
-    ]},
-    options:{ responsive:true, maintainAspectRatio:false, animation:false, interaction:{mode:"index", intersect:false},
-      plugins:{ legend:{labels:{color:tick, boxWidth:12, font:{size:11}}} },
-      scales:{ x:{ticks:{color:tick, maxRotation:0, font:{size:10}}, grid:{display:false}},
-        y:{position:"left", ticks:{color:tick, callback:v=>v+" m"}, grid:{color:grid}},
-        y1:{position:"right", beginAtZero:true, ticks:{color:tick, callback:v=>v+" s"}, grid:{display:false}}
-      }
-    },
-    plugins:[bgPlugin]
-  });
-}
-window.redibujarMar = () => renderMarChart(marFocoActivo);
-
-function _oniBadge(v){
-  if(v==null) return "neutral";
-  if(v>=0.5) return "alert";
-  if(v<=-0.5) return "warn";
-  return "ok";
-}
-function renderEnso(en){
-  const box = $("ensoBox"), chipEl = $("ensoChip"), note = $("ensoNote"), imp = $("ensoImpacto");
-  if(!box || !chipEl) return;
-  if(!en){
-    chip(chipEl,"neutral","Sin datos ENSO");
-    box.innerHTML = `<div class="tile"><div class="k">ENSO</div><div class="v">Pendiente</div><div class="s">Se generará en la próxima corrida.</div></div>`;
-    return;
-  }
-  const status = en.cpc_status || en.oni_categoria || "—";
-  const oni = en.oni_actual;
-  const n34 = en.nino34 != null ? en.nino34 : oni;
-  chip(chipEl, _oniBadge(oni), status);
-  const fecha = en.cpc_fecha || (en.actualizado ? new Date(en.actualizado).toLocaleDateString("es-CL") : "");
-  box.innerHTML = `
-    <div class="tile"><div class="k">Estado NOAA CPC</div><div class="v" style="font-size:16px;">${esc(status)}</div><div class="s">${esc(fecha)}</div></div>
-    <div class="tile"><div class="k">ONI (Niño-3.4, 3 meses)</div><div class="v">${oni!=null ? (oni>0?"+":"")+fmt(oni,2)+" °C" : "—"}</div><div class="s">${esc(en.oni_trimestre || "")} · ${esc(en.oni_categoria || "")}</div></div>
-    <div class="tile"><div class="k">Niño-3.4 mensual</div><div class="v">${n34!=null ? (n34>0?"+":"")+fmt(n34,1)+" °C" : "—"}</div><div class="s">Niño-3: ${fmt(en.nino3,1)} · Niño-1+2: ${fmt(en.nino12,1)}</div></div>
-    <div class="tile"><div class="k">Probabilidad El Niño</div><div class="v">${en.probabilidad_el_nino!=null ? en.probabilidad_el_nino + "%" : "—"}</div><div class="s">${esc(en.probabilidad_texto || "")}</div></div>
-  `;
-  if(note) note.textContent = en.synopsis ? en.synopsis : "Fuente: NOAA CPC y DMC.";
-  if(imp) imp.innerHTML = `
-    <p>${esc(en.synopsis || "")}</p>
-    <p style="margin-top:8px;"><b>Contexto Chile:</b> El Niño suele asociarse a inviernos más lluviosos en Chile central, lo que aumenta el combustible fino (pastos) y puede elevar el riesgo de incendios en el verano siguiente; también favorece temperaturas sobre lo normal en el norte y centro.</p>
-    ${en.dmc_link ? `<p style="margin-top:8px;"><a href="${esc(en.dmc_link)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--accent);">Abrir Boletín de Tendencias Climáticas DMC ↗</a></p>` : ""}
-  `;
-  cacheGlobal.enso = en;
-  renderEnsoChart(en);
-}
-function renderEnsoChart(en){
-  if(typeof Chart === "undefined") return;
-  const canvas = $("ensoChart");
-  const hist = en?.historial_oni || [];
-  if(!canvas || !hist.length) return;
-  const labels = hist.map(x => `${x.season} ${x.year}`);
-  const data = hist.map(x => x.anom);
-  if(ensoChart){ ensoChart.destroy(); ensoChart = null; }
-  const dark = document.documentElement.getAttribute("data-theme")==="dark";
-  const tick = dark ? "#a9b8cf" : "#5b6b82";
-  const grid = dark ? "rgba(255,255,255,.08)" : "rgba(15,23,42,.08)";
-  const bgPlugin = {
-    id:"bgColorEnso",
-    beforeDraw:(chart)=>{ const ctx=chart.ctx; const c=document.documentElement.getAttribute("data-theme")==="dark"?"#141e30":"#ffffff"; ctx.save(); ctx.globalCompositeOperation="destination-over"; ctx.fillStyle=c; ctx.fillRect(0,0,chart.width,chart.height); ctx.restore(); }
-  };
-  ensoChart = new Chart(canvas, {
-    type:"line",
-    data:{ labels, datasets:[
-      {label:"ONI (°C)", data, borderColor:"#2563eb", backgroundColor:"rgba(37,99,235,.15)", fill:true, tension:.35, pointRadius:2, borderWidth:2.5},
-      {label:"+0,5 El Niño", data:data.map(()=>0.5), borderColor:"#d64545", borderDash:[4,4], pointRadius:0, borderWidth:1},
-      {label:"−0,5 La Niña", data:data.map(()=>-0.5), borderColor:"#2563eb", borderDash:[4,4], pointRadius:0, borderWidth:1}
-    ]},
-    options:{ responsive:true, maintainAspectRatio:false, animation:false,
-      plugins:{ legend:{labels:{color:tick, boxWidth:12, font:{size:10}}} },
-      scales:{ x:{ticks:{color:tick, maxRotation:0, font:{size:9}, autoSkip:true, maxTicksLimit:12}, grid:{display:false}},
-        y:{ticks:{color:tick, callback:v=>v+" °C"}, grid:{color:grid}, suggestedMin:-2.5, suggestedMax:3}
-      }
-    },
-    plugins:[bgPlugin]
-  });
-}
-window.redibujarEnso = () => renderEnsoChart(cacheGlobal.enso);
-
-async function cargarMarEnso(){
-  const res = await Promise.allSettled([leerJSON("mar.json"), leerJSON("enso.json")]);
-  const mar = res[0].status==="fulfilled" ? res[0].value : null;
-  const enso = res[1].status==="fulfilled" ? res[1].value : null;
-  cacheGlobal.mar = mar;
-  cacheGlobal.enso = enso;
-  renderMar(mar);
-  renderEnso(enso);
-}
-
-
-function renderMontana(m){
-  const box=$("montanaBox"), chipEl=$("montanaChip");
-  if(!box||!chipEl) return;
-  if(!m||!(m.puntos || m.montana)||!(m.puntos || m.montana).length){ chip(chipEl,"neutral","Sin datos"); box.innerHTML=`<div class="muted">Sin lectura de montaña.</div>`; return; }
-  chip(chipEl,"ok","Actualizado");
-  box.innerHTML=(m.puntos || m.montana).map(p=>{
-    if(p.error) return `<div class="station"><div class="head"><span>${esc(p.nombre)}</span></div><div class="err">${esc(p.error)}</div></div>`;
-    const color=p.peligro==="Alto"?"#d64545":p.peligro==="Moderado"?"#f59e0b":"#1f9d55";
-    return `<div class="station">
-      <div class="head"><span>${esc(p.nombre)}</span><small>${fmt(p.elev,0)} m</small></div>
-      <div class="vals"><b>Nieve 24h:</b> ${fmt(p.nieve_24h,1)} cm · <b>Viento máx:</b> ${fmt(p.viento_max,0)} km/h<br>
-      <b>Temp. media:</b> ${fmt(p.temp_media,1)} °C · <b>Isoterma 0°C:</b> ${fmt(p.isoterma,0)} m<br>
-      <b>Altura de nieve:</b> ${p.snow_depth!=null?fmt(p.snow_depth,2)+" m":"—"}</div>
-      <div class="chip" style="background:${color};color:#fff;margin-top:6px;">Peligro de avalancha: ${esc(p.peligro)}</div>
-    </div>`;
-  }).join("");
-}
-function renderAgro(agro, comuna){
-  const box=$("agroBox"), chipEl=$("agroChip");
-  if(!box||!chipEl) return;
-  if(!agro){ chip(chipEl,"neutral","Sin datos agro"); box.innerHTML=`<div class="tile"><div class="k">Agro</div><div class="v">Pendiente</div></div>`; return; }
-  chip(chipEl,"ok","Datos agro");
-  box.innerHTML=`
-    <div class="tile"><div class="k">Horas de frío (temporada)</div><div class="v">${agro.horas_frio_temporada!=null?fmt(agro.horas_frio_temporada,0)+" h":"—"}</div><div class="s">&lt;0 °C: ${fmt(agro.horas_bajo_cero_temporada,0)} h · 7d: ${fmt(agro.horas_frio_7d,0)} h</div></div>
-    <div class="tile"><div class="k">GDD base 10 °C</div><div class="v">${agro.gdd_temporada!=null?"+"+fmt(agro.gdd_temporada,1):"—"}</div><div class="s">Últimos 7d: +${fmt(agro.gdd_7d,1)}</div></div>
-    <div class="tile"><div class="k">Humedad suelo (3–9 cm)</div><div class="v">${fmt(agro.suelo_humedad_3_9cm,1)}%</div><div class="s">9–27 cm: ${fmt(agro.suelo_humedad_9_27cm,1)}%</div></div>
-    <div class="tile"><div class="k">VPD actual</div><div class="v">${fmt(agro.vpd_kpa,2)} kPa</div><div class="s">Temp. suelo 0 cm: ${fmt(agro.suelo_temp_0cm,1)} °C</div></div>
-  `;
-}
-function renderMareas(m){
-  const box=$("mareasBox");
-  if(!box) return;
-  if(!m||!(m.puertos || m.mareas)||!(m.puertos || m.mareas).length){ box.innerHTML=`<div class="muted">Sin datos de mareas.</div>`; return; }
-  box.innerHTML=(m.puertos || m.mareas).map(p=>{
-    const filas=(p.mareas||[]).map(x=>`<div class="quake"><span>${esc(x.fecha)} ${esc(x.hora)} · ${x.tipo==="P"?"Pleamar":"Bajamar"}</span><span class="muted">${fmt(x.altura,2)} m</span></div>`).join("");
-    return `<div class="station"><div class="head"><span>${esc(p.nombre)}</span><small>${esc(p.id)}</small></div>${filas||"<div class='muted'>Sin mareas</div>"}</div>`;
-  }).join("");
-}
-function renderRecoMar(mar, armada){
-  const box=$("recoMarBox");
-  if(!box) return;
-  const focos=mar?.focos||[];
-  const recos=[];
-  focos.forEach(f=>{
-    const c=f.openmeteo?.current||{};
-    const h=c.wave_height, tp=c.wave_period, w=c.wind_wave_height;
-    if(h!=null && h>=2.5) recos.push(`${f.nombre}: oleaje ${fmt(h,1)} m — precaución para navegación menor.`);
-    if(tp!=null && tp>=12) recos.push(`${f.nombre}: período ${fmt(tp,1)} s — swell largo, posible resaca.`);
-    if(w!=null && w>=1.5) recos.push(`${f.nombre}: mar de viento ${fmt(w,1)} m — viento local fuerte.`);
-  });
-  (armada?.avisos||[]).forEach(a=>recos.push(`Armada: ${a.texto}`));
-  if(!recos.length) recos.push("Condiciones marinas dentro de rangos normales; mantener vigilancia de avisos oficiales.");
-  box.innerHTML=recos.map(r=>`<div class="quake"><span>${esc(r)}</span></div>`).join("");
-}
-
-async function cargarTodoGlobal(){
-  const resultados = await Promise.allSettled([
-    leerJSON("sismos.json"), leerJSON("firms.json"), leerJSON("redmeteo.json"),
-    leerJSON("osm_estaciones.json"), leerJSON("viento_grid.json"),
-    leerJSON("alertas.json"), leerJSON("copernicus.json"), leerJSON("inia.json"),
-    leerJSON("metar.json"), leerJSON("conaf.json"), leerJSON("mareas.json"), leerJSON("armada.json"), leerJSON("montana.json")
-  ]);
-  const val = r => r.status==="fulfilled" ? r.value : null;
-  const [s,f,rm,os,v,al,co,inia,me,cf,ma,ar,mo] = resultados.map(val);
-  cacheGlobal = {sismos:s,firms:f,redmeteo:rm,osm:os,viento:v,alertas:al,copernicus:co,inia,metar:me,conaf:cf,mareas:ma,armada:ar,montana:mo};
-  renderSismosList(s);
-  renderFirmsCard(f);
-  renderConafCard(cf); renderMareas(cacheGlobal.mareas); renderRecoMar(cacheGlobal.mar, cacheGlobal.armada);
-  renderAlertasData(al);
-  renderCopernicusCard(co);
-  renderOSMCard(os);
-  const c = COMUNAS[$("comuna").value];
-  renderMetarCards(me,c);
-  renderRedMeteoCards(rm,c);
-  renderINIACards(inia,c);
-  renderMapaSismos(s);
-  renderMapaFirms(f);
-  renderMapaMetar(me);
-  renderMapaRedMeteo(rm);
-  renderMapaOSM(os);
-  renderMapaViento(v);
-  renderMapaVolcanes(al);
-  renderMapaConaf(cf); renderMontana(mo);
-  renderMapaZonas();
-}
-async function cargarComuna(){
-  const nombre=$("comuna").value;
-  const c=COMUNAS[nombre];
-  comunaActual=nombre;
-  if(map) map.setView([c.lat,c.lon], c.lat<-20?10:8);
-  const zona=c.costera?"Costa":"Interior";
-  const zb=$("zoneBadge"); if(zb) zb.textContent=zona;
-  let om,ind,met=null,aire=null,oleaje=null,actualizado=null,hourly=null,p=null;
-  try{
-    p=await leerJSON(c.slug+".json");
-    om=p.openmeteo; ind=p.indicadores; met=p.met_no||null; aire=p.calidad_aire||null; oleaje=p.oleaje||null; actualizado=p.actualizado; hourly = p.hourly || (p.openmeteo && p.openmeteo.hourly) || null; hourly = p.hourly || om.hourly || null;
-    const viejo=horasDesde(actualizado)>UMBRAL_HORAS;
-    chip($("fuenteChip"),viejo?"warn":"ok",viejo?"Datos antiguos (>2 h)":"Datos del recolector");
-  }catch{
-    try{ om=await fetchOpenMeteoDirecto(c); ind=indicadoresDesde(om); }
-    catch(e){ $("nowBox").innerHTML=`<div class="err">Error clima: ${esc(e.message)}</div>`; $("forecastBox").innerHTML=""; chip($("fuenteChip"),"alert","Sin conexión"); return; }
-    try{ aire=await fetchAireDirecto(c); }catch{ aire=null; }
-    if(c.costera){ try{ oleaje=await fetchOleajeDirecto(c); }catch{ oleaje=null; } }
-    chip($("fuenteChip"),"neutral","Consulta directa");
-  }
-  renderClima(om,actualizado);
-  renderIndicadores(ind,zona,aire);
-  renderAire(c,aire,oleaje); renderSol(om,c,actualizado); renderMeteograma(hourly,om,c); renderAgro(p?p.agro:null,c);
-  renderModelos(met);
-  cacheGlobal.diarioActual = {
-    slug: c.slug,
-    time: om.daily.time,
-    tmax: om.daily.temperature_2m_max,
-    tmin: om.daily.temperature_2m_min,
-    rain: om.daily.precipitation_sum,
-    prob: om.daily.precipitation_probability_max,
-    uv: om.daily.uv_index_max,
-    et0: om.daily.et0_fao_evapotranspiration,
-    wmax: om.daily.wind_speed_10m_max || [],
-    gust: om.daily.wind_gusts_10m_max || [],
-    code: om.daily.weather_code
-  };
-  renderMeteograma(hourly, om, c);
-  $("footer").textContent=`Última actualización: ${new Date().toLocaleString("es-CL",{hour12:false})} · Open-Meteo · MET Norway · METAR/NOAA · CAMS · NASA FIRMS/GIBS · RedMeteo · OSM · INIA · USGS · EMSC · CSN · SHOA · NOAA · SERNAGEOMIN · CONAF`;
-}
-const sel=$("comuna");
-Object.keys(COMUNAS).forEach(n=>{ const o=document.createElement("option"); o.value=n; o.textContent=n; sel.appendChild(o); });
-sel.value="Talca";
-sel.addEventListener("change",()=>{ cargarComuna(); cargarTodoGlobal(); });
-function refrescarTodo(){ cargarComuna(); cargarTodoGlobal();  cargarMarEnso(); }
-window.addEventListener("load",()=>{
-  initThemeButton();
-  initTabs();
-  refrescarTodo();
-  setInterval(refrescarTodo, 10*60*1000);
-});
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("SW:",e)); }
-let deferredPrompt=null; const installBtn=$("installBtn");
-window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredPrompt=e; installBtn.style.display="inline-block"; });
-installBtn.addEventListener("click",async()=>{ if(!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; installBtn.style.display="none"; });
-</script>
+<script type="module" src="./app.js"></script>
 </body>
 </html>

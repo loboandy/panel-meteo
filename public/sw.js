@@ -1,5 +1,5 @@
-const CACHE = "panel-meteo-v24";
-const SHELL = ["./dashboard.html", "./manifest.json", "./icons/icon.svg", "./vendor/leaflet.js", "./vendor/leaflet.css"];
+const CACHE = "panel-meteo-v26";
+const SHELL = ["./dashboard.html", "./manifest.json", "./icons/icon.svg", "./vendor/leaflet.js", "./vendor/leaflet.css", "./app.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

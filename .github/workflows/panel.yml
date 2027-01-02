@@ -19,6 +19,18 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instalar dependencias del frontend
+        run: npm install --no-audit --no-fund
+
+      - name: Compilar TypeScript (esbuild)
+        run: npm run build
+
+
 
       - name: Configurar Python
         uses: actions/setup-python@v5
@@ -43,6 +55,9 @@ jobs:
             git commit -m "Actualizar datos del panel"
             git push
           fi
+
+      - name: Asegurar index.html
+        run: cp public/dashboard.html public/index.html
 
       - name: Configurar Pages
         uses: actions/configure-pages@v5
